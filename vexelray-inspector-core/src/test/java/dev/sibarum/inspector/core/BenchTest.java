@@ -336,6 +336,15 @@ class BenchTest {
     }
 
     @Test
+    void anotherWindowOpeningBeginsNothing() {
+        build("", "C:/runs/run.csv", "");
+        tell(WindowOpened.TOPIC, new WindowOpened("events"));
+        assertTrue(sent.isEmpty(), "only the main window's opening begins: " + sent);
+        tell(WindowOpened.TOPIC, new WindowOpened("main"));
+        assertEquals(List.of(new Replay("replay:run.csv", "C:/runs/run.csv")), took(Replay.class));
+    }
+
+    @Test
     void aRecordingNamedIsPlayedWhenTheFirstWindowOpensAndIsKeptAsAChosenRun() {
         build("", "C:/runs/run.csv", "");
         tell(WindowOpened.TOPIC, new WindowOpened("main"));

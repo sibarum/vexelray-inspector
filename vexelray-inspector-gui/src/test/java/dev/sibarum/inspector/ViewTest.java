@@ -17,6 +17,8 @@ import dev.sibarum.inspector.core.Messages.Crossed;
 import dev.sibarum.inspector.core.Model;
 import dev.sibarum.inspector.core.Bench;
 import dev.vexelray.canvas.Color;
+import dev.vexelray.framework.core.WindowClosed;
+import dev.vexelray.framework.core.WindowOpened;
 import dev.vexelray.framework.shell.Shell;
 import dev.vexelray.framework.shell.VexelApplication;
 import dev.vexelray.gui.core.Drawn;
@@ -317,8 +319,43 @@ class ViewTest {
         assertEquals("2 events held, -1.500 to -1.100 ms from the cursor", View.eventsNote(s));
         assertEquals("2 events around the cursor",
                 View.eventsNote(new Messages.EventSlice(held, 2_500_000L, true, true, false, false)));
+        shell.bus().publish(WindowOpened.TOPIC, new WindowOpened(EventsWindow.KEY));
         shell.bus().publish(Messages.EVENT_SLICE_TOPIC, s);
         eventually("the stretch shown", () -> wiring.eventsWindow().places().cells(1).equals(View.eventCells(s).get(1)));
+    }
+
+    /**
+     * A closed window's tree is never drained, so a stretch shown in it would wait there, and one that moves builds its
+     * rows again each time: following a busy run with the window closed once hung the main thread on that full mailbox
+     * (FN-28). Told while closed, the window shows nothing until it opens, and then the last stretch it was told.
+     */
+    @Test
+    void theEventsWindowShowsNothingWhileClosedAndTheLastStretchWhenItOpens() throws InterruptedException {
+        Messages.Row press = new Messages.Row(7, 1_000_000L, 0L, 3L, "main", "input", "press", "LEFT", "c1.i01.1");
+        Messages.Row tick = new Messages.Row(8, 1_400_000L, 0L, 3L, "vexel-logic", "bus", "tick", "0.2ms", "");
+        Messages.Row draw = new Messages.Row(9, 2_500_000L, 0L, 4L, "main", "draw", "draw.ran", "#12", "");
+        Messages.EventSlice first = new Messages.EventSlice(new Messages.RowsAround("run", List.of(press, tick), 0),
+                1_000_000L, true, true, false, false);
+        Messages.EventSlice last = new Messages.EventSlice(new Messages.RowsAround("run", List.of(tick, draw), 1),
+                2_500_000L, true, true, false, false);
+        shell.bus().publish(Messages.EVENT_SLICE_TOPIC, first);
+        shell.bus().publish(Messages.EVENT_SLICE_TOPIC, last);
+        Messages.Traced path = new Messages.Traced("run", "c1.i01.1", List.of(), List.of(), List.of(), List.of());
+        shell.bus().publish(Messages.TRACED_TOPIC, path);
+        for (int i = 0; i < 5; i++) {
+            VexelApplication.frame(shell);
+        }
+        assertEquals(List.of(), wiring.eventsWindow().places().cells(0), "closed: nothing shown");
+        shell.bus().publish(WindowOpened.TOPIC, new WindowOpened(EventsWindow.KEY));
+        eventually("the last stretch shown on opening",
+                () -> wiring.eventsWindow().places().cells(1).equals(View.eventCells(last).get(1)));
+        assertEquals(View.eventCells(last).get(0), wiring.eventsWindow().places().cells(0));
+        shell.bus().publish(WindowClosed.TOPIC, new WindowClosed(EventsWindow.KEY));
+        shell.bus().publish(Messages.EVENT_SLICE_TOPIC, first);
+        for (int i = 0; i < 5; i++) {
+            VexelApplication.frame(shell);
+        }
+        assertEquals(View.eventCells(last).get(0), wiring.eventsWindow().places().cells(0), "closed again: kept as was");
     }
 
     @Test

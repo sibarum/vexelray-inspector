@@ -419,3 +419,36 @@ in the stretch read, and say nothing when it is not.
 What the framework could do: one rule for every probe call, that a row names the thing it is about (the pump, mailbox,
 node, state, window or effect), with the name chosen once, where the thing is made, and not composed on the hot path.
 Most of the names already exist (`Gui.name()`, a mailbox's name, `Topic.name()`); the rows just do not use them.
+
+## FN-28 · A closed window's tree takes every edit and applies none, and when its mailbox fills the main thread waits on itself 🔬
+
+Two Inspectors inspecting each other (2026-11-23, about 89,000 rows a second between them) each hung: the main
+thread made no progress for 10 s and the watchdog ended it. Its stack was `EventsView.slice` → `EventsWindow.show` →
+`ListView.reveal` → `Table.buildRow` → `Trees.create` → `Atchung.publish` → `PumpedReg.doDeliver`, in
+`Object.wait`. The events window was not open.
+
+What the probe CSV shows (one Inspector inspecting the Scheduler, 2026-11-23, `vexelray-inspector-probe.csv`): every
+tree whose window is not open has a `vexelray.gui.<tree>.mutations depth` that never once goes down: `topics` 1,177,
+`keymap` 3,220, `replay` 1,154, `cursor` 726, and `events` climbing from startup to 24,515 in two minutes, about 550 a
+step of the cursor; only `main`'s drains, to 10. The framework drains a tree's mutations only in that tree's frames,
+and a closed window's tree has none (`WindowClosed`: "its tree is still there"). The mailbox folds by cell, so most
+views' edits stay bounded by the size of their tree, but the events view revealed the cursor's row in a list that
+builds a row's nodes again whenever the window jumps (`ListView.realize`), and every new node is a new cell. At
+65,536 cells `Backpressure.BLOCK` parks the publisher until a drain makes room, and the publisher was the main thread,
+the only thread that drains it. Navigation had the same shape and was fixed upstream by judging it where it is
+published (`Gui`, `navSub`); the mutation channel still has it.
+
+The Inspector now draws in the events window only while it is up: `EventsView` hears `WindowOpened`/`WindowClosed`
+for its window, keeps the last stretch while closed and shows it on opening. With that, two Inspectors inspecting each
+other at up to 125,000 rows a second for three minutes, 281 cursor steps each, kept `events` at 1,371 (the window's
+own build). The other closed trees still hold their edits until opened; they are bounded, so they were left.
+
+It costs every application with a satellite window the same hang, found the same way: a view of a closed window that
+moves a list. Upstream, any of these would stop it:
+- a `BLOCK` publisher that is the mailbox's own drain thread fails at once (`MailboxOverflow`, naming the tree), since
+  it can never be woken; that turns a 10 s watchdog halt with a misleading stack into a named fault on the first
+  publish past the bound, as the user's rule for mailboxes asks (bounded, and fail when full);
+- a closed window's tree is drained, or reconciled without layout, each frame of the main window, so edits to it
+  cost what edits to an open one do;
+- a `@View(window = ...)` is not delivered to while its window is closed, and is told the latest of each topic it
+  hears when the window opens (the topics are mostly `Topic.state`, so the latest is what it needs).

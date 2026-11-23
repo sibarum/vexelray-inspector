@@ -604,6 +604,9 @@ public final class Bench {
      * command line named.
      */
     static State begin(State s, WindowOpened opened, Out out) {
+        if (!opened.main()) {
+            return s;    // another window: the events window, say, which opens and closes with nothing to begin
+        }
         out.send(Messages.FIND_RUNS_TOPIC, new FindRuns());
         Pick pick = s.pick();
         if (pick.begun()) {

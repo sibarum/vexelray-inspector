@@ -94,6 +94,14 @@ finding about the Inspector's view, or the framework's comparison of `SDG` value
    and `<topic> batch` rows before it, which are left out too. The tape keeps every row; only the listing changed
    (`Listing`).
 3. **Say the rest in words:** the pairs in B (gate, wake.post, park and wake, open and close).
+   *Done 2026-11-23:* the clock's baton passes (`gate.open`, `gate.woke`) are said on the kernel's `handoff`,
+   `43.9us, shred-49's turn: woke 9.3us after, ran 18.4us, back 9.5us later`; a lane's `wake` on the `logic park` it
+   ended, which takes its cause, `parked 21.90ms, until a message from vexel-source-link-rows`; and the frame loop's
+   `wake` (`a GUI change woke a window's frame loop (Gui@1aa7ecca)`), `wake.post`, `layout.publish` (`the window's
+   layout, version 34 (231 nodes), published for readers`) and `effect@<clock>` in words (`Listing`). Not done: gpu
+   `open` and `close` (no `close` in the sample to pair with), and `state …` (needs the framework, C). Main's own
+   `gate.open -> kron-kernel` is left out with the rest, and the gap before the kernel wakes for it is not said
+   anywhere in the listing.
 4. **Write the C rows into `framework-notes.md`** as one FN entry: rows should name what they are about (pump,
    mailbox, node, state, window).
 5. **Look into the unchanged GUI changes** separately.

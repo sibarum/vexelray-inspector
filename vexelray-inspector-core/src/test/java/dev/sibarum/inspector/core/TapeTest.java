@@ -108,4 +108,45 @@ class TapeTest {
         assertEquals(publish, tape.next(backlog, true), "and back over nothing");
         assertEquals(rows, tape.seconds().getFirst().rows(), "every row is kept as it came");
     }
+
+    private static Row at(long seq, long micros, String thread, String lane, String kind, String detail,
+                          String cause) {
+        return new Row(seq, 10 * S + micros * 1_000, 0L, 0L, thread, lane, kind, detail, cause);
+    }
+
+    @Test
+    void aBatonPassAndAParkAreSaidOnTheSpanThatHoldsThem() {
+        // One turn of the clock, as a run of the Inspector wrote it: the kernel hands shred-49 the baton and waits.
+        Row open = at(1, 0, "kron-kernel", "time", "gate.open", "-> shred-49", "");
+        Row woke = at(2, 9, "shred-49", "time", "gate.woke", "", "");
+        Row effect = at(3, 15, "shred-49", "anim", "effect@frames", "35.2us", "");
+        Row back = at(4, 27, "shred-49", "time", "gate.open", "-> kron-kernel", "");
+        Row kernelWoke = at(5, 37, "kron-kernel", "time", "gate.woke", "", "");
+        Row handoff = at(6, 42, "kron-kernel", "time", "handoff", "43.9us", "");
+        // A message ends logic's park, and the park's span is written after the wake.
+        Row wake = at(7, 50, "vexel-source-link-rows", "bus", "wake", "message on logic", "83cc1.o00.10");
+        Row park = at(8, 51, "vexel-logic", "bus", "logic park", "21.90ms", "");
+        Row timedOut = at(9, 60, "vexel-logic", "bus", "logic park", "500.10ms", "");
+        // The frame loop's wake, the nudge after it, and the tree published to readers.
+        Row frameWake = at(10, 70, "main", "frame", "wake", "mutation on Gui@1aa7ecca", "83cc1.t05.c9");
+        Row post = at(11, 71, "vexel-logic", "frame", "wake.post", "nudging the OS message queue", "");
+        Row published = at(12, 80, "main", "layout", "layout.publish", "v3 nodes=580", "83cc1.t05.3");
+        List<Row> rows = List.of(open, woke, effect, back, kernelWoke, handoff, wake, park, timedOut, frameWake, post,
+                published);
+        Tape tape = Tape.EMPTY.add(rows, published.atNanos(), Bench.RETAIN);
+        List<Row> listed = tape.newest("run", 12).rows();
+        assertEquals(List.of(effect.seq(), handoff.seq(), park.seq(), timedOut.seq(), frameWake.seq(), post.seq(),
+                published.seq()), listed.stream().map(Row::seq).toList(), "the gates and the lane's wake left out");
+        assertEquals(List.of(
+                        "35.2us, an effect on the frames clock",
+                        "43.9us, shred-49's turn: woke 9.0us after, ran 18.0us, back 10.0us later",
+                        "parked 21.90ms, until a message from vexel-source-link-rows",
+                        "parked 500.10ms",
+                        "a GUI change woke a window's frame loop (Gui@1aa7ecca)",
+                        "woke the main thread through its OS message queue",
+                        "the window's layout, version 3 (580 nodes), published for readers"),
+                listed.stream().map(Row::detail).toList());
+        assertEquals("83cc1.o00.10", listed.get(2).cause(), "the park takes the cause of the message that ended it");
+        assertEquals(rows, tape.seconds().getFirst().rows(), "every row is kept as it came");
+    }
 }

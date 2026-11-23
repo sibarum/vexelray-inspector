@@ -76,4 +76,36 @@ class TapeTest {
         assertEquals(b, tape.next(a, false), "a step goes over it");
         assertEquals(a, tape.next(b, true), "both ways");
     }
+
+    private static Row bus(long seq, String kind, String detail) {
+        return new Row(seq, 10 * S + seq * 1_000, 0L, 24L, "main", "bus", kind, detail, "");
+    }
+
+    @Test
+    void aRowThatOnlyRepeatsAnotherIsKeptButNotListed() {
+        // A publish of a GUI change, two drains (one empty), and a tick, as a run of the Inspector wrote them.
+        Row uncaused = bus(1, "uncaused main", "1");
+        Row depth = bus(2, "vexelray.gui.main.mutations depth", "1");
+        Row publish = bus(3, "vexelray.gui.main.mutations", "418.6us");
+        Row backlog = bus(4, "vexelray.gui.main.input depth", "3");
+        Row none = bus(5, "pump delivered", "0");
+        Row empty = bus(6, "pump drain", "19.8us");
+        Row batch = bus(7, "vexelray.gui.main.mutations batch", "30");
+        Row thirty = bus(8, "pump delivered", "30");
+        Row drain = bus(9, "pump drain", "460.1us");
+        Row rounds = bus(10, "tick rounds", "2");
+        Row delivered = bus(11, "tick delivered", "2");
+        Row ran = bus(12, "tick.ran", "#1 logic 2 rounds 2 delivered");
+        List<Row> rows = List.of(uncaused, depth, publish, backlog, none, empty, batch, thirty, drain, rounds,
+                delivered, ran);
+        Tape tape = Tape.EMPTY.add(rows, ran.atNanos(), Bench.RETAIN);
+        Row said = new Row(9, drain.atNanos(), 0L, 24L, "main", "bus", "pump drain",
+                "460.1us, delivered 30 to main.mutations", "");
+        List<Row> listed = List.of(publish, backlog, said, ran);
+        assertEquals(listed, tape.newest("run", 12).rows(), "the newest, the drain saying what it delivered");
+        assertEquals(listed, tape.around("run", ran.atNanos(), 12).rows(), "the same around a moment");
+        assertEquals(said, tape.next(backlog, false), "a step goes over the empty drain to the one that delivered");
+        assertEquals(publish, tape.next(backlog, true), "and back over nothing");
+        assertEquals(rows, tape.seconds().getFirst().rows(), "every row is kept as it came");
+    }
 }

@@ -88,6 +88,11 @@ finding about the Inspector's view, or the framework's comparison of `SDG` value
    rows themselves are still in the rows panel: folding them away is step 2.
 2. **One publish, one row.** Fold the publish, its depth and its `uncaused` count into one, and `pump delivered`,
    `tick rounds` and `tick delivered` into what they repeat.
+   *Done 2026-11-21:* the rows panel, the events window and Up and Down leave out `uncaused <thread>` (the publish's
+   empty cause says it), a `depth` of 1 (a backlog above 1 is kept), `tick rounds` and `tick delivered`, and a drain
+   that delivered nothing; a drain that did says it, `41.2us, delivered 1 to main.mutations`, from the `pump delivered`
+   and `<topic> batch` rows before it, which are left out too. The tape keeps every row; only the listing changed
+   (`Listing`).
 3. **Say the rest in words:** the pairs in B (gate, wake.post, park and wake, open and close).
 4. **Write the C rows into `framework-notes.md`** as one FN entry: rows should name what they are about (pump,
    mailbox, node, state, window).

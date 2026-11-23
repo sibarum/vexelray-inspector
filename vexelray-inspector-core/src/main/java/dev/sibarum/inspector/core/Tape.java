@@ -187,15 +187,6 @@ public record Tape(List<Second> seconds) {
     /** The order the rows panel shows rows in: by time, then by sequence. */
     static final Comparator<Row> ORDER = Comparator.comparingLong(Row::atNanos).thenComparingLong(Row::seq);
 
-    /**
-     * Whether a row is one the rows panel, the events window and Up and Down go through: every row the run sent, and
-     * not the Inspector's own readings of its process ({@link ProcessMeter}), which arrive four times a second and are
-     * read only by the strip's CPU and Memory.
-     */
-    static boolean listed(Row r) {
-        return !ProcessMeter.isSample(r);
-    }
-
     /** How many of the newest rows {@link #newest} looks among: arrival order is time order but for a late thread's. */
     static final int TAIL = 256;
 
@@ -218,9 +209,11 @@ public record Tape(List<Second> seconds) {
         while (at + 1 < seconds.size() && seconds.get(at + 1).fromNanos() <= atNanos) {
             at++;
         }
+        Listing listing = new Listing();
         for (int i = Math.max(0, at - 1); i <= Math.min(seconds.size() - 1, at + 1); i++) {
-            for (Row r : seconds.get(i).rows()) {
-                if (!listed(r)) {
+            for (Row kept : seconds.get(i).rows()) {
+                Row r = listing.shown(kept);
+                if (r == null) {
                     continue;
                 }
                 if (ORDER.compare(r, pivot) <= 0) {
@@ -254,8 +247,11 @@ public record Tape(List<Second> seconds) {
         int more = -1;
         for (int i = back ? Math.min(at + 1, seconds.size() - 1) : at; i >= 0 && i < seconds.size() && more != 0;
                 i += back ? -1 : 1) {
-            for (Row r : seconds.get(i).rows()) {
-                if (!listed(r)) {
+            // Each second walked in the order it arrived, whichever way the seconds are taken.
+            Listing listing = new Listing();
+            for (Row kept : seconds.get(i).rows()) {
+                Row r = listing.shown(kept);
+                if (r == null) {
                     continue;
                 }
                 int c = ORDER.compare(r, from);
@@ -321,14 +317,20 @@ public record Tape(List<Second> seconds) {
 
     /** The {@code count} newest rows, the newest selected, read from the last {@link #TAIL} to arrive. */
     RowsAround newest(String run, int count) {
-        List<Row> before = new ArrayList<>(count + 1);
-        int left = TAIL;
-        for (int i = seconds.size() - 1; i >= 0 && left > 0; i--) {
+        // The tail found newest first, then listed oldest first: a drain is said with the count written before it.
+        List<Row> tail = new ArrayList<>(TAIL);
+        for (int i = seconds.size() - 1; i >= 0 && tail.size() < TAIL; i--) {
             List<Row> rows = seconds.get(i).rows();
-            for (int j = rows.size() - 1; j >= 0 && left > 0; j--, left--) {
-                if (listed(rows.get(j))) {
-                    keep(before, rows.get(j), count, true);
-                }
+            for (int j = rows.size() - 1; j >= 0 && tail.size() < TAIL; j--) {
+                tail.add(rows.get(j));
+            }
+        }
+        List<Row> before = new ArrayList<>(count + 1);
+        Listing listing = new Listing();
+        for (int j = tail.size() - 1; j >= 0; j--) {
+            Row r = listing.shown(tail.get(j));
+            if (r != null) {
+                keep(before, r, count, true);
             }
         }
         return window(run, before, List.of(), count);

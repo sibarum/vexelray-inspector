@@ -23,7 +23,7 @@ import sibarum.atchung.Sender;
  * <p><b>Draws only while its window is up.</b> A closed window's tree is never drained, so every edit made to it waits
  * in its mailbox until the window opens, and a stretch that moves builds its rows again as new nodes, which no later
  * edit folds away. Following a busy run with this window closed filled that mailbox and hung the main thread on itself
- * (FN-27). So while the window is closed this only keeps what it is told, and shows the last of it when it opens.
+ * (FN-28). So while the window is closed this only keeps what it is told, and shows the last of it when it opens.
  */
 @View(window = EventsWindow.KEY)
 final class EventsView {

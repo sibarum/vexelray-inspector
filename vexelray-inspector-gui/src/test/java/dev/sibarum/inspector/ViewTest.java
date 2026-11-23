@@ -327,7 +327,7 @@ class ViewTest {
     /**
      * A closed window's tree is never drained, so a stretch shown in it would wait there, and one that moves builds its
      * rows again each time: following a busy run with the window closed once hung the main thread on that full mailbox
-     * (FN-27). Told while closed, the window shows nothing until it opens, and then the last stretch it was told.
+     * (FN-28). Told while closed, the window shows nothing until it opens, and then the last stretch it was told.
      */
     @Test
     void theEventsWindowShowsNothingWhileClosedAndTheLastStretchWhenItOpens() throws InterruptedException {

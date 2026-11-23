@@ -393,7 +393,7 @@ overflows.
 It costs every application that puts a select in a row of other controls a guess at how long its values can be.
 Upstream, the strip could clip its value text to its box, with an ellipsis, as a text field clips what it holds.
 
-## FN-27 · A closed window's tree takes every edit and applies none, and when its mailbox fills the main thread waits on itself 🔬
+## FN-28 · A closed window's tree takes every edit and applies none, and when its mailbox fills the main thread waits on itself 🔬
 
 Two Inspectors inspecting each other (2026-11-23, about 89,000 rows a second between them) each hung: the main
 thread made no progress for 10 s and the watchdog ended it. Its stack was `EventsView.slice` → `EventsWindow.show` →

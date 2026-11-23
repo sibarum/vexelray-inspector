@@ -392,3 +392,30 @@ overflows.
 
 It costs every application that puts a select in a row of other controls a guess at how long its values can be.
 Upstream, the strip could clip its value text to its box, with an ellipsis, as a text field clips what it holds.
+
+## FN-27 · Rows name the kind of work, not what it was about 🔬
+
+A reader of the rows panel wants each row to say what happened, to what, and why. Most rows say only the first. The
+Inspector's [row audit](row-audit.md) (2026-11-21, 186,807 rows of its own run) found that about 105 of 130 kinds are
+shown as written, and for most of them the detail is a duration or a count. The Inspector now folds or rewords what it
+can from rows already recorded (`PassParts` for a pass's breakdown; `Listing` for drains, publishes, baton passes,
+parks and wakes). These are the rows it cannot finish, because the name it needs was never written:
+
+| row | written at | what is missing | what it could write |
+| --- | --- | --- | --- |
+| `pump drain`, `pump delivered` | atchung `Pump.java:194,203,298,300` | which pump. A `Pump` has no name, and the GUI's two pumps drain one after the other on main. The Inspector names a drain from the `<topic> batch` rows inside it, but a drain that emptied nothing has none | the pump's name in the detail, `main.input 46.2us`, as `Gui` names its trees |
+| `deliver`, `enqueue`, `drop` | atchung `PumpedReg.java:216-290,492,709,729` | never written for the GUI's mailboxes: `PumpedReg` writes them only for a named mailbox (`rowName = mailbox`), and the GUI subscribes its own unnamed, so no `deliver` row is in the sample | the GUI naming its mailboxes by tree and topic (`main.mutations`), which would also make a full mailbox say whose it is |
+| `mutation layout` / `draw` / `unchanged` / … | vexelray-gui `Reconciler.java:1399-1411` | which widget: the detail is `SetProp node=75 PADDING_X=null`, and nothing in the recording maps a node id to a widget, a landmark or an address (only the automation tree knows, and it is not recorded) | the node's landmark or `Gui.address` when it has one, or a row when a node is made (`node 75 = main/calc.display`) that a reader can join on |
+| `<topic>` publish, `uncaused <thread>` | atchung `Atchung.java:99,118` | who published it and for what: 14,184 publishes on main in the sample had no cause, and the count names only the thread | the publishing component's name; and, for the GUI's own publishes, the cause of the frame they were made in |
+| `state <committer>` (`state set`) | atchung `State.java:106` | which state: the zone is named by the committer (`set`, `replace`), and every state has those | the state's name before the committer's, `state Doc.set` |
+| frame `wake`, `wake.wired` | vexelray-gui `Gui.java:1648,2554` | which window: `Gui@1aa7ecca` is an identity hash, though `Gui.name()` exists | `Gui.name()` in place of the hash, `mutation on main` |
+| `gate.woke` | kronometer `Gate.java:59` | anything: its detail is empty. The Inspector pairs it with the `gate.open -> <thread>` before it, which works only while both are in the stretch read | who opened the gate, `<- kron-kernel` |
+| `effect@<clock>` | kronometer `Kron.java:678` | whose effect: the span is named by the clock alone, so 565 effects in the sample on `shred-0` are indistinguishable | a name given at `Kron.effect(...)`, or the caller's class |
+
+What it costs: each of these is a row the reader sees and cannot act on, and they are the bulk of the rows. The
+Inspector's guesses (a drain named by its batch rows, a handoff by its gates) hold only while every row they lean on is
+in the stretch read, and say nothing when it is not.
+
+What the framework could do: one rule for every probe call, that a row names the thing it is about (the pump, mailbox,
+node, state, window or effect), with the name chosen once, where the thing is made, and not composed on the hot path.
+Most of the names already exist (`Gui.name()`, a mailbox's name, `Topic.name()`); the rows just do not use them.

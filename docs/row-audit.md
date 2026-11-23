@@ -104,4 +104,5 @@ finding about the Inspector's view, or the framework's comparison of `SDG` value
    anywhere in the listing.
 4. **Write the C rows into `framework-notes.md`** as one FN entry: rows should name what they are about (pump,
    mailbox, node, state, window).
+   *Done 2026-11-23:* [FN-27](framework-notes.md), with each row's call site in the stack and the name it could write.
 5. **Look into the unchanged GUI changes** separately.

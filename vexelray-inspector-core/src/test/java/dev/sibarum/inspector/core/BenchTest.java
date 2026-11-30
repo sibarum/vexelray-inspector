@@ -1071,6 +1071,61 @@ class BenchTest {
         assertTrue(m.ahead().isEmpty(), "nothing left waiting for a pass");
     }
 
+    /** A pass that draws, presenting at {@code at}, then parks for {@code park}. */
+    private static List<Row> aPassThatDraws(long pass, long at, String park) {
+        return List.of(
+                new Row(pass * 10, at - MS, 0L, pass, "main", "draw", "emit canvas", "600us", ""),
+                new Row(pass * 10 + 1, at, 0L, pass, "main", "gpu", "present frame", "1ms", ""),
+                new Row(pass * 10 + 2, at + 10_000, 0L, pass, "main", "frame", "frame", "2ms", ""),
+                new Row(pass * 10 + 3, at + 20_000, 0L, pass, "main", "frame", "frame.present", "#" + pass, ""),
+                new Row(pass * 10 + 4, at + 30_000, 0L, pass, "main", "frame", "loop.park", park, ""));
+    }
+
+    /** The glance over the passes drawing at {@code ats}, each parking for the {@code parks} beside it. */
+    private static Messages.Glance glanceOf(long[] ats, String... parks) {
+        List<Row> rows = new ArrayList<>();
+        for (int i = 0; i < ats.length; i++) {
+            rows.addAll(aPassThatDraws(i + 1, ats[i], parks[i]));
+        }
+        return Model.EMPTY.fold(rows, Long.MAX_VALUE).glance(0L, 10_000 * MS);
+    }
+
+    @Test
+    void theFrameTimeLeavesOutAGapTheLoopWentIdleIn() {
+        long[] ats = new long[20];
+        String[] parks = new String[20];
+        for (int i = 0; i < 20; i++) {
+            ats[i] = 16 * MS * (i + 1) + (i < 10 ? 0 : 2_000 * MS);
+            parks[i] = i == 9 ? "forever" : "15ms";
+        }
+        Messages.Glance g = glanceOf(ats, parks);
+        assertEquals(16 * MS, g.frameP50Nanos());
+        assertEquals(16 * MS, g.frameP95Nanos(), "the 2 s the loop parked forever after a draw is not a frame");
+
+        // The Calculator typed into (2026-11-30): a 200 ms park after every keystroke's draw, the next key 150 ms on.
+        parks[9] = "200ms";
+        for (int i = 10; i < 20; i++) {
+            ats[i] = ats[9] + 150 * MS + 16 * MS * (i - 10);
+        }
+        assertEquals(16 * MS, glanceOf(ats, parks).frameP95Nanos(), "nor is a pause in a long park");
+
+        // A drag: every draw parks 200 ms, and the pointer wakes it 16 ms on.
+        java.util.Arrays.fill(parks, "200ms");
+        long[] drag = new long[20];
+        for (int i = 0; i < 20; i++) {
+            drag[i] = 16 * MS * (i + 1);
+        }
+        assertEquals(16 * MS, glanceOf(drag, parks).frameP95Nanos(), "a short gap is a frame, whatever the park");
+
+        // An animation's hitch: 15 ms parks, one draw 150 ms late.
+        java.util.Arrays.fill(parks, "15ms");
+        drag[10] = drag[9] + 150 * MS;
+        for (int i = 11; i < 20; i++) {
+            drag[i] = drag[i - 1] + 16 * MS;
+        }
+        assertEquals(150 * MS, glanceOf(drag, parks).frameP95Nanos(), "a hitch with no long park in it is a frame");
+    }
+
     @Test
     void aPassSaysWhereItsTimeWentAndWhatItsGuiChangesDid() {
         // Pass #24 of a run of the Inspector itself (2026-11-21), its GUI changes cut to five; the rows in their order.
@@ -1377,6 +1432,38 @@ class BenchTest {
         assertEquals(8 * MS, newest.unaccounted(), "no rows said what the loop did between");
         tell(Messages.STEP_EVENT_TOPIC, new StepEvent(Model.MAIN, -1, 25 * MS));
         assertEquals("pass #2", ledger().accounts().getFirst().turn(), "stopped: the cursor's pass");
+    }
+
+    @Test
+    void anExportedFramesRowsAreReadAcrossAParkOfSeconds() {
+        long s = Tape.SECOND;
+        List<Row> rows = List.of(
+                new Row(1, 10 * s - MS, 0L, 4L, "main", "frame", "frame", "1ms", ""),
+                new Row(2, 10 * s, 0L, 5L, "main", "frame", "frame", "1ms", ""),
+                new Row(3, 10 * s + MS, 0L, 5L, "main", "frame", "loop.park", "forever", ""),
+                new Row(4, 16 * s, 0L, 5L, "main", "frame", "wait for events", "6s", ""),
+                new Row(5, 16 * s + MS, 0L, 6L, "main", "frame", "frame", "1ms", ""));
+        Tape tape = Tape.EMPTY;
+        for (Row r : rows) {
+            tape = tape.add(List.of(r), r.atNanos(), Bench.RETAIN);
+        }
+        assertEquals(rows.subList(1, 4), Bench.framesRows(tape, 10 * s, 5L),
+                "the park's end, six seconds on, is the frame's too");
+    }
+
+    @Test
+    void stoppedInARestOfSecondsTheLedgerReadsFurtherUntilItsPassIsWhole() {
+        attached(ONE);
+        List<Row> rows = new ArrayList<>();
+        long[] ends = {10 * MS, 20 * MS, 6_020 * MS, 6_030 * MS};
+        for (int i = 0; i < ends.length; i++) {
+            rows.add(new Row(i + 1, ends[i], 0L, i + 1, "main", "frame", "frame", "2ms", ""));
+        }
+        tell(Messages.ROWS_TOPIC, new Rows(ONE.name(), 0, 0, rows));
+        tell(Messages.STEP_EVENT_TOPIC, new StepEvent(Model.MAIN, -1, 3_000 * MS));
+        Messages.Account main = ledger().accounts().getFirst();
+        assertEquals("pass #2", main.turn(), "three seconds from either pass, the cursor's is still found");
+        assertEquals(6_018 * MS, main.toNanos());
     }
 
     // ------------------------------------------------------------------ the rows panel

@@ -1788,7 +1788,7 @@ final class View {
                 : String.format(Locale.ROOT, "%.0f", r.perSecond(r.draws()));
         String drew = r.draws() == 0 ? "idle: nothing drawn"
                 : r.heldForGpu() > 0 ? r.heldForGpu() + " held for the GPU" : "drawn a second";
-        Tile frame = g.frameP50Nanos() < 0 ? new Tile("-", "under two frames")
+        Tile frame = g.frameP50Nanos() < 0 ? new Tile("-", r.draws() < 2 ? "under two frames" : "idle between draws")
                 : new Tile(String.format(Locale.ROOT, "%.1f ms", g.frameP50Nanos() / 1e6),
                 String.format(Locale.ROOT, "p95 %.1f ms", g.frameP95Nanos() / 1e6));
         return List.of(new Tile(fps, drew), frame,

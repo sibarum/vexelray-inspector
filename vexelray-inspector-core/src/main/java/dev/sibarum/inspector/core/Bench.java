@@ -509,8 +509,18 @@ public final class Bench {
             }
             String logic = logicThread(kept);
             if (paused) {
-                return ClockLedger.at(run, island.tape().near(cursor, ClockLedger.SPAN, ClockLedger::reads), cursor,
-                        logic);
+                // A second either side, then further while a clock's turn is not whole in it: an unfocused window's
+                // park, or an idle logic lane's, is a turn of many seconds, with few rows to read across it.
+                for (long span = ClockLedger.SPAN; ; span *= 4) {
+                    LedgerAt l = ClockLedger.at(run, island.tape().near(cursor, span, ClockLedger::reads), cursor,
+                            logic);
+                    if (span >= ClockLedger.REACH || l.accounts().stream()
+                            .filter(a -> !a.clock().equals(ClockLedger.JOBS))
+                            .filter(a -> !logic.isEmpty() || !a.clock().equals(Model.LOGIC))
+                            .noneMatch(a -> a.turn().isEmpty())) {
+                        return l;
+                    }
+                }
             }
             // Following, on every batch: the newest rows only, read back a widening window until the main thread's and
             // drawing's turns are whole in it, rather than the seconds either side.
@@ -935,8 +945,14 @@ public final class Bench {
     /** The id the bench's save picker is asked and answered by, so another part's {@link Picked} is not taken as it. */
     static final long EXPORT_PICK = 0x1E5_E0F7L;
 
-    /** How far either side of the cursor the frame's rows are looked for: a pass longer than this is cut. */
+    /**
+     * How far either side of the cursor the frame's rows are first looked for, four times as far until rows of the
+     * passes either side of it are found, as an unfocused window's park makes a pass of many seconds.
+     */
     static final long FRAME_REACH = 2 * Tape.SECOND;
+
+    /** How far either side of the cursor the frame's rows are looked for at most: a pass longer than this is cut. */
+    static final long FRAME_REACH_MOST = 32 * Tape.SECOND;
 
     /**
      * Export frame: following, pause first where the view's lane comes to rest, as Space does; then ask where to save.
@@ -998,11 +1014,33 @@ public final class Bench {
         List<Row> rows = new ArrayList<>();
         if (frame > 0) {
             Tape tape = s.paused() ? s.island().tape() : s.tape();
-            rows.addAll(tape.near(details.atNanos(), FRAME_REACH, r -> r.frame() == frame));
+            rows.addAll(framesRows(tape, details.atNanos(), frame));
             rows.sort(Tape.ORDER);
         }
         return FrameCsv.of(named(s.title(), s.run()), s.first(), frame, details, s.readouts(at), s.traced(hops),
                 s.ledger(), s.flows(at), around, rows);
+    }
+
+    /**
+     * The rows of pass {@code frame} on {@code tape} near {@code atNanos}: read {@link #FRAME_REACH} either side, then
+     * further until a row of an earlier pass and one of a later are in the read too, to {@link #FRAME_REACH_MOST}.
+     */
+    static List<Row> framesRows(Tape tape, long atNanos, long frame) {
+        for (long reach = FRAME_REACH; ; reach *= 4) {
+            List<Row> own = new ArrayList<>();
+            boolean earlier = false;
+            boolean later = false;
+            for (Row r : tape.near(atNanos, reach, r -> r.frame() > 0)) {
+                if (r.frame() == frame) {
+                    own.add(r);
+                }
+                earlier |= r.frame() < frame;
+                later |= r.frame() > frame;
+            }
+            if (earlier && later || reach >= FRAME_REACH_MOST) {
+                return own;
+            }
+        }
     }
 
     /** What the picker offers to save as: the run and the frame, with nothing a file name cannot hold. */

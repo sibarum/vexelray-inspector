@@ -64,6 +64,28 @@ class TapeTest {
     }
 
     @Test
+    void aRowArrivingSecondsLateIsStillFoundAroundItsMomentAndSteppedOnto() {
+        Row a = row(1, 10 * S, "");
+        Row b = row(2, 10 * S + 5, "");
+        Row c = row(3, 11 * S + 1, "");
+        Row d = row(4, 12 * S + 1, "");
+        Row late = row(9, 10 * S + 7, "");   // a parked thread's, arriving three seconds after it was stamped
+        Row e = row(5, 13 * S + 2, "");
+        Tape tape = Tape.EMPTY.add(List.of(a, b), b.atNanos(), Bench.RETAIN)
+                .add(List.of(c), c.atNanos(), Bench.RETAIN)
+                .add(List.of(d), d.atNanos(), Bench.RETAIN)
+                .add(List.of(late, e), e.atNanos(), Bench.RETAIN);
+        assertEquals(4, tape.seconds().size());
+        assertEquals(10 * S + 7, tape.seconds().get(2).oldestNanos(), "kept in the second it arrived in, d's");
+        assertEquals(List.of(a, b, late, c), tape.around("run", 10 * S + 7, 5).rows(),
+                "the late row where it was stamped; d's second holds it, but d is past the seconds either side");
+        assertEquals(late, tape.next(b, false), "Down from b");
+        assertEquals(c, tape.next(late, false));
+        assertEquals(late, tape.next(c, true), "Up from c");
+        assertEquals(b, tape.next(late, true));
+    }
+
+    @Test
     void theProcessReadingsAreKeptButNotListedOrSteppedOnto() {
         Row a = row(1, 10 * S, "");
         Row reading = ProcessMeter.row(new ProcessMeters.Sample(1_000_000L, 300L << 20, 16L << 30, 8L << 30, 20),

@@ -511,8 +511,9 @@ public final class Messages {
      * and how much of the time its two busiest threads were at work. Read from the rows, so they rewind as every
      * panel does.
      *
-     * @param frameP50Nanos  from one draw's present to the next, the median, over the draws in the stretch; -1 with
-     *                       fewer than two, as an idle application draws nothing and so has no frame time
+     * @param frameP50Nanos  from one draw's present to the next, the median, over the draws in the stretch, leaving
+     *                       out a gap of 100 ms or more the loop went idle in, parking forever or as long with no frame
+     *                       due ({@code Model.IDLE_PARK}); -1 with no gap left, as an idle application draws nothing
      * @param frameP95Nanos  the 95th percentile; -1 with fewer than two draws
      * @param mainBusyNanos  how long the main thread spent in its loop's passes within the stretch: everything but
      *                       waiting for events, so a pass held on the GPU counts as busy

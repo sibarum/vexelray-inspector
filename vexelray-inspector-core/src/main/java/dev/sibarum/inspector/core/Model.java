@@ -1431,20 +1431,52 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
 
     /**
      * The glance over the events of this model ending after {@code from} and at or before {@code to}: the gaps between
-     * consecutive draws' presents, both in the stretch; and the main thread's passes and the logic's ticks, each cut to
-     * the stretch, added up.
+     * consecutive draws' presents, both in the stretch, leaving out a gap the loop went idle in ({@link #idleBetween});
+     * and the main thread's passes and the logic's ticks, each cut to the stretch, added up.
      */
     Messages.Glance glance(long from, long to) {
         long[] presents = lane(DRAWING).marks().stream()
                 .filter(m -> m.toNanos() > from && m.toNanos() <= to && m.kind().equals(DRAW))
                 .mapToLong(Mark::toNanos).sorted().toArray();
-        long[] gaps = new long[Math.max(0, presents.length - 1)];
+        long[] idle = lane(MAIN).marks().stream().filter(Model::idled).mapToLong(Mark::toNanos).sorted().toArray();
+        long[] kept = new long[Math.max(0, presents.length - 1)];
+        int n = 0;
         for (int i = 1; i < presents.length; i++) {
-            gaps[i - 1] = presents[i] - presents[i - 1];
+            if (presents[i] - presents[i - 1] < IDLE_PARK || !idleBetween(idle, presents[i - 1], presents[i])) {
+                kept[n++] = presents[i] - presents[i - 1];
+            }
         }
+        long[] gaps = Arrays.copyOf(kept, n);
         Arrays.sort(gaps);
         return new Messages.Glance(gaps.length == 0 ? -1L : percentile(gaps, 0.50),
                 gaps.length == 0 ? -1L : percentile(gaps, 0.95), busy(MAIN, PASS, from, to), busy(LOGIC, "", from, to));
+    }
+
+    /**
+     * A park this long or longer is the loop with no frame due, waiting on the person or a timer: a loop that animates
+     * parks only until the ceiling's next slot. A gap between draws this long with such a park in it is the person's
+     * pause, not a frame; a shorter one is a frame, as a drag's are, woken by the pointer from a long park.
+     */
+    static final long IDLE_PARK = 100_000_000L;
+
+    /** Whether a pass parked with no frame due after it: {@code forever}, or for {@link #IDLE_PARK} or longer. */
+    private static boolean idled(Mark pass) {
+        if (!pass.kind().equals(PASS)) {
+            return false;
+        }
+        String park = pass.field(PARKED);
+        return park.equals("forever") || Durations.nanos(park) >= IDLE_PARK;
+    }
+
+    /**
+     * Whether a pass in {@code idleEnds} (the ends of the passes that {@link #idled}, sorted) ended after the present
+     * at {@code from} and before the one at {@code to}: the pass that drew {@code from} parks after it, and the pass
+     * that drew {@code to} ends after it.
+     */
+    static boolean idleBetween(long[] idleEnds, long from, long to) {
+        int at = Arrays.binarySearch(idleEnds, from + 1);
+        int first = at >= 0 ? at : -at - 1;
+        return first < idleEnds.length && idleEnds[first] < to;
     }
 
     /** How long {@code lane}'s events of {@code kind} (any, when empty) spent within {@code from} to {@code to}. */

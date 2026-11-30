@@ -634,8 +634,9 @@ Each step ends with something to watch or something an agent can ask, and lands 
   its ticks cannot be told from the widgets' (FN-8); a job writes no rows (FN-15) and its line says that. The threads
   table stands under the details and the rows, its places changed in place, never focused. A draw carries its
   recording as a field (`Recording`), and the readouts its p50 and p95 over the second. Paused, the ledger reads the
-  rows within a second of the cursor; following, on every batch, only the rows it takes (`ClockLedger.reads`), back
-  from the newest a window that widens from 50 ms until the main thread's and drawing's turns are whole (`Tape.since`).
+  rows within a second of the cursor, then four times as far until its turns are whole, to 16 s; following, on every
+  batch, only the rows it takes (`ClockLedger.reads`), back from the newest a window that widens from 50 ms until the
+  main thread's and drawing's turns are whole (`Tape.since`).
   **Measured 2026-11-02.** *The bench alone* (`BenchMeasureTest`, the 13.7 s recording looped for 70 s): slices 1 and
   2 as first built, rereading two seconds of rows on every batch for the ledger and the readouts, put a batch at p50
   1.45 ms and 2.7 KB a row; as built, p50 0.07 ms, p95 about 0.5 ms, max 3.5 ms, 640 bytes a row, against R4's last

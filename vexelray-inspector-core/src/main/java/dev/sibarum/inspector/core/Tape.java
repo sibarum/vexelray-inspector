@@ -44,8 +44,10 @@ public record Tape(List<Second> seconds) {
      * @param rows      the rows that arrived while it was the newest second, in their order
      * @param causes    the causes its rows carry, as a filter that can say one is there when it is not, never the other
      *                  way: so that a path reads the seconds its cause is in, not the whole tape
+     * @param oldestNanos the earliest stamp among its rows, earlier than {@code fromNanos} when a late thread's row
+     *                  arrived in it; so that a row kept more than a second after it was stamped is still found
      */
-    public record Second(long fromNanos, Model start, List<Row> rows, Causes causes) {
+    public record Second(long fromNanos, Model start, List<Row> rows, Causes causes, long oldestNanos) {
         public Second {
             rows = Appended.of(rows);
         }
@@ -128,17 +130,20 @@ public record Tape(List<Second> seconds) {
         Model start;
         Appended<Row> rows;
         Causes causes;
+        long oldest;
         if (out.isEmpty()) {
             from = batch.getFirst().atNanos();
             start = Model.EMPTY;
             rows = Appended.of();
             causes = Causes.NONE;
+            oldest = Long.MAX_VALUE;
         } else {
             Second last = out.removeLast();
             from = last.fromNanos();
             start = last.start();
             rows = Appended.of(last.rows());
             causes = last.causes();
+            oldest = last.oldestNanos();
         }
         // The batch a run at a time, each run inside one second.
         int run = 0;
@@ -148,20 +153,29 @@ public record Tape(List<Second> seconds) {
                 List<Row> part = batch.subList(run, i);
                 rows = rows.plus(part);
                 run = i;
-                out.add(new Second(from, start, rows, causes.plus(part)));
+                out.add(new Second(from, start, rows, causes.plus(part), oldest(oldest, part)));
                 start = start.fold(rows, Long.MAX_VALUE);
                 from += SECOND * ((r.atNanos() - from) / SECOND);
                 rows = Appended.of();
                 causes = Causes.NONE;
+                oldest = Long.MAX_VALUE;
             }
         }
         List<Row> part = batch.subList(run, batch.size());
-        out.add(new Second(from, start, rows.plus(part), causes.plus(part)));
+        out.add(new Second(from, start, rows.plus(part), causes.plus(part), oldest(oldest, part)));
         long cut = Bench.since(newestNanos, retainNanos);
         while (out.size() > 1 && out.get(1).fromNanos() <= cut) {
             out.removeFirst();
         }
         return new Tape(out);
+    }
+
+    /** The earlier of {@code oldest} and the earliest stamp among {@code rows}. */
+    private static long oldest(long oldest, List<Row> rows) {
+        for (Row r : rows) {
+            oldest = Math.min(oldest, r.atNanos());
+        }
+        return oldest;
     }
 
     /**
@@ -194,7 +208,7 @@ public record Tape(List<Second> seconds) {
      * The {@code count} rows around {@code atNanos} in {@link #ORDER}, the newest at or before it selected, with half
      * the rest after it where there are that many, for {@code run}'s rows panel. A row is kept in the second it is
      * stamped in or a later one, where it arrived, so the rows near a moment are read from its second and the ones
-     * either side: a row later than that by a second is not found.
+     * either side, and a row kept in a later second still, found by its {@link Second#oldestNanos}.
      */
     RowsAround around(String run, long atNanos, int count) {
         return around(run, key(atNanos), count);
@@ -210,10 +224,16 @@ public record Tape(List<Second> seconds) {
             at++;
         }
         Listing listing = new Listing();
-        for (int i = Math.max(0, at - 1); i <= Math.min(seconds.size() - 1, at + 1); i++) {
+        // Past the second after the pivot's, only a second holding a row later than a second, and only that row.
+        long bound = at + 2 < seconds.size() ? seconds.get(at + 2).fromNanos() : Long.MAX_VALUE;
+        for (int i = Math.max(0, at - 1); i < seconds.size(); i++) {
+            boolean beyond = i > at + 1;
+            if (beyond && seconds.get(i).oldestNanos() >= bound) {
+                continue;
+            }
             for (Row kept : seconds.get(i).rows()) {
                 Row r = listing.shown(kept);
-                if (r == null) {
+                if (r == null || beyond && r.atNanos() >= bound) {
                     continue;
                 }
                 if (ORDER.compare(r, pivot) <= 0) {
@@ -236,7 +256,8 @@ public record Tape(List<Second> seconds) {
     /**
      * The row next after {@code from} in {@link #ORDER}, or the one before it when {@code back}; null when there is none.
      * Read from the second {@code from} is in onward, or back from the one after it, since a late row is kept a second
-     * after it was stamped, until a second has one and the next has been read too.
+     * after it was stamped, until a second has one and the next has been read too; then any later second whose
+     * {@link Second#oldestNanos} says it holds a row later still that could be nearer.
      */
     Row next(Row from, boolean back) {
         int at = 0;
@@ -245,22 +266,37 @@ public record Tape(List<Second> seconds) {
         }
         Row best = null;
         int more = -1;
-        for (int i = back ? Math.min(at + 1, seconds.size() - 1) : at; i >= 0 && i < seconds.size() && more != 0;
-                i += back ? -1 : 1) {
-            // Each second walked in the order it arrived, whichever way the seconds are taken.
-            Listing listing = new Listing();
-            for (Row kept : seconds.get(i).rows()) {
-                Row r = listing.shown(kept);
-                if (r == null) {
-                    continue;
-                }
-                int c = ORDER.compare(r, from);
-                if (back ? c < 0 && (best == null || ORDER.compare(r, best) > 0)
-                        : c > 0 && (best == null || ORDER.compare(r, best) < 0)) {
-                    best = r;
-                }
-            }
+        int first = back ? Math.min(at + 1, seconds.size() - 1) : at;
+        int highest = first;
+        for (int i = first; i >= 0 && i < seconds.size() && more != 0; i += back ? -1 : 1) {
+            best = nearer(seconds.get(i), from, back, best);
+            highest = Math.max(highest, i);
             more = best == null ? -1 : more < 0 ? 1 : more - 1;
+        }
+        // A row kept more than a second after it was stamped: in a later second, found by its oldest stamp.
+        for (int i = highest + 1; i < seconds.size(); i++) {
+            long bound = back ? from.atNanos() : best == null ? Long.MAX_VALUE : best.atNanos();
+            if (seconds.get(i).oldestNanos() <= bound) {
+                best = nearer(seconds.get(i), from, back, best);
+            }
+        }
+        return best;
+    }
+
+    /** The row of {@code second} next after {@code from} (before it, when {@code back}), or {@code best} if nearer. */
+    private static Row nearer(Second second, Row from, boolean back, Row best) {
+        // Each second walked in the order it arrived, whichever way the seconds are taken.
+        Listing listing = new Listing();
+        for (Row kept : second.rows()) {
+            Row r = listing.shown(kept);
+            if (r == null) {
+                continue;
+            }
+            int c = ORDER.compare(r, from);
+            if (back ? c < 0 && (best == null || ORDER.compare(r, best) > 0)
+                    : c > 0 && (best == null || ORDER.compare(r, best) < 0)) {
+                best = r;
+            }
         }
         return best;
     }

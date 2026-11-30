@@ -388,11 +388,11 @@ class ViewTest {
         Messages.LedgerAt l = new Messages.LedgerAt("run", List.of(
                 new Messages.Account(Model.MAIN, "pass #7", 0L, 10 * ms, 3 * ms, ms / 2, 5 * ms, 3 * ms / 2, ms, 1,
                         3 * ms / 2, ""),
-                Messages.Account.none(Model.DRAWING, "no whole draw within a second of the cursor")));
+                Messages.Account.none(Model.DRAWING, "no whole draw near the cursor")));
         assertEquals(List.of(List.of(Model.MAIN, "pass #7", "10.00 ms", "3.00 ms  30%", "0.50 ms   5%",
                         "5.00 ms  50%", "1.50 ms  15%", "1.00 ms  10%", "1", "1.50 ms", ""),
                 List.of(Model.DRAWING, "", "", "", "", "", "", "", "", "",
-                        "no whole draw within a second of the cursor")), View.threadCells(l));
+                        "no whole draw near the cursor")), View.threadCells(l));
         shell.bus().publish(Messages.LEDGER_TOPIC, l);
         eventually("the ledger shown", () -> wiring.ui().threadCells(0).equals(View.threadCells(l).get(0)));
     }
@@ -837,6 +837,10 @@ class ViewTest {
                         new View.Tile("0 %", "in loop passes"), new View.Tile("0 %", "0 ticks a second"),
                         new View.Tile("-", "not read"), new View.Tile("-", "not read")),
                 View.glance(idle), "an idle run draws nothing, so it has no frame time; nor a recording, a process");
+        Readouts paused = new Readouts("r", 0L, 1_000_000_000L, false, 2, 0, 0, 400_000, 420_000, 420_000, 0, 0, 0,
+                0, 0, Optional.empty(), Optional.empty(), Optional.empty(), Messages.Glance.NONE);
+        assertEquals(new View.Tile("-", "idle between draws"), View.glance(paused).get(1),
+                "two draws with the loop idle between them, as a blinking caret's, are not a frame");
         assertEquals("1.5 GB", View.bytes(3 * gib / 2));
         assertEquals("-", View.glance(new Readouts("", 0L, 0L, false, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)).getFirst()
                 .figure(), "nothing attached");

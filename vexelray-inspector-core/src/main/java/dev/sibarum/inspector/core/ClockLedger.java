@@ -4,6 +4,7 @@ import dev.sibarum.inspector.core.Messages.Account;
 import dev.sibarum.inspector.core.Messages.LedgerAt;
 import dev.sibarum.inspector.core.Messages.Row;
 
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -65,8 +66,11 @@ public final class ClockLedger {
     /** A tick's deadline: still atchung's 8 ms placeholder (ROADMAP phase 4). */
     static final long TICK_DEADLINE = 8_000_000L;
 
-    /** How far either side of the moment its rows are read: a turn longer than this is not found. */
+    /** How far either side of the moment its rows are first read, four times as far while a turn is not whole. */
     static final long SPAN = 1_000_000_000L;
+
+    /** How far either side of the moment its rows are read at most: a turn longer than this is not found. */
+    static final long REACH = 16 * SPAN;
 
     /**
      * How far past a stretch's ends its rows are read: a zone's row is written when it ends, so the turn after the
@@ -116,6 +120,50 @@ public final class ClockLedger {
 
     /** A span a row said: from {@code from} to {@code to}, on the machine's clock. */
     private record Span(long from, long to, Row row) {
+    }
+
+    /**
+     * Spans oldest first, and for each the latest end of any up to it, so the first that may reach a moment is found by
+     * a search however long the spans before it ran: an unfocused window's park, or an idle lane's, lasts minutes.
+     */
+    private static final class Spans extends AbstractList<Span> {
+        private final List<Span> spans;
+        private final long[] reach;
+
+        Spans(List<Span> sorted) {
+            spans = sorted;
+            reach = new long[sorted.size()];
+            long most = Long.MIN_VALUE;
+            for (int i = 0; i < reach.length; i++) {
+                most = Math.max(most, sorted.get(i).to());
+                reach[i] = most;
+            }
+        }
+
+        @Override
+        public Span get(int i) {
+            return spans.get(i);
+        }
+
+        @Override
+        public int size() {
+            return spans.size();
+        }
+
+        /** The first that ends at or after {@code atNanos}, or one after it: none before it does. */
+        int firstReaching(long atNanos) {
+            int lo = 0;
+            int hi = reach.length;
+            while (lo < hi) {
+                int mid = (lo + hi) >>> 1;
+                if (reach[mid] < atNanos) {
+                    lo = mid + 1;
+                } else {
+                    hi = mid;
+                }
+            }
+            return lo;
+        }
     }
 
     /** The account of a clock's {@code i}th turn, saying {@code note} of it. */
@@ -200,7 +248,10 @@ public final class ClockLedger {
             common.add(LONGEST_WAKE);
         }
         int n = each.size();
-        String turns = n + " " + (n == 1 ? what : what.endsWith("s") ? what + "es" : what + "s");
+        String plural = what.endsWith("s") ? what + "es" : what + "s";
+        String turns = n + " " + (n == 1 ? what : plural);
+        // The readouts count what ends inside a stretch, so their count can be one more: say which these are.
+        common.add("whole " + plural + " only");
         return new Account(clock, turns, each.getFirst().fromNanos(), each.getLast().toNanos(), working, waiting,
                 resting, unaccounted, recording, wakes, latency, join(common.toArray(String[]::new)));
     }
@@ -236,7 +287,7 @@ public final class ClockLedger {
             return new Account(JOBS, Model.JOB + " " + name, from, to, working, -1L, resting,
                     unaccounted(from, to, working, 0L, resting), -1L, -1, -1L,
                     join(note, "on " + job.row().thread(), "resting is between jobs"));
-        }, "no whole job within a second of the cursor: " + unwritten, "no whole job inside the stretch: " + unwritten);
+        }, "no whole job near the cursor: " + unwritten, "no whole job inside the stretch: " + unwritten);
     }
 
     /**
@@ -259,7 +310,7 @@ public final class ClockLedger {
         List<Span> ticks = logicTicks(rows, logicThread);
         List<Row> ran = inOrder(rows, r -> r.kind().equals(Model.TICK_RAN) && r.thread().equals(logicThread)
                 && Model.isLogicTick(r));
-        List<Span> parks = spans(rows, "bus", PARK, logicThread);
+        Spans parks = spans(rows, "bus", PARK, logicThread);
         List<Row> wakes = inOrder(rows, r -> r.lane().equals("bus") && r.kind().equals(WAKE)
                 && r.detail().equals(LOGIC_WOKEN));
         return new Clock(Model.LOGIC, "tick", ticks, (i, note) -> {
@@ -292,7 +343,7 @@ public final class ClockLedger {
             return new Account(Model.LOGIC, turn, from, to, working, -1L, resting,
                     unaccounted(from, to, working, 0L, resting), -1L, woke.size(),
                     firstWake == Long.MAX_VALUE ? -1L : to - firstWake, join(note, over));
-        }, "no whole tick within a second of the cursor: idle", "no whole tick inside the stretch: idle");
+        }, "no whole tick near the cursor: idle", "no whole tick inside the stretch: idle");
     }
 
     /**
@@ -343,9 +394,9 @@ public final class ClockLedger {
 
     private static Clock mainClock(List<Row> rows) {
         List<Span> passes = spans(rows, "frame", PASS_ZONE, null);
-        List<Span> gpu = spans(rows, "gpu", null, null);
-        List<Span> idle = spans(rows, "frame", IDLE, null);
-        List<Span> recordings = spans(rows, "draw", RECORDING, null);
+        Spans gpu = spans(rows, "gpu", null, null);
+        Spans idle = spans(rows, "frame", IDLE, null);
+        Spans recordings = spans(rows, "draw", RECORDING, null);
         List<Row> wakes = inOrder(rows, r -> r.lane().equals("frame") && r.kind().equals(WAKE));
         return new Clock(Model.MAIN, "pass", passes, (i, note) -> {
             Span pass = passes.get(i);
@@ -366,7 +417,7 @@ public final class ClockLedger {
             return new Account(Model.MAIN, Model.PASS + (pass.row().frame() > 0 ? " #" + pass.row().frame() : ""),
                     from, to, working, waiting, resting, unaccounted(from, to, working, waiting, resting), recording,
                     woke.size(), firstWake == Long.MAX_VALUE ? -1L : to - firstWake, note);
-        }, "no whole pass within a second of the cursor", "no whole pass inside the stretch");
+        }, "no whole pass near the cursor", "no whole pass inside the stretch");
     }
 
     /** The draw {@code atNanos} is in, from its start to the next one's. */
@@ -376,8 +427,8 @@ public final class ClockLedger {
 
     private static Clock drawClock(List<Row> rows) {
         List<Span> draws = spans(rows, "gpu", DRAW_ZONE, null);
-        List<Span> gpu = spans(rows, "gpu", null, null);
-        List<Span> recordings = spans(rows, "draw", RECORDING, null);
+        Spans gpu = spans(rows, "gpu", null, null);
+        Spans recordings = spans(rows, "draw", RECORDING, null);
         List<Row> ran = inOrder(rows, Model::isDraw);
         List<Row> holds = inOrder(rows, r -> r.lane().equals("frame") && !Model.isDraw(r)
                 && (r.kind().equals(Model.HELD_FOR_CEILING) || r.kind().equals(Model.HELD_FOR_GPU)));
@@ -407,7 +458,7 @@ public final class ClockLedger {
             return new Account(Model.DRAWING, Model.DRAW + (number.isEmpty() ? "" : " " + number), from, to, working,
                     waiting, resting, unaccounted(from, to, working, waiting, resting), recording, -1, -1L,
                     join(note, "resting is between draws", holding));
-        }, "no whole draw within a second of the cursor", "no whole draw inside the stretch");
+        }, "no whole draw near the cursor", "no whole draw inside the stretch");
     }
 
     private static String times(int n) {
@@ -418,7 +469,7 @@ public final class ClockLedger {
      * The zones {@code rows} say on {@code lane}, of {@code kind} (any, when null), on {@code thread} (any, when
      * null), oldest first: a zone's row is its end, and its detail how long it took.
      */
-    private static List<Span> spans(List<Row> rows, String lane, String kind, String thread) {
+    private static Spans spans(List<Row> rows, String lane, String kind, String thread) {
         List<Span> out = new ArrayList<>();
         for (Row r : rows) {
             if (!r.lane().equals(lane) || kind != null && !r.kind().equals(kind)
@@ -431,7 +482,7 @@ public final class ClockLedger {
             }
         }
         out.sort(Comparator.comparingLong(Span::from));
-        return out;
+        return new Spans(out);
     }
 
     /** The rows {@code which} takes, in time order, for {@link #between} to search. */
@@ -468,25 +519,6 @@ public final class ClockLedger {
     }
 
     /**
-     * Where in {@code spans}, oldest first, to begin looking for those reaching {@code atNanos}: a span beginning more
-     * than {@link #SPAN} before it, longer than any turn the ledger finds, is not looked at.
-     */
-    private static int firstFrom(List<Span> spans, long atNanos) {
-        long at = atNanos - SPAN;
-        int lo = 0;
-        int hi = spans.size();
-        while (lo < hi) {
-            int mid = (lo + hi) >>> 1;
-            if (spans.get(mid).from() < at) {
-                lo = mid + 1;
-            } else {
-                hi = mid;
-            }
-        }
-        return lo;
-    }
-
-    /**
      * Which of {@code spans} begins the turn {@code atNanos} is in: the newest to begin by then, or the one before it
      * when it is the newest found, whose turn has not ended. -1 when there is no whole turn.
      */
@@ -511,9 +543,9 @@ public final class ClockLedger {
      * How much of {@code from..to} the spans of {@code spans}, oldest first, of a kind among {@code kinds} (any, when
      * null) and on {@code thread} (any, when null) cover.
      */
-    private static long within(List<Span> spans, List<String> kinds, String thread, long from, long to) {
+    private static long within(Spans spans, List<String> kinds, String thread, long from, long to) {
         long sum = 0L;
-        for (int i = firstFrom(spans, from); i < spans.size() && spans.get(i).from() < to; i++) {
+        for (int i = spans.firstReaching(from); i < spans.size() && spans.get(i).from() < to; i++) {
             Span s = spans.get(i);
             if ((kinds == null || kinds.contains(s.row().kind()))
                     && (thread == null || s.row().thread().equals(thread))) {
@@ -528,8 +560,8 @@ public final class ClockLedger {
     }
 
     /** Whether {@code atNanos} is inside one of {@code idle}, oldest first, on {@code thread} (any, when null). */
-    private static boolean resting(List<Span> idle, String thread, long atNanos) {
-        for (int i = firstFrom(idle, atNanos); i < idle.size() && idle.get(i).from() <= atNanos; i++) {
+    private static boolean resting(Spans idle, String thread, long atNanos) {
+        for (int i = idle.firstReaching(atNanos); i < idle.size() && idle.get(i).from() <= atNanos; i++) {
             Span s = idle.get(i);
             if (atNanos <= s.to() && (thread == null || s.row().thread().equals(thread))) {
                 return true;

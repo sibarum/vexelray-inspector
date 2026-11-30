@@ -18,13 +18,11 @@ Keep an entry short enough that it does not need editing, and delete it when it 
       (`QueryProcessCycleTime`) need the TSC's rate (FN-25). There is no macOS reader (`vexelray-inspector-macos`).
 - [ ] The heap and GPU memory can only come from inside the run, as `Snap` fields the link does not carry yet.
 - [ ] The link's `Snap` (presented, wakes, parks, focus) is never asked for: `LinkRows` opens the stream with `snapEveryMs` 0 and drops any that come.
-- [ ] The strip's frame time counts the gap across an idle stretch as a frame, so a run that draws in bursts shows a
-      p95 of hundreds of ms; and FPS is not set against the display's refresh, which no row says.
+- [ ] The strip's FPS is not set against the display's refresh, which no row says.
 
 - [ ] Export frame is not seen past its button with `ottermate`: nothing answers the save picker under automation
       (FN-20). Once something does, a check that exports and reads the file back.
-- [ ] Export frame's rows of the frame are looked for within 2 s of the cursor (`Bench.FRAME_REACH`), so a pass longer
-      than that (an unfocused window's park) is cut; and the threads section is the panel's, not the frame's own turn.
+- [ ] Export frame's threads section is the panel's, not the frame's own turn.
 - [ ] Copy reads `ListView.Clicked` without its modifiers (FN-19), so `Ui.alone` infers a plain click from the
       selection; take the modifiers from the message once it carries them.
 
@@ -43,7 +41,8 @@ Keep an entry short enough that it does not need editing, and delete it when it 
       the wakes as ticks on it.
 - [ ] Following, the ledger reads the newest rows again on every batch (p95 about 0.5 ms, 200 bytes a row more than
       R4); the bench's state could keep the newest whole turns and move them on as rows arrive.
-- [ ] A turn longer than a second (an unfocused window's park, an idle logic lane) is not found (`ClockLedger.SPAN`).
+- [ ] Following, a turn longer than a second (an unfocused window's park) is not found: the newest rows are read back
+      at most `ClockLedger.SPAN` on each batch. Stopped, the read widens to `ClockLedger.REACH` (16 s).
 - [ ] Drawing's turn is not judged against the ceiling's slot: no row says the ceiling's rate.
 - [ ] The GPU lane does not read `wait image` (`Model.WAITS`), which Vulkan's windowed presenter waits in; the
       ledger does.
@@ -52,8 +51,6 @@ Keep an entry short enough that it does not need editing, and delete it when it 
 - [ ] The rows panel shows eleven rows whatever its height (`Bench.AROUND`); it could show as many as fit, the view
       telling the bench how many.
 - [ ] The rows panel has no filter: by lane, thread, kind or cause, so a busy main thread's rows can hide a tick's.
-- [ ] A row that arrives more than a second after it was stamped is not found by the rows panel or Up and Down
-      (`Tape.around`, `Tape.next` read the seconds either side only).
 - [ ] On a row the cursor marks no path; a row with a cause could mark that cause's, as an event does.
 - [ ] A row's detail is clipped in the panel; the details' Row line has it whole, but a bus graph row is pages long.
 
@@ -101,10 +98,6 @@ Keep an entry short enough that it does not need editing, and delete it when it 
       first, would let the next worst be found too. The draw button's time is its recording, and the status line,
       landing on it, says the draw's length, so the two differ (21.91 ms against 24.69 ms).
 - [ ] With the longest buttons beside it, a stretch's readouts line wraps onto two lines.
-- [ ] Over a stretch the threads panel's draws are whole turns inside it and the readouts' draws are draws ending
-      inside it, so the two can differ by one (160 against 161): say which in the panel, or count both alike.
-- [ ] The ledger's span lookups skip spans begun more than `ClockLedger.SPAN` before what they look at, so over a stretch
-      a rest longer than a second (an unfocused window's park) is left unaccounted.
 - [ ] A stretch can only be selected by dragging. A key could grow one from the cursor (Shift+arrow is taken by the
       step), and a selected stretch's ends cannot be dragged to change it.
 - [ ] A zoom while stopped pivots on the right edge and then glides the cursor to the middle if it would leave the

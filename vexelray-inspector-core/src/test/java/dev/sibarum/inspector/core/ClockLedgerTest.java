@@ -63,13 +63,29 @@ class ClockLedgerTest {
     }
 
     @Test
+    void aRestOfSecondsIsAccountedAndAWakeLateInItIsFound() {
+        // An unfocused window: pass 7 works 1 ms, parks forever, rests 5 s, and is woken 4 s into the rest.
+        row(1000, 7, "main", "frame", "frame", "1ms");
+        row(1000, 7, "main", "frame", "loop.park", "forever");
+        row(4_001_000, 7, "vexel-logic", "frame", "wake", "message on main");
+        row(5_001_000, 7, "main", "frame", "wait for events", "5s");
+        row(5_002_000, 8, "main", "frame", "frame", "1ms");
+        row(5_010_000, 9, "main", "frame", "frame", "1ms");
+        Account main = ClockLedger.main(rows, B + 3_000_000 * US);
+        assertEquals("pass #7", main.turn());
+        assertEquals(5_000_000 * US, main.resting(), "all five seconds of the rest");
+        assertEquals(1, main.wakes());
+        assertEquals(1_000_000 * US, main.latency(), "the wake came while it rested, a second before pass 8 began");
+    }
+
+    @Test
     void aTurnThatHasNotEndedInTheRowsReadGivesTheOneBeforeAndSaysSo() {
         twoPassesAndTheirDraws();
         Account main = ClockLedger.main(rows, B + 30_000 * US);
         assertEquals("pass #8", main.turn());
         assertEquals(B + 20_000 * US, main.toNanos());
         assertEquals("the pass before: the cursor's had not ended", main.note());
-        assertEquals(Account.none(Model.MAIN, "no whole pass within a second of the cursor"),
+        assertEquals(Account.none(Model.MAIN, "no whole pass near the cursor"),
                 ClockLedger.main(rows, B - 1), "before the first pass");
     }
 
@@ -135,12 +151,13 @@ class ClockLedgerTest {
         Messages.LedgerAt l = ClockLedger.over("run", rows, B, B + 21_500 * US, "");
         Account main = l.accounts().getFirst();
         assertEquals(new Account(Model.MAIN, "2 passes", B, B + 20_000 * US, 3_500 * US + 1_500 * US, 500 * US,
-                        5_500 * US, 1_000 * US + 8_000 * US, 1_000 * US, 1, 1_500 * US, ClockLedger.LONGEST_WAKE),
+                        5_500 * US, 1_000 * US + 8_000 * US, 1_000 * US, 1, 1_500 * US,
+                        ClockLedger.LONGEST_WAKE + "; whole passes only"),
                 main, "passes #7 and #8, from 0 to 20 ms: #9 ends after the stretch; each state the two together, and the"
                         + " one wake's latency the longest");
         Account drawing = l.accounts().get(2);
         assertEquals("1 draw", drawing.turn(), "the second draw's turn has no next draw to end it");
-        assertEquals("resting is between draws; held once for the ceiling", drawing.note(),
+        assertEquals("resting is between draws; held once for the ceiling; whole draws only", drawing.note(),
                 "one draw: all its note is what every turn says");
         assertEquals(Account.none(Model.MAIN, "no whole pass inside the stretch"),
                 ClockLedger.over("run", rows, B + 1, B + 12_000 * US, "").accounts().getFirst(),
@@ -154,7 +171,7 @@ class ClockLedgerTest {
         Account b = new Account(ClockLedger.JOBS, "job B", 10L, 30L, 5L, -1L, 15L, 0L, -1L, -1, -1L,
                 "on vexel-job-2; resting is between jobs");
         assertEquals(new Account(ClockLedger.JOBS, "2 jobs", 0L, 30L, 9L, -1L, 21L, 0L, -1L, -1, -1L,
-                "resting is between jobs"), ClockLedger.summed(ClockLedger.JOBS, "job", List.of(a, b)));
+                "resting is between jobs; whole jobs only"), ClockLedger.summed(ClockLedger.JOBS, "job", List.of(a, b)));
     }
 
     @Test
@@ -162,7 +179,7 @@ class ClockLedgerTest {
         twoPassesAndTheirDraws();
         Messages.LedgerAt l = ClockLedger.at("run", rows, B + 5000 * US, "");
         assertEquals(ClockLedger.CLOCKS, l.accounts().stream().map(Account::clock).toList());
-        assertEquals(Account.none(ClockLedger.JOBS, "no whole job within a second of the cursor: none asked, or a run"
+        assertEquals(Account.none(ClockLedger.JOBS, "no whole job near the cursor: none asked, or a run"
                 + " whose jobs write no rows (FN-15)"), l.accounts().getLast());
     }
 

@@ -1,16 +1,17 @@
 # Working in VexelRay Inspector
 
 VexelRay Inspector is a VexelRay desktop application, generated from `vexelray-framework`'s `vexel-desktop` template. It
-started as the template's reference application, a small tabbed text editor with a file navigator, and is being
-turned into something else. [README.md](README.md) is the tour: read its *How it is put together* section before
+started as the template's reference application, a small tabbed text editor, and is now the Inspector: it attaches
+to a running VexelRay application over its link and shows its rows on a timeline you can stop and step through.
+[README.md](README.md) is the tour: read its *How it is put together* section before
 changing anything, and `Messages.java` before adding a part.
 
 ## Where things are
 
-- **Two modules.** `vexelray-inspector-core` is the controller: `Editor.java`, which makes every decision as declared steps
-  on one state, and the jobs that touch the disk. `vexelray-inspector-gui` is the view and the framework integration:
-  `View.java`, a `@View` on the GUI thread that shows what the editor decides and tells it what the person did, and
-  everything about the window. Run every `mvn` command from this folder, the parent of both.
+- **Two main modules.** `vexelray-inspector-core` is the controller: `Bench.java`, which makes every decision as
+  declared steps on one state, `Rerun.java` beside it, and the jobs and sources that touch the disk, a link or a child
+  process. `vexelray-inspector-gui` is the view and the framework integration: `View.java`, a `@View` on the GUI
+  thread that shows what the bench decides and tells it what the person did, and everything about the window. Run every `mvn` command from this folder, the parent of both.
 - **And one module an OS** for what only that OS does: `vexelray-inspector-windows` and `-linux` answer `-core`'s
   `ProcessMeters` (reading the inspected process), found through `ServiceLoader` and put on the class path by `-gui`'s
   platform profiles. `vexelray-build`'s `isolate` goal fails the build on platform-specific code anywhere else
@@ -25,18 +26,18 @@ changing anything, and `Messages.java` before adding a part.
   it, the components and the jobs by an annotation processor while `-gui` compiles. Nobody writes it, so never create
   or edit a file of that name. After a build it is in `vexelray-inspector-gui/target/generated-sources/annotations/`, and it
   shows what is built in which phase.
-- **The editor's state changes only by its steps.** Everything it knows is one immutable `Editor.State` on a ledger,
-  and a step is a static method `(state, message, out) → next state`, declared in `Editor`'s constructor and run on
-  each message it hears (`.on(topic, step)`). A step sends through its `Out` and never touches the disk, waits,
-  or reads anything but its state and its message: the processor refuses one that does, and says what to do instead.
-  A new decision is a new step; a new thing the editor is in the middle of is a field of `State`, not a field of
-  `Editor`. Something that waits on the person or the disk is a chain (closing is the example): its step holds the
-  run and a later step resumes it.
+- **The bench's state changes only by its steps.** Everything it knows is one immutable `Bench.State` on a ledger,
+  and a step is a static method `(state, message, out) → next state`, declared in `Bench`'s constructor and run on
+  each message it hears (`.on(topic, b.step(name, step))`). A step sends through its `Out` and never touches the disk,
+  waits, or reads anything but its state and its message: the processor refuses one that does, and says what to do
+  instead. A new decision is a new step; a new thing the bench is in the middle of is a field of `State`, not a field
+  of `Bench`. Something that waits on the person or the disk is a chain (Export frame is the example): one step asks
+  (`exportFrame` sends `PickFile`), and a later step resumes when the answer arrives (`picked`, then `exported`).
 - **`-core`'s `Core.java` lists its components and jobs.** The processor compiling `-gui` cannot see `-core`'s
   sources, so a component or job missing from that list is never built, with no error. Add every new one there. A
   component that takes an `Inbox` runs on the framework's logic lane and hears through it, never through `@Subscribe`.
-- **`Doc.java`** is the session's shape, part of the editor's state, replaced and never mutated. `Ui.java` holds no
-  state.
+- **`Model.java`** is what the panels show at one moment, part of the bench's state, replaced and never mutated;
+  `Tape.java` keeps the rows it is recomputed from. `Ui.java` holds no state.
 - **`-core` builds against no widget**, so its tests need no window. Code with no `Gui` in it goes there.
 - **`Landmarks.java`** names everything an automation script may refer to. A new control a test needs to reach gets
   a landmark there, not a string literal.
@@ -57,7 +58,7 @@ them even when a shortcut looks harmless:
 - **Nothing reflects.** No `Class.forName`, no runtime annotation reads, no reflective serialization. This compiles to
   a GraalVM native image, and the framework's wiring is generated at compile time so that nothing needs reflection.
 - **Nothing in the frame loop allocates, logs or blocks.** No disk, no network, no locks there.
-- **Vulkan, the window and present stay on the main thread.** The editor runs on the logic lane, the view (a
+- **Vulkan, the window and present stay on the main thread.** The bench runs on the logic lane, the view (a
   `@View`) on the GUI thread in each frame, and disk work is a job on the offload lane. The view only shows and tells:
   a widget says what it did as a message, and a chord or menu item is declared with the message it sends, so no code
   of yours runs at a click. README's *Threading, in one paragraph* is the whole model. Jobs are in no order at all,
@@ -116,4 +117,4 @@ When a run fails, read `vexelray-inspector-gui/target/logs/vexelray-inspector.lo
 - **Copy a precedent.** The template's own files, and the applications generated from it (VexelRay IDE, Calculator,
   MainFrame, Scheduler), have solved most problems once. Find how they did it before inventing a way. Scheduler
   is the one to read for motion: it keeps its nodes and changes them, so nothing on screen changes in one frame.
-- **For anything that touches `Recipes.java`, `Messages.java`, a lane or the shape of `Doc`, propose the change before making it.**
+- **For anything that touches `Recipes.java`, `Messages.java`, a lane or the shape of `Bench.State`, propose the change before making it.**

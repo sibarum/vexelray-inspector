@@ -301,8 +301,11 @@ only the entries that name this program.
 
 ## How it is put together
 
-Two modules under this folder, split where the dependency edge falls, and five kinds of part that never hold each
-other: **components** (logic, reached only by messages: the bench runs on the framework's logic lane), **views**
+Four modules under this folder: `-core` and `-gui`, split where the dependency edge falls, and one per OS,
+`vexelray-inspector-windows` and `-linux`, which answer `-core`'s `ProcessMeters` (reading the inspected process from
+outside, by its pid) and are found through `ServiceLoader`, put on the class path by `-gui`'s OS-activated profile.
+
+There are five kinds of part, and they never hold each other: **components** (logic, reached only by messages: the bench runs on the framework's logic lane), **views**
 (presentation, run on the GUI thread in each frame, `@View`), **jobs** (slow work on the offload lane, a request in
 and a reply out), **sources** (something that keeps producing from outside for as long as it runs, on a thread of its
 own), and **recipes** (a part built once and handed to whoever takes it). The parts talk by messages, and every

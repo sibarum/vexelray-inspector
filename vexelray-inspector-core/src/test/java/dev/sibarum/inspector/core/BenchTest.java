@@ -34,7 +34,7 @@ import dev.sibarum.inspector.core.Messages.Part;
 import dev.sibarum.inspector.core.Messages.Step;
 import dev.sibarum.inspector.core.Messages.StepEvent;
 import dev.sibarum.inspector.core.Messages.Timeline;
-import dev.vexelray.framework.core.Timer;
+import dev.vexelray.runtime.core.Timer;
 import dev.vexelray.framework.core.WindowOpened;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

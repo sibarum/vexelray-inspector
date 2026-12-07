@@ -4,7 +4,7 @@ import dev.sibarum.inspector.core.Messages.Row;
 import dev.sibarum.inspector.core.Messages.Rows;
 import dev.sibarum.inspector.core.Messages.Run;
 import dev.sibarum.inspector.core.Messages.Runs;
-import dev.vexelray.framework.core.Timer;
+import dev.vexelray.runtime.core.Timer;
 import org.junit.jupiter.api.Test;
 import sibarum.atchung.Atchung;
 import sibarum.atchung.Inbox;

@@ -6,13 +6,14 @@ import dev.sibarum.inspector.core.Messages.GoToRow;
 import dev.sibarum.inspector.core.Messages.PageEvents;
 import dev.sibarum.inspector.core.Messages.Paused;
 import dev.sibarum.inspector.core.Messages.Traced;
-import dev.vexelray.framework.api.Subscribe;
-import dev.vexelray.framework.api.View;
+import dev.vexelray.runtime.api.Subscribe;
+import dev.vexelray.runtime.api.View;
 import dev.vexelray.framework.core.WindowClosed;
 import dev.vexelray.framework.core.WindowOpened;
 import dev.vexelray.gui.widget.Button;
 import dev.vexelray.gui.widget.ListView;
 import sibarum.atchung.Sender;
+import dev.vexelray.framework.api.InWindow;
 
 /**
  * The events window's view: the bench's {@link EventSlice}, coloured as the Events card colours its rows, from the same
@@ -25,7 +26,7 @@ import sibarum.atchung.Sender;
  * edit folds away. Following a busy run with this window closed filled that mailbox and hung the main thread on itself
  * (FN-28). So while the window is closed this only keeps what it is told, and shows the last of it when it opens.
  */
-@View(window = EventsWindow.KEY)
+@View @InWindow(EventsWindow.KEY)
 final class EventsView {
 
     private final EventsWindow window;

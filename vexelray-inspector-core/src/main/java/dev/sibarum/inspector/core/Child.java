@@ -4,8 +4,8 @@ import dev.sibarum.inspector.core.Messages.ChildExited;
 import dev.sibarum.inspector.core.Messages.Choose;
 import dev.sibarum.inspector.core.Messages.LaunchChild;
 import dev.sibarum.inspector.core.Messages.Run;
-import dev.vexelray.framework.api.Source;
-import dev.vexelray.gui.automation.Discovery;
+import dev.vexelray.runtime.api.Source;
+import dev.vexelray.runtime.automation.Discovery;
 import sibarum.atchung.Sender;
 import sibarum.probe.Log;
 

@@ -7,8 +7,8 @@ import sibarum.atchung.Sender;
 import dev.sibarum.inspector.core.Messages.Flow;
 import dev.sibarum.inspector.core.Messages.Flows;
 import dev.sibarum.inspector.core.Messages.Traced;
-import dev.vexelray.framework.api.Subscribe;
-import dev.vexelray.framework.api.View;
+import dev.vexelray.runtime.api.Subscribe;
+import dev.vexelray.runtime.api.View;
 import dev.vexelray.gui.widget.ListView;
 import dev.vexelray.gui.widget.Table;
 
@@ -16,13 +16,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import dev.vexelray.framework.api.InWindow;
 
 /**
  * The topics window's view: every topic, from the same {@link Flows} as the Topics card, and the path's topics marked
  * from the same {@link Traced}, so the two never disagree. Copy on a row's menu copies this window's chosen rows.
  * Decides nothing.
  */
-@View(window = TopicsWindow.KEY)
+@View @InWindow(TopicsWindow.KEY)
 final class TopicsView {
 
     private final TopicsWindow window;

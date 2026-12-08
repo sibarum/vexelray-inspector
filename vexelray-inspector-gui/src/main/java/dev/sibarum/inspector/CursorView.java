@@ -5,16 +5,17 @@ import dev.sibarum.inspector.core.Messages.Paused;
 import dev.vexelray.gui.widget.Button;
 import sibarum.atchung.Sender;
 import dev.sibarum.inspector.core.Messages.Details;
-import dev.vexelray.framework.api.Subscribe;
-import dev.vexelray.framework.api.View;
+import dev.vexelray.runtime.api.Subscribe;
+import dev.vexelray.runtime.api.View;
 
 import java.time.ZoneId;
+import dev.vexelray.framework.api.InWindow;
 
 /**
  * The cursor window's view: the same details as the Cursor card, from the same {@link Details}, so the two never
  * disagree. Decides nothing.
  */
-@View(window = CursorWindow.KEY)
+@View @InWindow(CursorWindow.KEY)
 final class CursorView {
 
     private final CursorWindow window;

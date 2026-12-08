@@ -2,7 +2,7 @@ package dev.sibarum.inspector.core;
 
 import dev.sibarum.inspector.core.Messages.Exported;
 import dev.sibarum.inspector.core.Messages.WriteExport;
-import dev.vexelray.framework.api.Job;
+import dev.vexelray.runtime.api.Job;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

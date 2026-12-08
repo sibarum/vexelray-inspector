@@ -5,7 +5,7 @@ import dev.sibarum.inspector.core.Messages.Detached;
 import dev.sibarum.inspector.core.Messages.Replay;
 import dev.sibarum.inspector.core.Messages.Row;
 import dev.sibarum.inspector.core.Messages.Rows;
-import dev.vexelray.framework.api.Source;
+import dev.vexelray.runtime.api.Source;
 import sibarum.atchung.Sender;
 
 import java.io.BufferedReader;

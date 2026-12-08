@@ -1,6 +1,6 @@
 package dev.sibarum.inspector.core;
 
-import dev.vexelray.framework.api.Configuration;
+import dev.vexelray.runtime.api.Configuration;
 
 /**
  * What this module is made of: the {@link Bench}, the job that lists the runs, and the source that reads one.

@@ -5,17 +5,18 @@ import dev.sibarum.inspector.core.Messages.Paused;
 import dev.vexelray.gui.widget.Button;
 import dev.sibarum.inspector.core.Messages.GoToTick;
 import dev.sibarum.inspector.core.Messages.ReplayReport;
-import dev.vexelray.framework.api.Subscribe;
-import dev.vexelray.framework.api.View;
+import dev.vexelray.runtime.api.Subscribe;
+import dev.vexelray.runtime.api.View;
 import sibarum.atchung.Sender;
 import dev.vexelray.gui.widget.ListView;
+import dev.vexelray.framework.api.InWindow;
 
 /**
  * The replay window's view: every difference, from the same {@link ReplayReport} as the Run again card. A plain click
  * on one asks the bench to put the cursor on its tick, as a click on the card does; Copy on a row's menu copies this
  * window's chosen rows. Decides nothing.
  */
-@View(window = ReplayWindow.KEY)
+@View @InWindow(ReplayWindow.KEY)
 final class ReplayView {
 
     private final ReplayWindow window;

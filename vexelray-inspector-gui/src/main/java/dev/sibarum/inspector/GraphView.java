@@ -8,8 +8,8 @@ import dev.sibarum.inspector.core.Messages.Flows;
 import dev.sibarum.inspector.core.Messages.Timeline;
 import dev.sibarum.inspector.core.Messages.Traced;
 import dev.vexelray.framework.api.Draw;
-import dev.vexelray.framework.api.Subscribe;
-import dev.vexelray.framework.api.View;
+import dev.vexelray.runtime.api.Subscribe;
+import dev.vexelray.runtime.api.View;
 import dev.vexelray.framework.core.ThemeShifted;
 import dev.vexelray.gui.core.Drawn;
 import dev.vexelray.gui.core.Frame;
@@ -19,6 +19,7 @@ import dev.vexelray.gui.core.style.Role;
 import dev.vexelray.gui.draw.Picture;
 
 import java.util.List;
+import dev.vexelray.framework.api.InWindow;
 
 /**
  * The graph window's view: the same graph as the main window's graph panel, from the same {@link Flows} and the same
@@ -29,9 +30,9 @@ import java.util.List;
  * nothing: where the graph is looked at from is the person's, and kept here, as the lanes' zoom is in {@link
  * dev.sibarum.inspector.View}. Every gesture is a redraw in the told half; what moves on its own is the dots, a message
  * each from the timeline's Messages lane, as in the panel ({@link Dots}), asked by this window's tree
- * ({@code @View(window)}: the main one would ignore them).
+ * ({@code @InWindow}: the main one would ignore them).
  */
-@View(window = GraphWindow.KEY)
+@View @InWindow(GraphWindow.KEY)
 final class GraphView {
 
     /**

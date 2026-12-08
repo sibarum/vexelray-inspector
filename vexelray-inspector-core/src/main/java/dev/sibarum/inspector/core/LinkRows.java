@@ -5,7 +5,7 @@ import dev.sibarum.inspector.core.Messages.Detach;
 import dev.sibarum.inspector.core.Messages.Detached;
 import dev.sibarum.inspector.core.Messages.Row;
 import dev.sibarum.inspector.core.Messages.Rows;
-import dev.vexelray.framework.api.Source;
+import dev.vexelray.runtime.api.Source;
 import dev.vexelray.gui.inspector.link.LinkClient;
 import dev.vexelray.gui.inspector.link.QueryReply;
 import dev.vexelray.gui.inspector.link.RowBatch;

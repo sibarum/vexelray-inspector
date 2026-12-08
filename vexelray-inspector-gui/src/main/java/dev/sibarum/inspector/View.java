@@ -54,7 +54,7 @@ import dev.sibarum.inspector.core.Messages.Traced;
 import dev.sibarum.inspector.core.Model;
 import dev.sibarum.inspector.core.Bench;
 import dev.vexelray.framework.api.Draw;
-import dev.vexelray.framework.api.Subscribe;
+import dev.vexelray.runtime.api.Subscribe;
 import dev.vexelray.framework.core.ThemeShifted;
 import dev.vexelray.framework.core.WindowCommand;
 import dev.vexelray.gui.core.Drawn;
@@ -153,7 +153,7 @@ import java.util.Optional;
  * band and at least two pixels wide, so that it can be told from its neighbours even where a pass is far narrower than
  * a pixel.
  */
-@dev.vexelray.framework.api.View
+@dev.vexelray.runtime.api.View
 final class View {
 
     private static final Log LOG = Log.of("vexelray-inspector.view");

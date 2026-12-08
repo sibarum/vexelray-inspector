@@ -1,7 +1,7 @@
 package dev.sibarum.inspector.core;
 
 import dev.sibarum.inspector.core.Messages.Replayed;
-import dev.vexelray.framework.api.Job;
+import dev.vexelray.runtime.api.Job;
 import dev.vexelray.gui.inspector.link.LinkClient;
 import dev.vexelray.gui.inspector.link.QueryReply;
 

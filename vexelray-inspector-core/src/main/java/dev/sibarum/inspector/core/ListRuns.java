@@ -3,8 +3,8 @@ package dev.sibarum.inspector.core;
 import dev.sibarum.inspector.core.Messages.FindRuns;
 import dev.sibarum.inspector.core.Messages.Run;
 import dev.sibarum.inspector.core.Messages.Runs;
-import dev.vexelray.framework.api.Job;
-import dev.vexelray.gui.automation.Discovery;
+import dev.vexelray.runtime.api.Job;
+import dev.vexelray.runtime.automation.Discovery;
 
 import java.util.ArrayList;
 import java.util.List;

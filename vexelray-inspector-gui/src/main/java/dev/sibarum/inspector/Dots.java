@@ -27,7 +27,7 @@ import java.util.Set;
  * is: by the slot of time its moment falls in ({@link #slot}), which does not depend on which messages are in view, so
  * a dot does not blink as the window moves.
  *
- * <p>The told half ({@link Pool#dots}) lays them out when the timeline, the flows or the panel's size change; the asked
+ * <p>The told half ({@link Pool#dots}) lays them out when the timeline, the topics or the panel's size change; the asked
  * half ({@link #place}) puts each where the moment has it, allocating nothing.
  *
  * @param dots     every dot node the pool has, those carrying no message among them, faded out

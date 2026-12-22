@@ -158,6 +158,13 @@ line of readouts:
 | **Drawing** | each draw, from recording to present; a draw held for the ceiling (faint) or for the GPU (caution) |
 | **GPU** | what the presenter waited on: the fence, the DXGI waitable, a swapchain image |
 
+Under the lanes, **Interactions** lists the runs of the application's flows, newest first: when each began, what set it
+off, its steps, how long it took, what it ended with, and the draw that showed it. A click on one puts the cursor there
+and shows its steps under the list, each with its thread and its time; a click on a step puts the cursor on that step's
+row, with the rows around it in Events. The list is eight at a time, the page the cursor is in, so a click moves
+nothing in it. An interaction is shown whole even when the cursor is before its end, and one that began after the
+cursor is faint. **Outside any flow** is everything else, one line a source, or a thread for rows in no cause.
+
 The details panel says what the inspected run's clock said at the cursor, as local time of day (as the application's
 log has it) and as UTC (as its probe's rows have it), and how far into the run that is; on an event, what it was, its
 thread, and for a message its type. From, To and Transport say what they can: the publishing thread, and that the
@@ -166,7 +173,7 @@ receivers and how the message travelled are not recorded yet (framework-notes FN
 The readouts count the second before the cursor: draws, draws held by reason, ticks and their median, 95th
 percentile and longest, and the rows the link lost. Shift and a drag across the lanes selects a stretch instead: it
 pauses, washes the stretch across every lane, puts the cursor at its later end, and the readouts count it, each count
-with its rate and the rows lost inside it; the flows table counts what was written and delivered within it, each rate
+with its rate and the rows lost inside it; the topics table counts what was written and delivered within it, each rate
 over its length, and says so over the table; and the threads panel sums each clock's whole turns inside it ("487
 passes"), each state's share of their length, their wakes, and the longest wake to run. All three keep counting the
 stretch while the cursor moves, until Escape lets it go or the lanes follow the present again. At the readouts line's
@@ -199,7 +206,7 @@ shows, and the choice is kept until the cursor moves.
 
 **Export frame** saves one CSV file, a section a panel as of the cursor, each its title on a line of its own, then its
 header line, then a blank line: the frame (its number, the cursor's time, the stretch selected), the details, the
-readouts, the path, the threads, the flows, the rows around the cursor, and every row of the cursor's frame, the main
+readouts, the path, the threads, the topics, the rows around the cursor, and every row of the cursor's frame, the main
 loop's pass its rows number (the event's the cursor is on, or its row's, or else the newest row's at or before it).
 Lengths are milliseconds and moments are milliseconds from the cursor and seconds into the run, each named in its
 header; a figure the rows could not fill is blank. A name typed with no extension gets `.csv`, and the status line
@@ -318,6 +325,7 @@ message is in one file. Read these in this order.
 | `Messages.java` | **every message the parts send each other**, grouped by who sends it to whom, each record beside its topic. A record crosses as itself, so it holds only immutable values; a list it holds is copied in its constructor. Every time in it is on the machine's monotonic clock. |
 | `Bench.java` | **the controller**: which run is inspected, what has been read of it, and the model the panels show, as declared steps on one immutable state, held by a ledger. Each message it hears runs one step, and each step that changes what is shown publishes the `Timeline` the view draws, as of the cursor. |
 | `Model.java` | what the panels show at one moment, and `fold`, the one pure function that moves it on by some rows. A new lane or readout is a field here. |
+| `Interactions.java` | the runs of flows, folded from a run's rows by their causes, and what was outside every one, by source. Pure; a field of the model, so it rewinds with the cursor. |
 | `Tape.java` | the last minute's rows, a second at a time beside a checkpoint of the model: the model as of any moment is recomputed from it by the same `fold`. It also says the rows around a moment, in order of time then sequence, and the row next to one, for the rows panel and Up and Down. And the rows near a moment, or since one read back from the newest, for the ledger. |
 | `ClockLedger.java` | the ledger per clock, for the threads panel: each clock's turn a moment is in, cut by its thread's rows into working, waiting, resting and unaccounted, with recording on its own. A pure function of the rows. |
 | `Appended.java` | the immutable list the lanes and the tape's seconds are kept in: a batch adds to it without copying what it holds, so a fold costs about its own rows. |
@@ -339,14 +347,14 @@ message is in one file. Read these in this order.
 | File | What belongs in it |
 | --- | --- |
 | `Recipes.java` | **what this module builds.** One `@Provides` method per part; `InspectorAppWiring`, which builds them and the components, jobs and sources in order, is generated while it compiles. A part's phase is the latest phase of anything it takes, so there is none to declare. |
-| `View.java` | **the view**, a `@View`: told the bench's `Timeline`, it builds the lanes' picture; asked by every frame (`@Draw`), it slides the lanes to where the motion has it now. Its keys come to it and go on to the bench as `Pause` and `Step`, with the moment the lanes would rest at, which only it knows, and which lane is focused. Told the `Readouts`, it writes their line; told the `Flows`, the flows table's cells and the graph's picture; told the `RowsAround`, the rows panel, the cursor's row in the accent; told the `Traced`, the path of the event the cursor is on, it marks that path in all three. Up and Down go to the bench as `StepRow`, a click on a row as `GoToRow`. It decides nothing. |
+| `View.java` | **the view**, a `@View`: told the bench's `Timeline`, it builds the lanes' picture; asked by every frame (`@Draw`), it slides the lanes to where the motion has it now. Its keys come to it and go on to the bench as `Pause` and `Step`, with the moment the lanes would rest at, which only it knows, and which lane is focused. Told the `Readouts`, it writes their line; told the `Flows`, the topics table's cells and the graph's picture; told the `RowsAround`, the rows panel, the cursor's row in the accent; told the `Traced`, the path of the event the cursor is on, it marks that path in all three. Up and Down go to the bench as `StepRow`, a click on a row as `GoToRow`. It decides nothing. |
 | `Diagram.java` | the graph panel's picture: the declared parts in tiers by where they run, an arrow a pair of parts, faint until a message crosses it, and the arrows a selected event's path crossed in the path's colour; a lit arrow says its topics, what its sender writes on them a second and how long ago it last did. Pure, so a test reads it as marks. |
 | `Dots.java` | the dots on the graph's arrows, one a message from the timeline's Messages lane, put on its arrow by its type and its sender (the event's `From`), leaving the sender when it was written and landing a second later, so they show what was on its way at the lanes' right edge, or at the cursor when stopped. Messages closer than a dot's width on one arrow share a dot. Laid out in the told half (`Dots.Pool`, a floating node a dot; `Dots.trips`, pure) and placed by `View`'s and `GraphView`'s `@Draw` (`Dots.place`), which allocates nothing. |
-| `GraphWindow.java`, `GraphView.java`, `GraphLens.java` | **the graph window**: the graph panel's picture with a window to itself, opened by the panel's button or G. A satellite declared in `Recipes`, and a `@View` of its own that draws the same `Flows` and `Traced` the panel does, so the two never disagree. The wheel or a pinch zooms about the pointer, a drag moves it, a double-click fits it; zoomed, the graph is laid out over a larger area rather than drawn larger, so the parts spread apart and the text keeps its size (`GraphLens`, pure). |
+| `GraphWindow.java`, `GraphView.java`, `GraphLens.java` | **the graph window**: the graph panel's picture with a window to itself, opened by the panel's button or G. A satellite declared in `Recipes`, and a `@View` of its own that draws the same `TopicsAt` and `Traced` the panel does, so the two never disagree. The wheel or a pinch zooms about the pointer, a drag moves it, a double-click fits it; zoomed, the graph is laid out over a larger area rather than drawn larger, so the parts spread apart and the text keeps its size (`GraphLens`, pure). |
 | `PanelWindow.java`, `CursorWindow.java`, `TopicsWindow.java`, `ReplayWindow.java`, `EventsWindow.java` and their `*View.java` | **the pop-out windows**: the dashboard has one scrollbar, the page's, so a card whose contents could outgrow it (Cursor, Topics, Run again) shows what fits and opens all of it here from the pop-out button at its heading. The Events window is a longer stretch of the recording rather than all of it: 200 events around the cursor (the newest while following the present), which Earlier and Later page through and Back to the cursor returns. Each is a satellite declared in `Recipes` with a `@View` of its own that hears the same messages as its card, so the two never disagree. `DetailsList`, `Topics` and `Places` are the parts each card and its window build alike. |
 | `Glide.java` | **how the timeline moves**: smooth paths of time, and handovers between them that are smooth in every derivative and land exactly. Pure functions; its constants were set by eye, and say why. |
 | `Keys.java` | what a key chord sends the view. |
-| `Ui.java` | the window: the title bar, the timeline's lanes, the details, rows and threads panels, the replay panel, the graph and flows panels and the status line. Holds no state; it shows what the view hands it. |
+| `Ui.java` | the window: the title bar, the timeline's lanes, the details, rows and threads panels, the replay panel, the graph and topics panels and the status line. Holds no state; it shows what the view hands it. |
 
 `Inspector.java` is the entry point and the constants, and nothing else. The application edge — input, the
 clipboard, window memory, the clock, the frame loop with its wakes and its pacing, the dialogs, the command line and

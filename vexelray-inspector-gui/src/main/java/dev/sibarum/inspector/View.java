@@ -23,8 +23,8 @@ import dev.sibarum.inspector.core.Messages.Difference;
 import dev.sibarum.inspector.core.Messages.Details;
 import dev.sibarum.inspector.core.Messages.End;
 import dev.sibarum.inspector.core.Messages.Field;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Event;
 import dev.sibarum.inspector.core.Messages.EventSlice;
 import dev.sibarum.inspector.core.Messages.Follow;
@@ -32,7 +32,12 @@ import dev.sibarum.inspector.core.Messages.GoTo;
 import dev.sibarum.inspector.core.Messages.GoToRow;
 import dev.sibarum.inspector.core.Messages.GoToTick;
 import dev.sibarum.inspector.core.Messages.Lane;
+import dev.sibarum.inspector.core.Interactions.Did;
+import dev.sibarum.inspector.core.Interactions.Interaction;
+import dev.sibarum.inspector.core.Messages.Elsewhere;
+import dev.sibarum.inspector.core.Messages.InteractionsAt;
 import dev.sibarum.inspector.core.Messages.LedgerAt;
+import dev.sibarum.inspector.core.Messages.Shown;
 import dev.sibarum.inspector.core.Messages.Leave;
 import dev.sibarum.inspector.core.Messages.Mark;
 import dev.sibarum.inspector.core.Messages.Pause;
@@ -319,7 +324,7 @@ final class View {
         gui.hear(ui.graph(), NodeEvent.RESIZE, layout -> {
             graphW = layout.rect().w();
             graphH = layout.rect().h();
-            ui.graph().picture(Diagram.draw(lastFlows, traced, graphW, graphH, diagramInks));
+            ui.graph().picture(Diagram.draw(lastTopics, traced, graphW, graphH, diagramInks));
             layDots(true);
         });
         gui.hear(ui.lane(), NodeEvent.RESIZE, layout -> {
@@ -478,7 +483,7 @@ final class View {
         stepRow.send(new StepRow(key.by(), (long) state.edge().rest(now, Glide.window(0.0))));
     }
 
-    /** A click on a row of the rows panel: ask the bench to put the cursor on the row shown there. */
+    /** A click on a row of the rows panel, or on an interaction or a step of one: ask the bench to put the cursor on its row. */
     @Subscribe
     public void rowClicked(ListView.Clicked c) {
         copyFrom = c.list();
@@ -491,6 +496,14 @@ final class View {
             pressWindow = -1L;
             goToRow.send(new GoToRow(rowsAround.rows().get(place)));
         }
+        boolean interaction = c.list().equals(ui.interactionsAddress());
+        List<Line> lines = interaction ? interactionLines : stepLines;
+        if ((interaction || c.list().equals(ui.stepsAddress())) && c.item() instanceof Integer place
+                && place < lines.size()) {
+            pressedAt = System.nanoTime();
+            pressWindow = -1L;
+            goToRow.send(new GoToRow(lines.get(place).to()));
+        }
         if (c.list().equals(ui.replayAddress()) && c.item() instanceof Integer place
                 && place < replayReport.differences().size()) {
             pressedAt = System.nanoTime();
@@ -502,7 +515,7 @@ final class View {
     /** A table's header clicked: the Topics card shows the first topics of every one in the order it now asks. */
     @Subscribe
     public void sorted(Table.Sorted s) {
-        ui.flowsSorted(s.table());
+        ui.topicsSorted(s.table());
     }
 
     /** Copy chosen from a table's row menu: that table's selected rows onto the clipboard. */
@@ -1382,11 +1395,11 @@ final class View {
         ui.details(details(d, ZoneId.systemDefault()));
     }
 
-    /** The path of the event the cursor is on, marked on the lanes, the graph and the flows table. */
+    /** The path of the event the cursor is on, marked on the lanes, the graph and the topics table. */
     private Traced traced = Traced.NONE;
 
     /**
-     * Mark {@code t}'s path in every panel: the lanes' events on it, the graph's arrows it crossed, the flows table's
+     * Mark {@code t}'s path in every panel: the lanes' events on it, the graph's arrows it crossed, the topics table's
      * topics it crossed. Drawn again only when the path changes, which is when the cursor's event does.
      */
     @Subscribe
@@ -1397,7 +1410,7 @@ final class View {
         traced = t;
         ui.crossed(crossedTopics(t));
         ui.rows(rowCells(rowsAround), rowInks(rowsAround, traced), rowsAround.selected());
-        ui.graph().picture(Diagram.draw(lastFlows, traced, graphW, graphH, diagramInks));
+        ui.graph().picture(Diagram.draw(lastTopics, traced, graphW, graphH, diagramInks));
         show();
     }
 
@@ -1636,6 +1649,126 @@ final class View {
                 : String.format(Locale.ROOT, "%.2f ms %3d%%", nanos / 1e6, Math.round(100.0 * nanos / length));
     }
 
+    // ------------------------------------------------------------------ the interactions panel
+
+    /** The interactions panel's columns, in order. */
+    static final List<String> INTERACTION_COLUMNS = List.of("At", "Interaction", "Set off by", "Steps", "Took",
+            "Ended", "Drawn in");
+
+    /** The open interaction's steps: their columns, in order. */
+    static final List<String> STEP_COLUMNS = List.of("Step", "Thread", "After", "Took", "Times");
+
+    /** How many steps there are places for: more than any flow of the stack's applications has. */
+    static final int STEPS_SHOWN = 5;
+
+    /** How many sources outside every flow there are places for: as many as the interactions beside them leave room for. */
+    static final int OUTSIDE_SHOWN = 14;
+
+    /** What was outside every flow: its columns, in order. */
+    static final List<String> OUTSIDE_COLUMNS = List.of("Source", "Fired", "Rows");
+
+    /** One line of the interactions or of the open one's steps: its cells, its ink, and the row a click on it goes to. */
+    record Line(List<String> cells, Role ink, Row to) {
+    }
+
+    /** The interactions panel's lines as last shown, for a click on one to find its row. */
+    private List<Line> interactionLines = List.of();
+    private List<Line> stepLines = List.of();
+
+    @Subscribe
+    public void interactions(InteractionsAt i) {
+        interactionLines = linesOf(i);
+        stepLines = stepsOf(i);
+        int open = -1;
+        for (int k = 0; k < i.shown().size(); k++) {
+            open = i.shown().get(k).open() ? k : open;
+        }
+        int step = -1;
+        for (int k = 0; k < stepLines.size() && step < 0; k++) {
+            step = i.row().filter(stepLines.get(k).to()::equals).isPresent() ? k : step;
+        }
+        ui.interactions(interactionLines.stream().map(Line::cells).toList(),
+                interactionLines.stream().map(Line::ink).toList(), open,
+                i.of() > i.shown().size() ? i.shown().size() + " of " + i.of() : "",
+                stepLines.stream().map(Line::cells).toList(), step, outsideCells(i));
+    }
+
+    /**
+     * The interactions panel's lines, a line a run, a cell for each of {@link #INTERACTION_COLUMNS}. One that began after
+     * the cursor is faint. Pure, for a test.
+     */
+    static List<Line> linesOf(InteractionsAt at) {
+        List<Line> lines = new ArrayList<>();
+        for (Shown s : at.shown()) {
+            Interaction run = s.run();
+            List<Did> steps = run.steps();
+            String drawn = run.draws().isEmpty() ? "" : run.draws().size() == 1 ? run.draws().getFirst()
+                    : run.draws().size() + " draws";
+            lines.add(new Line(List.of(String.format(Locale.ROOT, "%.3f s", s.intoNanos() / 1e9), run.name(),
+                    s.setOffBy(), String.join(" → ", steps.stream().map(View::stepName).toList()),
+                    run.tookNanos() < 0 ? "" : millis(run.tookNanos()), endOf(run), drawn),
+                    s.open() ? Role.ACCENT : s.later() ? Role.FAINT : Role.INK, run.first()));
+        }
+        return List.copyOf(lines);
+    }
+
+    /**
+     * The open interaction's steps, a line a step, a cell for each of {@link #STEP_COLUMNS}: its method, the thread it
+     * ran on, how long after the run began, how long until the run went on, and how often a stream's step ran. None when
+     * no interaction is open; those past the places are counted in the last. Pure, for a test.
+     */
+    static List<Line> stepsOf(InteractionsAt at) {
+        List<Line> lines = new ArrayList<>();
+        for (Shown s : at.shown()) {
+            if (!s.open()) {
+                continue;
+            }
+            List<Did> steps = s.run().steps();
+            int said = steps.size() <= STEPS_SHOWN ? steps.size() : STEPS_SHOWN - 1;
+            for (Did d : steps.subList(0, said)) {
+                lines.add(new Line(List.of(d.name(), d.thread(), millis(d.atNanos() - s.run().fromNanos()),
+                        d.tookNanos() < 0 ? "" : millis(d.tookNanos()), Integer.toString(d.times())), Role.INK, d.row()));
+            }
+            if (said < steps.size()) {
+                lines.add(new Line(List.of("and " + (steps.size() - said) + " more", "", "", "", ""), Role.DIM,
+                        steps.get(said).row()));
+            }
+        }
+        return List.copyOf(lines);
+    }
+
+    private static String stepName(Did d) {
+        return d.times() > 1 ? d.name() + " ×" + d.times() : d.name();
+    }
+
+    /** How an interaction ended, in words: the type it ended with, or what cut it; that it ended, when nothing more is known. */
+    private static String endOf(Interaction run) {
+        if (run.outcome().endsWith(".BOUND")) {
+            return "out of time";
+        }
+        if (run.cancelled()) {
+            return "replaced";
+        }
+        // A run whose last step gives nothing, as a tell does, ends Stopped: nothing went wrong.
+        return run.endedNanos() < 0 ? "running" : run.outcome().isEmpty() || run.outcome().endsWith(".Stopped") ? "ended"
+                : Model.typeName(run.outcome());
+    }
+
+    /** What was outside every flow, a line a source; those past the places are summed in the last. Pure, for a test. */
+    static List<List<String>> outsideCells(InteractionsAt at) {
+        List<List<String>> cells = new ArrayList<>();
+        List<Elsewhere> all = at.outside();
+        int said = all.size() <= OUTSIDE_SHOWN ? all.size() : OUTSIDE_SHOWN - 1;
+        for (Elsewhere e : all.subList(0, said)) {
+            cells.add(List.of(e.source(), e.firings() < 0 ? "" : Long.toString(e.firings()), Long.toString(e.rows())));
+        }
+        if (said < all.size()) {
+            cells.add(List.of("and " + (all.size() - said) + " more", "",
+                    Long.toString(all.subList(said, all.size()).stream().mapToLong(Elsewhere::rows).sum())));
+        }
+        return cells;
+    }
+
     // ------------------------------------------------------------------ the replay panel
 
     /** The replay panel's columns, in order. */
@@ -1672,12 +1805,12 @@ final class View {
         return cells;
     }
 
-    /** The flows table's columns, in order. */
-    static final List<String> FLOW_COLUMNS = List.of("Topic", "Kind", "From", "To", "Written", "Delivered",
+    /** The topics table's columns, in order. */
+    static final List<String> TOPIC_COLUMNS = List.of("Topic", "Kind", "From", "To", "Written", "Delivered",
             "Per second");
 
     /** A topic's cells before anything is known of it. */
-    static final List<String> NO_FLOW = Collections.nCopies(FLOW_COLUMNS.size(), "");
+    static final List<String> NO_TOPIC = Collections.nCopies(TOPIC_COLUMNS.size(), "");
 
     /**
      * The look the window is in, said at start and when the person chooses the other. The lanes' and the graph's inks
@@ -1690,40 +1823,40 @@ final class View {
         diagramInks = Diagram.Inks.of(gui);
         showFocus();
         show();
-        ui.graph().picture(Diagram.draw(lastFlows, traced, graphW, graphH, diagramInks));
+        ui.graph().picture(Diagram.draw(lastTopics, traced, graphW, graphH, diagramInks));
     }
 
     @Subscribe
-    public void flows(Flows f) {
-        List<String> topics = new ArrayList<>(f.flows().size());
+    public void topics(TopicsAt f) {
+        List<String> topics = new ArrayList<>(f.topics().size());
         Map<String, List<String>> cells = new HashMap<>();
-        for (Flow flow : f.flows()) {
-            topics.add(flow.topic());
-            cells.put(flow.topic(), flowCells(flow));
+        for (TopicCounts t : f.topics()) {
+            topics.add(t.topic());
+            cells.put(t.topic(), topicCells(t));
         }
-        ui.flows(flowsNote(f), topics, cells);
-        lastFlows = f;
+        ui.topics(topicsNote(f), topics, cells);
+        lastTopics = f;
         ui.graph().picture(Diagram.draw(f, traced, graphW, graphH, diagramInks));
         layDots(true);
     }
 
     /**
      * The graph panel's dots laid out again, a message each, from the timeline last told ({@link Dots.Pool#dots}), at
-     * the cursor the flows were last counted to; on the arrows laid out again first when {@code relay} says the flows
+     * the cursor the topics were last counted to; on the arrows laid out again first when {@code relay} says the topics
      * or the panel's size changed.
      */
     private void layDots(boolean relay) {
         if (relay) {
-            dotTracks = Diagram.tracks(lastFlows, graphW, graphH);
+            dotTracks = Diagram.tracks(lastTopics, graphW, graphH);
         }
-        state = state.with(graphDots.dots(dotTracks, last, lastFlows.atNanos(), 0f, 0f));
+        state = state.with(graphDots.dots(dotTracks, last, lastTopics.atNanos(), 0f, 0f));
     }
 
     /**
-     * What the flows panel says over its table: over a stretch selected, that its counts are of it alone; and why there
+     * What the topics panel says over its table: over a stretch selected, that its counts are of it alone; and why there
      * is no graph, if there is none. Empty when there is nothing to say. Pure, for a test.
      */
-    static String flowsNote(Flows f) {
+    static String topicsNote(TopicsAt f) {
         String over = f.selected().map(r -> String.format(Locale.ROOT,
                 "Counted within the %.3f s selected, each rate over its length", r.nanos() / 1e9)).orElse("");
         return over.isEmpty() || f.why().isEmpty() ? over + f.why() : over + ". " + f.why();
@@ -1736,14 +1869,14 @@ final class View {
     private Diagram.Tracks dotTracks = Diagram.Tracks.NONE;
     private float graphW;
     private float graphH;
-    private Flows lastFlows = new Flows("", "", List.of(), List.of());
+    private TopicsAt lastTopics = new TopicsAt("", "", List.of(), List.of());
 
     /**
-     * What a topic's row says, a cell for each of {@link #FLOW_COLUMNS}: its type's name, its kind, who sends it and
+     * What a topic's row says, a cell for each of {@link #TOPIC_COLUMNS}: its type's name, its kind, who sends it and
      * who hears it by their classes' names with what crossed each, what was written and delivered, and written a
      * second. Pure, for a test.
      */
-    static List<String> flowCells(Flow f) {
+    static List<String> topicCells(TopicCounts f) {
         // Heard only by parts no row counts deliveries to (a job, a source): there is no number to say.
         boolean uncounted = !f.to().isEmpty() && f.to().stream().allMatch(e -> e.count() == End.UNCOUNTED);
         return List.of(Model.typeName(f.topic()), f.kind(), ends(f.from()), ends(f.to()),

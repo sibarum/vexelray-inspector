@@ -2,8 +2,8 @@ package dev.sibarum.inspector;
 
 import dev.sibarum.inspector.core.Messages.Crossed;
 import dev.sibarum.inspector.core.Messages.End;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Part;
 import dev.sibarum.inspector.core.Messages.Traced;
 import dev.sibarum.inspector.core.Model;
@@ -22,13 +22,13 @@ import java.util.TreeMap;
 /**
  * The graph panel's picture: the run's declared parts, in tiers by where they run, and an arrow from each part that
  * sends to each part that hears what it sends, drawn because it is declared, faint until a message crosses it
- * (design.md section 4). Pure: a function of the flows and the panel's size, so a test reads it as marks.
+ * (design.md section 4). Pure: a function of the topics and the panel's size, so a test reads it as marks.
  *
  * <p>The tiers go the way messages mostly do, from outside in, top to bottom: the framework (what widgets, the window
  * and input send, and the receivers no part declares), sources and destinations, jobs, other senders, the components,
  * then the views. A tier of more than {@link #MOST_IN_ROW} parts wraps onto rows of its own, split evenly. An arrow carries every topic one part sends another, and is as thick as the log of what the sender
  * wrote on them; one something crossed is lit, its colour fading back toward faint as its last write grows old. It
- * names nothing: the topics and counts are the flows table's, beside it.
+ * names nothing: the topics and counts are the topics table's, beside it.
  */
 final class Diagram {
 
@@ -143,7 +143,7 @@ final class Diagram {
     }
 
     /** The parts and arrows of {@code f}, laid out in a panel {@code w} by {@code h} px. */
-    static Layout lay(Flows f, float w, float h) {
+    static Layout lay(TopicsAt f, float w, float h) {
         TreeMap<Integer, List<String>> tiers = new TreeMap<>();
         Map<String, String> labels = new LinkedHashMap<>();
         for (Part p : f.parts()) {
@@ -154,14 +154,14 @@ final class Diagram {
         // Each arrow, by sender and receiver; a mailbox (View#timeline) is its part's.
         Map<String, Arrow> arrows = new LinkedHashMap<>();
         boolean framework = false;
-        for (Flow flow : f.flows()) {
+        for (TopicCounts crossed : f.topics()) {
             // A topic heard and sent by no declared part is the framework's: a widget's, the window's (bus-graph.md).
-            List<End> senders = flow.from().isEmpty() && !flow.to().isEmpty()
-                    ? List.of(new End(End.FRAMEWORK, "sends", 0L)) : flow.from();
+            List<End> senders = crossed.from().isEmpty() && !crossed.to().isEmpty()
+                    ? List.of(new End(End.FRAMEWORK, "sends", 0L)) : crossed.from();
             for (End from : senders) {
                 String sender = labels.containsKey(from.part()) ? from.part() : End.FRAMEWORK;
                 framework |= sender.equals(End.FRAMEWORK);
-                for (End to : flow.to()) {
+                for (End to : crossed.to()) {
                     String receiver = partOf(to.part());
                     if (!labels.containsKey(receiver)) {
                         receiver = End.FRAMEWORK;
@@ -173,7 +173,7 @@ final class Diagram {
                     String key = sender + ">" + receiver;
                     Arrow before = arrows.get(key);
                     List<String> topics = new ArrayList<>(before == null ? List.of() : before.topics());
-                    String topic = Model.typeName(flow.topic());
+                    String topic = Model.typeName(crossed.topic());
                     if (!topics.contains(topic)) {
                         topics.add(topic);
                     }
@@ -238,7 +238,7 @@ final class Diagram {
      * The picture of {@code f} in a panel {@code w} by {@code h} px: a box a part, and an arrow a pair of parts, from
      * the edge of the sender's box that faces the receiver to the receiver's, coloured by how lately it was crossed.
      */
-    static Picture draw(Flows f, float w, float h, Inks inks) {
+    static Picture draw(TopicsAt f, float w, float h, Inks inks) {
         return draw(f, Traced.NONE, w, h, inks);
     }
 
@@ -262,8 +262,8 @@ final class Diagram {
         return false;
     }
 
-    /** As {@link #draw(Flows, float, float, Inks)}, the arrows path {@code t} crossed drawn in its colour. */
-    static Picture draw(Flows f, Traced t, float w, float h, Inks inks) {
+    /** As {@link #draw(TopicsAt, float, float, Inks)}, the arrows path {@code t} crossed drawn in its colour. */
+    static Picture draw(TopicsAt f, Traced t, float w, float h, Inks inks) {
         Sketch s = new Sketch().tag("graph");
         if (w <= 0f || h <= 0f) {
             return s.picture();
@@ -316,7 +316,7 @@ final class Diagram {
     /**
      * How fresh arrow {@code a}'s colour is as of {@code atNanos}: 1 the moment its sender last wrote on it, halving
      * every {@link #HALF_LIFE_NANOS}, and never below {@link #EMBER}, so an arrow something once crossed stays apart
-     * from one nothing has. 1 when the moment of its last write, or the moment the flows are as of, is not known.
+     * from one nothing has. 1 when the moment of its last write, or the moment the topics are as of, is not known.
      */
     static float freshness(Arrow a, long atNanos) {
         if (a.lastNanos() <= 0L || atNanos <= 0L) {
@@ -337,7 +337,7 @@ final class Diagram {
     }
 
     /** The lines of {@code f}'s arrows, laid out in a panel {@code w} by {@code h} px: where {@link Dots} run. */
-    static Tracks tracks(Flows f, float w, float h) {
+    static Tracks tracks(TopicsAt f, float w, float h) {
         if (w <= 0f || h <= 0f) {
             return Tracks.NONE;
         }

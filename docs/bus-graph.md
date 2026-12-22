@@ -3,7 +3,7 @@
 What an application declares about its messages, as text: every part, where it runs, every way it hears a topic, what
 it sends, and each topic's kind. vexelray-framework's processor writes it into the generated wiring as `BUS_GRAPH`, the
 wiring hands it to vexelray-gui's `BusGraph.declare` at startup, and the Inspector reads it once on attaching, with the
-`bus graph` query on its link. It is drawn as the graph panel and is the frame of the flows panel ([design.md](design.md)
+`bus graph` query on its link. It is drawn as the graph panel and is the frame of the topics panel ([design.md](design.md)
 section 4).
 
 Version 1 was 0.1's (the 0.1 Inspector's `docs/bus-circuit.md`) and is gone: it had no line for a receiver that hears

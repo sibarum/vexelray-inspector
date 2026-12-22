@@ -2,8 +2,8 @@ package dev.sibarum.inspector;
 
 import dev.sibarum.inspector.core.Messages.Crossed;
 import dev.sibarum.inspector.core.Messages.End;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Part;
 import dev.sibarum.inspector.core.Messages.Traced;
 import dev.sibarum.inspector.core.Model;
@@ -22,26 +22,26 @@ class DiagramTest {
 
     private static final String P = "dev.example.";
 
-    private static final Flows FLOWS = new Flows("run", "", List.of(
+    private static final TopicsAt TOPICS = new TopicsAt("run", "", List.of(
             new Part("view", P + "View", "gui", false),
             new Part("component", P + "Bench", "logic", true),
             new Part("source", P + "LinkRows", "own", false),
             new Part("job", P + "ListRuns", "job", false),
             new Part("component", P + "Physics", "physics", false)), List.of(
-            new Flow(P + "Rows", "edge", List.of(new End(P + "LinkRows", "sends", 40)),
+            new TopicCounts(P + "Rows", "edge", List.of(new End(P + "LinkRows", "sends", 40)),
                     List.of(new End(P + "Bench", "inbox", 40)), 40, 40, 0.0),
-            new Flow(P + "Timeline", "state", List.of(new End(P + "Bench", "sends", 30)),
+            new TopicCounts(P + "Timeline", "state", List.of(new End(P + "Bench", "sends", 30)),
                     List.of(new End(P + "View#timeline", "mailbox", 10)), 30, 10, 0.0),
-            new Flow(P + "Details", "state", List.of(new End(P + "Bench", "sends", 30)),
+            new TopicCounts(P + "Details", "state", List.of(new End(P + "Bench", "sends", 30)),
                     List.of(new End(P + "View#details", "mailbox", 10)), 30, 10, 0.0),
-            new Flow(P + "FindRuns", "edge", List.of(new End(P + "Bench", "sends", 0)),
+            new TopicCounts(P + "FindRuns", "edge", List.of(new End(P + "Bench", "sends", 0)),
                     List.of(new End(P + "ListRuns", "request", End.UNCOUNTED)), 0, 0, 0.0),
-            new Flow("dev.vexelray.framework.core.WindowOpened", "edge", List.of(),
+            new TopicCounts("dev.vexelray.framework.core.WindowOpened", "edge", List.of(),
                     List.of(new End(P + "Bench", "inbox", 1)), 0, 1, 0.0)));
 
     @Test
     void thePartsStandInTiersFromOutsideInAndTheFrameworkIsOneWhenItSendsOrHears() {
-        Diagram.Layout l = Diagram.lay(FLOWS, 600f, 600f);
+        Diagram.Layout l = Diagram.lay(TOPICS, 600f, 600f);
         List<Float> ys = List.of(End.FRAMEWORK, P + "LinkRows", P + "ListRuns", P + "Bench", P + "View").stream()
                 .map(p -> l.boxes().get(p).y()).toList();
         for (int i = 1; i < ys.size(); i++) {
@@ -67,7 +67,7 @@ class DiagramTest {
         for (String name : names(11)) {
             parts.add(new Part("component", name, "logic", false));
         }
-        Diagram.Layout l = Diagram.lay(new Flows("run", "", parts, List.of()), 900f, 600f);
+        Diagram.Layout l = Diagram.lay(new TopicsAt("run", "", parts, List.of()), 900f, 600f);
         List<Float> ys = names(11).stream().map(p -> l.boxes().get(p).y()).distinct().sorted().toList();
         assertEquals(3, ys.size(), "eleven components in three rows: " + ys);
         assertTrue(l.boxes().get(P + "Src").y() < ys.get(0));
@@ -80,7 +80,7 @@ class DiagramTest {
 
     @Test
     void anArrowIsAPairOfPartsWithEveryTopicItCarriesAndIsLitByWhatItsSenderWrote() {
-        Diagram.Layout l = Diagram.lay(FLOWS, 600f, 600f);
+        Diagram.Layout l = Diagram.lay(TOPICS, 600f, 600f);
         Diagram.Arrow toView = l.arrows().stream().filter(a -> a.to().equals(P + "View")).findFirst().orElseThrow();
         assertEquals(P + "Bench", toView.from(), "a mailbox is its part's");
         assertEquals(List.of("Timeline", "Details"), toView.topics());
@@ -94,12 +94,12 @@ class DiagramTest {
 
     @Test
     void onlyThePartsAreNamedAndNoArrowIs() {
-        Picture p = Diagram.draw(FLOWS, 600f, 600f, INKS);
+        Picture p = Diagram.draw(TOPICS, 600f, 600f, INKS);
         List<String> texts = p.marks().stream().filter(m -> m instanceof Picture.Text).map(m -> ((Picture.Text) m)
                 .text()).sorted().toList();
         assertEquals(List.of("Bench", End.FRAMEWORK, "LinkRows", "ListRuns", "Physics · physics", "View").stream()
                 .sorted().toList(), texts, "a box's name each, and nothing on an arrow");
-        assertEquals(0, Diagram.draw(FLOWS, 0f, 0f, INKS).marks().size(), "nothing before the panel is laid out");
+        assertEquals(0, Diagram.draw(TOPICS, 0f, 0f, INKS).marks().size(), "nothing before the panel is laid out");
     }
 
     private static final Color LIT = Color.rgb(1, 0, 0);
@@ -112,11 +112,11 @@ class DiagramTest {
         Traced t = new Traced("run", "c", List.of(), List.of(), List.of(), List.of(
                 new Crossed(P + "Rows", ""), new Crossed(P + "Rows", P + "Bench"),
                 new Crossed(P + "FindRuns", P + "ListRuns")));
-        Diagram.Layout l = Diagram.lay(FLOWS, 600f, 600f);
+        Diagram.Layout l = Diagram.lay(TOPICS, 600f, 600f);
         List<String> on = l.arrows().stream().filter(a -> Diagram.onPath(a, l, t)).map(a ->
                 Model.typeName(a.from()) + ">" + Model.typeName(a.to())).toList();
         assertEquals(List.of("LinkRows>Bench", "Bench>ListRuns"), on, "by topic and receiver; a write alone is no arrow");
-        Picture p = Diagram.draw(FLOWS, t, 600f, 600f, INKS);
+        Picture p = Diagram.draw(TOPICS, t, 600f, 600f, INKS);
         assertEquals(6, p.marks().stream().filter(m -> m instanceof Picture.Line line && PATH.equals(dev.vexelray.gui.draw.Ink.fixedOf(line.ink())))
                 .count(), "two arrows, each a line and a head of two strokes");
     }
@@ -124,12 +124,12 @@ class DiagramTest {
     @Test
     void aLitArrowFadesWithTheAgeOfItsLastWriteAndAnUncrossedOneStaysFaint() {
         long at = 10_000_000_000L;
-        Flows f = new Flows("run", "", FLOWS.parts(), List.of(
-                new Flow(P + "Rows", "edge", List.of(new End(P + "LinkRows", "sends", 40, 25.0, at - 300_000_000L)),
+        TopicsAt f = new TopicsAt("run", "", TOPICS.parts(), List.of(
+                new TopicCounts(P + "Rows", "edge", List.of(new End(P + "LinkRows", "sends", 40, 25.0, at - 300_000_000L)),
                         List.of(new End(P + "Bench", "inbox", 40)), 40, 40, 25.0),
-                new Flow(P + "Timeline", "state", List.of(new End(P + "Bench", "sends", 30, 2.5, at - 2_500_000_000L)),
+                new TopicCounts(P + "Timeline", "state", List.of(new End(P + "Bench", "sends", 30, 2.5, at - 2_500_000_000L)),
                         List.of(new End(P + "View#timeline", "mailbox", 10)), 30, 10, 2.5),
-                new Flow(P + "Details", "state", List.of(new End(P + "Bench", "sends", 30, 0.0, at - 4_000_000_000L)),
+                new TopicCounts(P + "Details", "state", List.of(new End(P + "Bench", "sends", 30, 0.0, at - 4_000_000_000L)),
                         List.of(new End(P + "View#details", "mailbox", 10)), 30, 10, 0.0)),
                 java.util.Optional.empty(), at);
         Diagram.Layout l = Diagram.lay(f, 600f, 600f);

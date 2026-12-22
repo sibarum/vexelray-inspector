@@ -1,8 +1,8 @@
 package dev.sibarum.inspector.core;
 
 import dev.sibarum.inspector.core.Messages.End;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Part;
 import dev.sibarum.inspector.core.Messages.Row;
 import org.junit.jupiter.api.Test;
@@ -14,10 +14,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The declared graph a run's link says, and what crossed it, counted from the rows: the graph and flows panels'
+ * The declared graph a run's link says, and what crossed it, counted from the rows: the graph and topics panels'
  * model (design.md section 4, docs/bus-graph.md).
  */
-class FlowsTest {
+class TopicsAtTest {
 
     private static final long MS = 1_000_000L;
     private static final String M = "dev.sibarum.inspector.core.Messages.";
@@ -96,32 +96,32 @@ class FlowsTest {
         rows.add(send(33, at + 3 * MS, "FindRuns", "dev.sibarum.inspector.core.Bench"));
 
         Model m = Model.EMPTY.fold(rows, Long.MAX_VALUE);
-        Flows f = m.flows("run", "", Model.EMPTY, 0L);
+        TopicsAt f = m.topics("run", "", Model.EMPTY, 0L);
         assertEquals("", f.why());
         assertEquals(4, f.parts().size());
         assertEquals(List.of(M + "Attach", M + "FindRuns", M + "Rows", M + "Runs", M + "Timeline"),
-                f.flows().stream().map(Flow::topic).toList(), "every topic the graph names, by name");
+                f.topics().stream().map(TopicCounts::topic).toList(), "every topic the graph names, by name");
 
-        Flow timeline = f.flows().getLast();
+        TopicCounts timeline = f.topics().getLast();
         assertEquals("state", timeline.kind());
         assertEquals(10, timeline.written());
         assertEquals(4, timeline.delivered(), "a state topic written ten times and heard four");
         assertEquals(List.of(sent("dev.sibarum.inspector.core.Bench", 10, at + 9 * MS)), timeline.from());
         assertEquals(List.of(new End("dev.sibarum.inspector.View#timeline", "mailbox", 4)), timeline.to());
 
-        Flow rowsFlow = f.flows().get(2);
+        TopicCounts rowsFlow = f.topics().get(2);
         assertEquals(List.of(sent("dev.sibarum.inspector.core.LinkRows", 1, at + 2 * MS)), rowsFlow.from(),
                 "a source's publish names nobody, and is the source's");
         assertEquals(List.of(new End("dev.sibarum.inspector.core.Bench", "inbox", 1)), rowsFlow.to());
 
-        Flow find = f.flows().get(1);
+        TopicCounts find = f.topics().get(1);
         assertEquals(2, find.written());
         assertEquals(List.of(sent("dev.sibarum.inspector.core.Bench", 2, at + 3 * MS)), find.from(),
                 "the bench's own send and its timer's, together");
         assertEquals(List.of(new End("dev.sibarum.inspector.core.ListRuns", "request", End.UNCOUNTED)), find.to(),
                 "what reaches a job is handed to it by the framework, and no row counts it");
 
-        Flow attach = f.flows().getFirst();
+        TopicCounts attach = f.topics().getFirst();
         assertEquals("edge keyed", attach.kind());
         assertEquals(List.of(), attach.from(), "sent by no declared part, and by nothing yet");
         assertEquals(0, attach.written());
@@ -137,7 +137,7 @@ class FlowsTest {
         rows.add(new Row(3, at + 3 * MS, 0L, 3L, "vexel-job-1", "bus", "job ListRuns", "2ms", ""));
         rows.add(new Row(4, at + 4 * MS, 0L, 3L, "vexel-timer", "bus", "timer", M + "FindRuns", ""));
         Model m = Model.EMPTY.fold(rows, Long.MAX_VALUE);
-        Flow find = m.flows("run", "", Model.EMPTY, 0L).flows().get(1);
+        TopicCounts find = m.topics("run", "", Model.EMPTY, 0L).topics().get(1);
         assertEquals(List.of(new End("dev.sibarum.inspector.core.ListRuns", "request", 1)), find.to(),
                 "its request's receive row counts it");
         Messages.Mark job = m.lane(Model.JOBS).marks().getFirst();
@@ -165,11 +165,11 @@ class FlowsTest {
         Model jobs = Model.EMPTY.fold(List.of(graph(at, GRAPH), publish(1, at, "Runs", "vexel-job-3"),
                 publish(2, at, "Runs", "vexel-job-7")), Long.MAX_VALUE);
         assertEquals(List.of(sent("dev.sibarum.inspector.core.ListRuns", 2, at)),
-                jobs.flows("run", "", Model.EMPTY, 0L).flows().get(3).from(), "the job lane's threads are one sender");
+                jobs.topics("run", "", Model.EMPTY, 0L).topics().get(3).from(), "the job lane's threads are one sender");
         assertEquals(List.of(sent("dev.sibarum.inspector.core.LinkRows", 1, at),
                         sent("dev.sibarum.inspector.core.RecordingRows", 2, at),
                         sent(End.FRAMEWORK, 1, at)),
-                m.flows("run", "", Model.EMPTY, 0L).flows().getFirst().from().stream()
+                m.topics("run", "", Model.EMPTY, 0L).topics().getFirst().from().stream()
                         .sorted(java.util.Comparator.comparing(End::part)).toList(),
                 "two sources of one topic told apart by their threads; a job's thread is neither's");
         assertTrue(Model.writesOn(new Part("component", "dev.example.Bench", "logic", true), "vexel-timer"));
@@ -189,7 +189,7 @@ class FlowsTest {
                         "dev.vexelray.gui.widget.Button.Pressed to widgets dev.example.Screen#pressed 0", ""),
                 new Row(3, at, 0L, 3L, "main", "bus", "receive",
                         "dev.vexelray.gui.widget.Button.Pressed to elsewhere 0", "")), Long.MAX_VALUE);
-        Flow pressed = m.flows("run", "", Model.EMPTY, 0L).flows().getFirst();
+        TopicCounts pressed = m.topics("run", "", Model.EMPTY, 0L).topics().getFirst();
         assertEquals(List.of(sent(End.FRAMEWORK, 1, at)), pressed.from());
         assertEquals(List.of(new End("dev.example.Screen#pressed", "mailbox", 1), new End("elsewhere", "", 1)),
                 pressed.to());
@@ -201,11 +201,11 @@ class FlowsTest {
         Model m = Model.EMPTY.fold(List.of(
                 graph(at, "it declared no bus graph (no bus graph: none was declared)"),
                 send(1, at, "Timeline", "dev.example.Bench")), Long.MAX_VALUE);
-        Flows f = m.flows("run", "", Model.EMPTY, 0L);
+        TopicsAt f = m.topics("run", "", Model.EMPTY, 0L);
         assertEquals("it declared no bus graph (no bus graph: none was declared)", f.why());
         assertEquals(List.of(), f.parts());
-        assertEquals(new Flow(M + "Timeline", "", List.of(sent("dev.example.Bench", 1, at)), List.of(), 1, 0,
-                0.0), f.flows().getFirst());
+        assertEquals(new TopicCounts(M + "Timeline", "", List.of(sent("dev.example.Bench", 1, at)), List.of(), 1, 0,
+                0.0), f.topics().getFirst());
     }
 
     @Test
@@ -221,13 +221,13 @@ class FlowsTest {
             more.add(send(10 + i, at + 500 * MS + i * MS, "Timeline", "dev.sibarum.inspector.core.Bench"));
         }
         Model after = before.fold(more, Long.MAX_VALUE);
-        Flow timeline = after.flows("run", "", before, 1_500 * MS).flows().getLast();
+        TopicCounts timeline = after.topics("run", "", before, 1_500 * MS).topics().getLast();
         assertEquals(35, timeline.written());
         assertEquals(20.0, timeline.perSecond(), 1e-9, "30 written over a second and a half");
         End bench = timeline.from().getFirst();
         assertEquals(20.0, bench.perSecond(), 1e-9, "its one sender's rate is the topic's");
         assertEquals(at + 529 * MS, bench.lastNanos(), "the moment of its newest write");
-        assertEquals(at + 900 * MS, after.flows("run", "", before, 1_500 * MS, at + 900 * MS).atNanos(),
+        assertEquals(at + 900 * MS, after.topics("run", "", before, 1_500 * MS, at + 900 * MS).atNanos(),
                 "as of the moment it is asked for: the cursor");
     }
 
@@ -245,8 +245,8 @@ class FlowsTest {
         }
         Model after = before.fold(more, Long.MAX_VALUE);
         Messages.Range stretch = new Messages.Range(at + 100 * MS, at + 2_100 * MS);
-        Flows f = after.flowsOver("run", "", before, stretch);
-        Flow timeline = f.flows().getLast();
+        TopicsAt f = after.topicsOver("run", "", before, stretch);
+        TopicCounts timeline = f.topics().getLast();
         assertEquals(30, timeline.written(), "the five written before it are not in it");
         assertEquals(30, timeline.from().stream().filter(e -> e.part().equals("dev.sibarum.inspector.core.Bench"))
                 .mapToLong(End::count).sum(), "and nor are they in its sender's count");
@@ -256,9 +256,9 @@ class FlowsTest {
         assertEquals(15.0, bench.perSecond(), 1e-9, "its sender's rate, over the same");
         assertEquals(at + 529 * MS, bench.lastNanos());
         assertEquals(stretch.toNanos(), f.atNanos(), "as of the stretch's later end");
-        assertEquals(0L, after.flowsOver("run", "", after, stretch).flows().getLast().from().getFirst().lastNanos(),
+        assertEquals(0L, after.topicsOver("run", "", after, stretch).topics().getLast().from().getFirst().lastNanos(),
                 "a sender that wrote nothing within a stretch has no newest write there");
-        assertEquals(java.util.Optional.empty(), after.flows("run", "", before, 1_500 * MS).selected());
+        assertEquals(java.util.Optional.empty(), after.topics("run", "", before, 1_500 * MS).selected());
     }
 
     @Test

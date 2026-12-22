@@ -2,6 +2,7 @@ package dev.sibarum.inspector;
 
 import dev.sibarum.inspector.core.Bench;
 import dev.sibarum.inspector.core.ClockLedger;
+import dev.sibarum.inspector.core.Messages.InteractionsAt;
 import dev.sibarum.inspector.core.Csv;
 import dev.sibarum.inspector.core.Messages.Run;
 import dev.sibarum.inspector.core.Model;
@@ -37,7 +38,7 @@ import java.util.Optional;
  * <p>Every section is a card ({@link #card}), as the redesign of 2026-11-10 draws them: a panel off the page, rounded,
  * edged in {@link Look#EDGE}, its name in faint capitals over it. In order: Timeline; Cursor (the details) beside
  * Events (the rows panel); Clocks (the threads panel and the readouts); Run again (the replay panel, once pressed);
- * and Graph beside Topics (the flows table).
+ * and Graph beside Topics (the topics table).
  *
  * <h2>One scrollbar</h2>
  *
@@ -92,7 +93,7 @@ import java.util.Optional;
  *
  * <h2>The replay panel</h2>
  *
- * <p>Over the graph and flows, once Run again has been pressed: what running the run again found, in words, and a place
+ * <p>Over the graph and topics, once Run again has been pressed: what running the run again found, in words, and a place
  * for each send that differs, with its tick, which a click goes to ({@link #replay}). Hidden until then, so a run
  * never replayed shows nothing of it. Changed in place, as the rows panel is.
  *
@@ -136,6 +137,17 @@ final class Ui {
     private static final List<Length> THREAD_WIDTHS = List.of(Length.rem(7f), Length.rem(6.5f), Length.rem(5.5f),
             Length.rem(7f), Length.rem(7f), Length.rem(7f), Length.rem(7f), Length.rem(7f), Length.rem(5f),
             Length.rem(7.5f), Length.grow(1f));
+
+    /** The interactions panel's column widths, in {@link View#INTERACTION_COLUMNS}' order: its steps take what is left. */
+    private static final List<Length> INTERACTION_WIDTHS = List.of(Length.rem(5.5f), Length.rem(15f), Length.rem(19f),
+            Length.grow(1f), Length.rem(6f), Length.rem(8f), Length.rem(6f));
+
+    /** The open interaction's steps, in {@link View#STEP_COLUMNS}' order. */
+    private static final List<Length> STEP_WIDTHS = List.of(Length.grow(1f), Length.grow(1f), Length.rem(7f),
+            Length.rem(7f), Length.rem(5f));
+
+    /** What was outside every flow, in {@link View#OUTSIDE_COLUMNS}' order: the source takes what is left. */
+    private static final List<Length> OUTSIDE_WIDTHS = List.of(Length.grow(1f), Length.rem(5f), Length.rem(4.5f));
 
     /** The replay panel's column widths, in {@link View#REPLAY_COLUMNS}' order: the two sends share what is left. */
     static final List<Length> REPLAY_WIDTHS = List.of(Length.rem(5f), Length.rem(4.5f), Length.rem(18f),
@@ -184,11 +196,11 @@ final class Ui {
     private final Node replayText;
     private final Places replayTable;
     private String replaySaid = "";
-    private final Topics flows;
-    private final Node flowsWhy;
+    private final Topics topicTable;
+    private final Node topicsWhy;
     /** Beside the Topics card's name: how many of the topics it shows, while it cannot show them all. */
-    private final Node flowsShown;
-    private String flowsShownSaid = "";
+    private final Node topicsShown;
+    private String topicsShownSaid = "";
     private final Node graph;
     private final IconButton openGraph;
     private final IconButton openCursor;
@@ -201,6 +213,13 @@ final class Ui {
     private List<Role> rowInks = List.of();
     /** Each realized cell's text, by place and column, to change in place as the cursor moves. */
     private final Map<Integer, Node[]> rowNodes = new HashMap<>();
+    private final Places interactions;
+    /** The open interaction's steps, in places of their own, so that opening one moves nothing. */
+    private final Places steps;
+    private final Places outside;
+    /** Beside the card's name: how many of the interactions kept it shows, while it cannot show them all. */
+    private final Node interactionsShown;
+    private String interactionsShownSaid = "";
     private final Table<Integer> threads;
     /** What each of the threads panel's places says, a cell a column, as {@link #threads} last set them. */
     private List<List<String>> threadTexts = List.of();
@@ -323,6 +342,22 @@ final class Ui {
                                 .width(Length.grow(1f)),
                         card(head("Events", openEvents.node()), rows.node()).width(Length.grow(2f)));
 
+        // The runs of flows, and beside them what set work off outside every flow: together, all of a run's work.
+        interactions = new Places(gui, Landmarks.INTERACTIONS, Landmarks.INTERACTIONS_BODY, View.INTERACTION_COLUMNS,
+                INTERACTION_WIDTHS, ROW_REM, InteractionsAt.SHOWN, i -> Role.INK);
+        interactions.node().width(Length.FILL).height(Places.fit(InteractionsAt.SHOWN, ROW_REM));
+        interactionsShown = gui.text("").width(Length.AUTO).textColor(Role.FAINT).textSize(Type.SMALL).wordWrap(false);
+        steps = new Places(gui, Landmarks.STEPS, Landmarks.STEPS_BODY, View.STEP_COLUMNS, STEP_WIDTHS, ROW_REM,
+                View.STEPS_SHOWN, i -> i == 0 ? Role.INK : Role.DIM);
+        steps.node().width(Length.FILL).height(Places.fit(View.STEPS_SHOWN, ROW_REM));
+        outside = new Places(gui, Landmarks.OUTSIDE, Landmarks.OUTSIDE_BODY, View.OUTSIDE_COLUMNS, OUTSIDE_WIDTHS,
+                ROW_REM, View.OUTSIDE_SHOWN, i -> i == 0 ? Role.INK : Role.DIM);
+        outside.node().width(Length.FILL).height(Places.fit(View.OUTSIDE_SHOWN, ROW_REM));
+        Node interactionPanels = gui.row().width(Length.FILL).gap(Type.GAP).alignItems(AlignItems.STRETCH)
+                .children(card(head("Interactions", interactionsShown), interactions.node(), steps.node())
+                                .width(Length.grow(3f)),
+                        card("Outside any flow", outside.node()).width(Length.grow(1f)));
+
         List<Table.Column<Integer>> threadColumns = new ArrayList<>();
         for (int i = 0; i < View.THREAD_COLUMNS.size(); i++) {
             int at = i;
@@ -378,17 +413,17 @@ final class Ui {
         titleBar.addLeading(runPanel);
 
         // The first topics, as many as fit without a scrollbar; every one is in the topics window.
-        flows = new Topics(gui, Landmarks.FLOWS, Landmarks.FLOWS_BODY, TOPICS_SHOWN);
-        flows.node().width(Length.FILL).height(Places.fit(TOPICS_SHOWN, Topics.ROW_REM));
-        flowsWhy = gui.text("").width(Length.FILL).textColor(Role.DIM).textSize(Type.SMALL);
-        flowsWhy.visible(false);
-        gui.landmark(Landmarks.FLOWS_WHY, flowsWhy);
-        flowsShown = gui.text("").width(Length.AUTO).textColor(Role.FAINT).textSize(Type.SMALL)
+        topicTable = new Topics(gui, Landmarks.TOPICS_CARD, Landmarks.TOPICS_CARD_BODY, TOPICS_SHOWN);
+        topicTable.node().width(Length.FILL).height(Places.fit(TOPICS_SHOWN, Topics.ROW_REM));
+        topicsWhy = gui.text("").width(Length.FILL).textColor(Role.DIM).textSize(Type.SMALL);
+        topicsWhy.visible(false);
+        gui.landmark(Landmarks.TOPICS_WHY, topicsWhy);
+        topicsShown = gui.text("").width(Length.AUTO).textColor(Role.FAINT).textSize(Type.SMALL)
                 .wordWrap(false);
         openTopics = popOut(Landmarks.TOPICS_OPEN, "Open every topic in its own window");
-        Node flowsPanel = card(head("Topics", flowsShown, openTopics.node()), flowsWhy, flows.node())
+        Node topicsPanel = card(head("Topics", topicsShown, openTopics.node()), topicsWhy, topicTable.node())
                 .width(Length.grow(1.4f));
-        // The graph beside its flows: the same topics, drawn between the parts, the counts in the table. A well in
+        // The graph beside its topics: the same topics, drawn between the parts, the counts in the table. A well in
         // its card, a step under it, as the design sinks the graph's ground; as tall as the Topics card is.
         graph = gui.box().width(Length.FILL).height(Length.grow(1f)).clip(true).scroll(false, false).childMotion(false)
                 .corner(Type.CHIP_CORNER).background(Role.PAGE);
@@ -399,7 +434,7 @@ final class Ui {
         gui.landmark(Landmarks.GRAPH_OPEN, openGraph.node());
         Node graphPanel = card(head("Graph", openGraph.node()), graph).width(Length.grow(1f));
         Node panels = gui.row().width(Length.FILL).gap(Type.GAP).alignItems(AlignItems.STRETCH)
-                .children(graphPanel, flowsPanel);
+                .children(graphPanel, topicsPanel);
 
         replayText = gui.text("").width(Length.FILL).textColor(Role.INK);
         gui.landmark(Landmarks.REPLAY_TEXT, replayText);
@@ -413,11 +448,12 @@ final class Ui {
         replay.visible(false);
         gui.landmark(Landmarks.REPLAY, replay);
 
-        // The cards in the design's order: the timeline, the cursor and its rows, the clocks, then what Run again
-        // found (once it has run), and the graph beside its topics. Each as tall as what it holds, and the page,
+        // The cards in the design's order: the timeline, the interactions in it, the cursor and its rows, the
+        // clocks, then what Run again found (once it has run), and the graph beside its topics. Each as tall as what it holds, and the page,
         // not a card, scrolls: the dashboard has one scrollbar, and whatever would scroll in a card is in a window.
         Node page = gui.column().width(Length.FILL).padding(Type.GAP).gap(Type.GAP)
-                .children(glance, card("Timeline", lanes).width(Length.FILL), cursorPanels,
+                .children(glance, card("Timeline", lanes).width(Length.FILL), interactionPanels,
+                        cursorPanels,
                         card("Clocks", threads.node(), readoutRow).width(Length.FILL), replay, panels);
         Node timeline = gui.column().width(Length.FILL).height(Length.grow(1f)).clip(true).scroll(false, true)
                 .children(page);
@@ -526,18 +562,18 @@ final class Ui {
     }
 
     /**
-     * What the flows panel says: {@code why} there is no graph, when there is none, and a row a topic, each cell's text
+     * What the topics panel says: {@code why} there is no graph, when there is none, and a row a topic, each cell's text
      * as {@code cells} gives it by topic, the first {@link #TOPICS_SHOWN} of them, and beside its name how many of how
      * many it shows while that is not all.
      */
-    void flows(String why, List<String> topics, Map<String, List<String>> cells) {
-        flowsWhy.text(why);
-        flowsWhy.visible(!why.isEmpty());
-        boolean grew = topics.size() != flows.count();
-        flows.set(topics, cells);
+    void topics(String why, List<String> topics, Map<String, List<String>> cells) {
+        topicsWhy.text(why);
+        topicsWhy.visible(!why.isEmpty());
+        boolean grew = topics.size() != topicTable.count();
+        topicTable.set(topics, cells);
         if (grew) {
-            flowsShownSaid = shownOf(TOPICS_SHOWN, topics.size());
-            flowsShown.text(flowsShownSaid);
+            topicsShownSaid = shownOf(TOPICS_SHOWN, topics.size());
+            topicsShown.text(topicsShownSaid);
         }
     }
 
@@ -547,43 +583,43 @@ final class Ui {
     }
 
     /**
-     * Mark the flows table's {@code topics}, those the path of the event the cursor is on crossed, by their names in
+     * Mark the topics table's {@code topics}, those the path of the event the cursor is on crossed, by their names in
      * the path's colour, and unmark the rest; in place, as the counts change.
      */
     void crossed(List<String> topics) {
-        flows.crossed(topics);
+        topicTable.crossed(topics);
     }
 
-    /** The flows table was sorted, if {@code table} is its address: its first topics found again in that order. */
-    void flowsSorted(String table) {
-        if (table.equals(flows.table().address())) {
-            flows.sorted();
+    /** The topics table was sorted, if {@code table} is its address: its first topics found again in that order. */
+    void topicsSorted(String table) {
+        if (table.equals(topicTable.table().address())) {
+            topicTable.sorted();
         }
     }
 
-    /** The topics the flows table shows, in its order, for a test. */
-    List<String> flowsShownTopics() {
-        return flows.shown();
+    /** The topics the topics table shows, in its order, for a test. */
+    List<String> topicsShownNow() {
+        return topicTable.shown();
     }
 
-    /** The flows table, for a test to sort as a header click would. */
-    Table<String> flowsTable() {
-        return flows.table();
+    /** The topics table, for a test to sort as a header click would. */
+    Table<String> topicsTable() {
+        return topicTable.table();
     }
 
     /** The topics {@link #crossed} marked last, for a test. */
     java.util.Set<String> crossed() {
-        return flows.crossed();
+        return topicTable.crossed();
     }
 
-    /** What a topic's cells say in the flows panel, for a test: empty when it has no row. */
-    List<String> flowCells(String topic) {
-        return flows.cells(topic);
+    /** What a topic's cells say in the topics panel, for a test: empty when it has no row. */
+    List<String> topicCells(String topic) {
+        return topicTable.cells(topic);
     }
 
     /** What the Topics card says beside its name, for a test. */
-    String flowsShown() {
-        return flowsShownSaid;
+    String topicsShown() {
+        return topicsShownSaid;
     }
 
     /**
@@ -690,6 +726,45 @@ final class Ui {
         return place < threadTexts.size() ? threadTexts.get(place) : List.of();
     }
 
+    /** Where the interactions table's body is on the bus: what its clicks carry. */
+    String interactionsAddress() {
+        return interactions.address();
+    }
+
+    /**
+     * What the interactions panel says: a line a place, each in the ink {@code inks} gives it, {@code shown} beside the
+     * card's name; the open one's steps under them, and what was outside every flow, a source a place. {@code open} and
+     * {@code step} are the places the cursor is on; -1 for none.
+     */
+    void interactions(List<List<String>> lines, List<Role> inks, int open, String shown, List<List<String>> did,
+                      int step, List<List<String>> elsewhere) {
+        interactions.set(lines);
+        interactions.inks(inks);
+        interactions.select(open);
+        steps.set(did);
+        steps.select(step);
+        outside.set(elsewhere);
+        if (!shown.equals(interactionsShownSaid)) {
+            interactionsShownSaid = shown;
+            interactionsShown.text(shown);
+        }
+    }
+
+    /** Where the steps table's body is on the bus: what its clicks carry. */
+    String stepsAddress() {
+        return steps.address();
+    }
+
+    /** What the steps table's place {@code place} says, a cell a column, for a test. */
+    List<String> stepCells(int place) {
+        return steps.cells(place);
+    }
+
+    /** What the interactions panel's place {@code place} says, a cell a column, for a test. */
+    List<String> interactionCells(int place) {
+        return interactions.cells(place);
+    }
+
     /**
      * The selected rows of the table whose body is at {@code list}, as CSV with the table's column titles first, in
      * the order the table shows them; empty when {@code list} is no table's or nothing in it with text is selected.
@@ -704,10 +779,16 @@ final class Ui {
         } else if (list.equals(threads.rows().address())) {
             headers = View.THREAD_COLUMNS;
             placed(threads, threadTexts, chosen);
+        } else if (list.equals(interactions.address())) {
+            return interactions.copied();
+        } else if (list.equals(steps.address())) {
+            return steps.copied();
+        } else if (list.equals(outside.address())) {
+            return outside.copied();
         } else if (list.equals(replayTable.address())) {
             return replayTable.copied();
-        } else if (list.equals(flows.address())) {
-            return flows.copied();
+        } else if (list.equals(topicTable.address())) {
+            return topicTable.copied();
         } else {
             return Optional.empty();
         }
@@ -729,7 +810,8 @@ final class Ui {
      * a Shift- or Ctrl-click, which chooses rows to copy, does not.
      */
     boolean alone(String list, Object item) {
-        for (Table<?> t : List.of(rows, threads, replayTable.table(), flows.table())) {
+        for (Table<?> t : List.of(rows, threads, interactions.table(), steps.table(), outside.table(),
+                replayTable.table(), topicTable.table())) {
             if (list.equals(t.rows().address())) {
                 java.util.Set<?> selected = t.selection().selection();
                 return selected.size() == 1 && selected.contains(item);

@@ -114,6 +114,21 @@ final class Places {
         return place < inks.size() ? inks.get(place) : ink.apply(column);
     }
 
+    /**
+     * Select {@code place}, where the cursor is, or nothing when it is -1; rows chosen with Shift or Ctrl, to copy, stay
+     * chosen.
+     */
+    void select(int place) {
+        if (table.selection().size() > 1) {
+            return;
+        }
+        if (place >= 0) {
+            table.selection().at(place);
+        } else {
+            table.selection().clear();
+        }
+    }
+
     /** What {@code place} last said, a cell a column: empty when it is blank. */
     List<String> cells(int place) {
         return place < texts.size() ? texts.get(place) : List.of();

@@ -29,14 +29,25 @@ final class Landmarks {
     static final String DETACH = "detach";
 
     /**
-     * The flows table, a row a topic, and the line over it that says when it counts a stretch selected, and why there
+     * The topics table, a row a topic, and the line over it that says when it counts a stretch selected, and why there
      * is no graph when there is none.
      */
-    static final String FLOWS = "flows";
+    static final String TOPICS_CARD = "topics.card";
 
     /** The rows panel: the raw rows around the cursor, the cursor's row in the accent. */
     static final String ROWS = "rows";
     static final String ROWS_BODY = "rows.body";
+
+    /**
+     * The interactions panel, a line a run of a flow; under it the open one's steps; beside it, what was outside every flow,
+     * a line a source; and the bodies of the three.
+     */
+    static final String INTERACTIONS = "interactions";
+    static final String INTERACTIONS_BODY = "interactions.body";
+    static final String STEPS = "steps";
+    static final String STEPS_BODY = "steps.body";
+    static final String OUTSIDE = "outside";
+    static final String OUTSIDE_BODY = "outside.body";
 
     /** The threads panel: a line a clock, the turn of it the cursor is in, cut into the four states. */
     static final String THREADS = "threads";
@@ -46,9 +57,9 @@ final class Landmarks {
     static final String REPLAY = "replay";
     static final String REPLAY_TEXT = "replay.text";
     static final String REPLAY_BODY = "replay.body";
-    static final String FLOWS_WHY = "flows.why";
-    /** The bodies of the flows and threads tables, whose rows a script right-clicks for Copy. */
-    static final String FLOWS_BODY = "flows.body";
+    static final String TOPICS_WHY = "topics.why";
+    /** The bodies of the topics and threads tables, whose rows a script right-clicks for Copy. */
+    static final String TOPICS_CARD_BODY = "topics.card.body";
     static final String THREADS_BODY = "threads.body";
 
     /**

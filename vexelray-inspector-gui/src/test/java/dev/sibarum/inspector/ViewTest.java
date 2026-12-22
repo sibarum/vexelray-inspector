@@ -164,29 +164,29 @@ class ViewTest {
 
     @Test
     void aTopicsRowSaysItsEndsByTheirClassesNamesAndWhatCrossedThem() {
-        Messages.Flow f = new Messages.Flow("dev.sibarum.inspector.core.Messages.Timeline", "state",
+        Messages.TopicCounts f = new Messages.TopicCounts("dev.sibarum.inspector.core.Messages.Timeline", "state",
                 List.of(new Messages.End("dev.sibarum.inspector.core.Bench", "sends", 10)),
                 List.of(new Messages.End("dev.sibarum.inspector.View#timeline", "mailbox", 4),
                         new Messages.End(Messages.End.FRAMEWORK, "", 1)), 10, 5, 59.6);
         assertEquals(List.of("Messages.Timeline", "state", "Bench 10", "View#timeline 4, the framework 1", "10", "5",
-                "60"), View.flowCells(f));
-        assertEquals("ListRuns", View.flowCells(new Messages.Flow("dev.example.FindRuns", "edge", List.of(),
+                "60"), View.topicCells(f));
+        assertEquals("ListRuns", View.topicCells(new Messages.TopicCounts("dev.example.FindRuns", "edge", List.of(),
                 List.of(new Messages.End("dev.example.ListRuns", "request", Messages.End.UNCOUNTED)), 1, 0, 0.0)).get(3),
                 "a job's request is not counted, and says no number");
-        assertEquals("", View.flowCells(new Messages.Flow("dev.example.FindRuns", "edge", List.of(),
+        assertEquals("", View.topicCells(new Messages.TopicCounts("dev.example.FindRuns", "edge", List.of(),
                 List.of(new Messages.End("dev.example.ListRuns", "request", Messages.End.UNCOUNTED)), 1, 0, 0.0)).get(5),
                 "nor does its delivered column");
-        assertEquals("", View.flowCells(new Messages.Flow("dev.example.Quiet", "edge", List.of(), List.of(), 0, 0,
+        assertEquals("", View.topicCells(new Messages.TopicCounts("dev.example.Quiet", "edge", List.of(), List.of(), 0, 0,
                 0.0)).getLast(), "no rate said when nothing was written");
     }
 
     @Test
-    void theFlowsTableKeepsItsRowsAsTheCountsMoveAndRebuildsThemForNewTopics() throws InterruptedException {
-        Messages.Flow a = new Messages.Flow("dev.example.A", "edge", List.of(), List.of(), 1, 1, 0.0);
-        shell.bus().publish(Messages.FLOWS_TOPIC, new Messages.Flows("run", "", List.of(), List.of(a)));
+    void theTopicsTableKeepsItsRowsAsTheCountsMoveAndRebuildsThemForNewTopics() throws InterruptedException {
+        Messages.TopicCounts a = new Messages.TopicCounts("dev.example.A", "edge", List.of(), List.of(), 1, 1, 0.0);
+        shell.bus().publish(Messages.TOPICS_AT_TOPIC, new Messages.TopicsAt("run", "", List.of(), List.of(a)));
         eventually("a row for the topic", () -> "1".equals(cellOf(wiring.ui(), "dev.example.A", 4)));
-        Messages.Flow more = new Messages.Flow("dev.example.A", "edge", List.of(), List.of(), 7, 6, 0.0);
-        shell.bus().publish(Messages.FLOWS_TOPIC, new Messages.Flows("run", "a recording declares no bus graph",
+        Messages.TopicCounts more = new Messages.TopicCounts("dev.example.A", "edge", List.of(), List.of(), 7, 6, 0.0);
+        shell.bus().publish(Messages.TOPICS_AT_TOPIC, new Messages.TopicsAt("run", "a recording declares no bus graph",
                 List.of(), List.of(more)));
         eventually("its count moved", () -> "7".equals(cellOf(wiring.ui(), "dev.example.A", 4)));
     }
@@ -194,13 +194,13 @@ class ViewTest {
     @Test
     void theTopicsCardShowsWhatFitsAndItsWindowEveryTopic() throws InterruptedException {
         int more = Ui.TOPICS_SHOWN + 2;
-        List<Messages.Flow> flows = new java.util.ArrayList<>();
+        List<Messages.TopicCounts> topics = new java.util.ArrayList<>();
         for (int i = 0; i < more; i++) {
-            flows.add(new Messages.Flow("dev.example.T" + i, "edge", List.of(), List.of(), i, i, 0.0));
+            topics.add(new Messages.TopicCounts("dev.example.T" + i, "edge", List.of(), List.of(), i, i, 0.0));
         }
-        shell.bus().publish(Messages.FLOWS_TOPIC, new Messages.Flows("run", "", List.of(), flows));
+        shell.bus().publish(Messages.TOPICS_AT_TOPIC, new Messages.TopicsAt("run", "", List.of(), topics));
         eventually("the card says how many it shows",
-                () -> ("first " + Ui.TOPICS_SHOWN + " of " + more).equals(wiring.ui().flowsShown()));
+                () -> ("first " + Ui.TOPICS_SHOWN + " of " + more).equals(wiring.ui().topicsShown()));
         String last = "dev.example.T" + (more - 1);
         eventually("the window holds every topic", () -> wiring.topicsWindow().topics().count() == more
                 && Integer.toString(more - 1).equals(wiring.topicsWindow().topics().cells(last).get(4)));
@@ -210,25 +210,25 @@ class ViewTest {
     @Test
     void theTopicsCardSortedByWrittenShowsTheBusiestOfEveryTopicFirst() throws InterruptedException {
         int more = Ui.TOPICS_SHOWN + 2;
-        List<Messages.Flow> flows = new java.util.ArrayList<>();
+        List<Messages.TopicCounts> topics = new java.util.ArrayList<>();
         for (int i = 0; i < more; i++) {
-            flows.add(new Messages.Flow("dev.example.T" + i, "edge", List.of(), List.of(), i * 10L, i, 0.0));
+            topics.add(new Messages.TopicCounts("dev.example.T" + i, "edge", List.of(), List.of(), i * 10L, i, 0.0));
         }
-        shell.bus().publish(Messages.FLOWS_TOPIC, new Messages.Flows("run", "", List.of(), flows));
+        shell.bus().publish(Messages.TOPICS_AT_TOPIC, new Messages.TopicsAt("run", "", List.of(), topics));
         eventually("the first topics shown in the order given",
-                () -> wiring.ui().flowsShownTopics().size() == Ui.TOPICS_SHOWN
-                        && wiring.ui().flowsShownTopics().getFirst().equals("dev.example.T0"));
+                () -> wiring.ui().topicsShownNow().size() == Ui.TOPICS_SHOWN
+                        && wiring.ui().topicsShownNow().getFirst().equals("dev.example.T0"));
         // As a click on the Written header twice: the table says so on Table.SORTED, and the view hears it.
-        wiring.ui().flowsTable().sortBy(4, dev.vexelray.gui.widget.Table.Sort.DESCENDING);
+        wiring.ui().topicsTable().sortBy(4, dev.vexelray.gui.widget.Table.Sort.DESCENDING);
         String busiest = "dev.example.T" + (more - 1);
         eventually("the busiest of every topic first, though it was past those shown",
-                () -> wiring.ui().flowsShownTopics().getFirst().equals(busiest));
-        assertEquals(Ui.TOPICS_SHOWN, wiring.ui().flowsShownTopics().size());
+                () -> wiring.ui().topicsShownNow().getFirst().equals(busiest));
+        assertEquals(Ui.TOPICS_SHOWN, wiring.ui().topicsShownNow().size());
         // The counts move one past the rest: it comes to the top without another click.
-        flows.set(3, new Messages.Flow("dev.example.T3", "edge", List.of(), List.of(), 1_000L, 3, 0.0));
-        shell.bus().publish(Messages.FLOWS_TOPIC, new Messages.Flows("run", "", List.of(), flows));
+        topics.set(3, new Messages.TopicCounts("dev.example.T3", "edge", List.of(), List.of(), 1_000L, 3, 0.0));
+        shell.bus().publish(Messages.TOPICS_AT_TOPIC, new Messages.TopicsAt("run", "", List.of(), topics));
         eventually("re-ordered as its count passed the others",
-                () -> wiring.ui().flowsShownTopics().getFirst().equals("dev.example.T3"));
+                () -> wiring.ui().topicsShownNow().getFirst().equals("dev.example.T3"));
     }
 
     @Test
@@ -359,6 +359,35 @@ class ViewTest {
     }
 
     @Test
+    void anInteractionIsALineAndTheOpenOnesStepsHavePlacesOfTheirOwn() throws InterruptedException {
+        Messages.Row began = new Messages.Row(1, 1_000_000L, 0L, 3L, "main", "bus", "chain app.Tools.zoom", "begins 1 a.r01.1", "");
+        Messages.Row step = new Messages.Row(2, 2_000_000L, 0L, 3L, "main", "bus", "chain app.Tools.zoom steps", "tell#1 1", "a.r01.1");
+        var run = new dev.sibarum.inspector.core.Interactions.Interaction(1, "a.r01.1", "app.Tools.zoom", "", 1_000_000L,
+                3_000_000L, "app.Written", false, List.of(
+                new dev.sibarum.inspector.core.Interactions.Did("ask", "main", 2_000_000L, 1_000_000L, 1, step),
+                new dev.sibarum.inspector.core.Interactions.Did("moved", "vexel-logic", 2_500_000L, -1L, 13, step)),
+                0, 0, 0, List.of("#7"), 4, began);
+        Messages.InteractionsAt closed = new Messages.InteractionsAt("run",
+                List.of(new Messages.Shown(run, "input input.key, firing 1", false, true, 500_000_000L)), 1, java.util.Optional.empty(), List.of());
+        assertEquals(List.of(List.of("0.500 s", "Tools.zoom", "input input.key, firing 1", "ask → moved ×13", "2.00 ms",
+                "Written", "#7")), View.linesOf(closed).stream().map(View.Line::cells).toList());
+        assertEquals(Role.FAINT, View.linesOf(closed).getFirst().ink(), "after the cursor");
+
+        Messages.InteractionsAt open = new Messages.InteractionsAt("run",
+                List.of(new Messages.Shown(run, "", true, false, 500_000_000L)), 1, java.util.Optional.of(step),
+                List.of(new Messages.Elsewhere("timer clock", 9, 40)));
+        assertEquals(List.of(), View.stepsOf(closed), "none open");
+        assertEquals(1, View.linesOf(open).size(), "opening one moves none");
+        List<View.Line> steps = View.stepsOf(open);
+        assertEquals(List.of("moved", "vexel-logic", "1.50 ms", "", "13"), steps.get(1).cells());
+        assertEquals(step, steps.get(1).to(), "a click on a step goes to its row");
+        shell.bus().publish(Messages.INTERACTIONS_AT_TOPIC, open);
+        eventually("its steps", () -> wiring.ui().stepCells(1).equals(steps.get(1).cells()));
+        assertEquals(View.linesOf(open).getFirst().cells(), wiring.ui().interactionCells(0));
+        assertEquals(List.of(List.of("timer clock", "9", "40")), View.outsideCells(open));
+    }
+
+    @Test
     void copyPutsTheSelectedRowsOnTheClipboardAsCsvAndRowsChosenToCopyStayChosen() throws InterruptedException {
         Messages.Row press = new Messages.Row(7, 1_000_000L, 0L, 3L, "main", "input", "press", "LEFT, held", "");
         Messages.Row tick = new Messages.Row(8, 1_400_000L, 0L, 3L, "vexel-logic", "bus", "tick", "0.2ms", "");
@@ -427,7 +456,7 @@ class ViewTest {
     }
 
     private static String cellOf(Ui ui, String topic, int column) {
-        List<String> cells = ui.flowCells(topic);
+        List<String> cells = ui.topicCells(topic);
         return cells.isEmpty() ? "" : cells.get(column);
     }
 
@@ -847,14 +876,14 @@ class ViewTest {
     }
 
     @Test
-    void theFlowsPanelSaysWhenItCountsAStretchSelected() {
+    void theTopicsPanelSaysWhenItCountsAStretchSelected() {
         Optional<Messages.Range> stretch = Optional.of(new Messages.Range(1_000_000_000L, 3_500_000_000L));
         assertEquals("Counted within the 2.500 s selected, each rate over its length",
-                View.flowsNote(new Messages.Flows("r", "", List.of(), List.of(), stretch, 0L)));
+                View.topicsNote(new Messages.TopicsAt("r", "", List.of(), List.of(), stretch, 0L)));
         assertEquals("Counted within the 2.500 s selected, each rate over its length. a recording declares no bus graph",
-                View.flowsNote(new Messages.Flows("r", "a recording declares no bus graph", List.of(), List.of(),
+                View.topicsNote(new Messages.TopicsAt("r", "a recording declares no bus graph", List.of(), List.of(),
                         stretch, 0L)));
-        assertEquals("", View.flowsNote(new Messages.Flows("r", "", List.of(), List.of())), "nothing selected");
+        assertEquals("", View.topicsNote(new Messages.TopicsAt("r", "", List.of(), List.of())), "nothing selected");
     }
 
     @Test

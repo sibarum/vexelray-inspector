@@ -6,8 +6,8 @@ import dev.sibarum.inspector.core.Messages.Details;
 import dev.sibarum.inspector.core.Messages.End;
 import dev.sibarum.inspector.core.Messages.Event;
 import dev.sibarum.inspector.core.Messages.Field;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.LedgerAt;
 import dev.sibarum.inspector.core.Messages.Mark;
 import dev.sibarum.inspector.core.Messages.Readouts;
@@ -48,7 +48,7 @@ public final class FrameCsv {
      * @param frameRows every row numbered {@code frame}, in order of time then sequence
      */
     public static String of(String run, long first, long frame, Details details, Readouts readouts, Traced traced,
-                            LedgerAt ledger, Flows flows, RowsAround around, List<Row> frameRows) {
+                            LedgerAt ledger, TopicsAt topics, RowsAround around, List<Row> frameRows) {
         StringBuilder out = new StringBuilder();
         long at = details.atNanos();
 
@@ -58,7 +58,7 @@ public final class FrameCsv {
                 List.of("Cursor wall clock (UTC)", utc(details.clockNanos())),
                 List.of("Frame", frame > 0 ? Long.toString(frame) : ""),
                 List.of("Rows of the frame", Long.toString(frameRows.size())),
-                List.of("Stretch selected (ms)", flows.selected().map(r -> ms(r.nanos())).orElse(""))));
+                List.of("Stretch selected (ms)", topics.selected().map(r -> ms(r.nanos())).orElse(""))));
 
         List<List<String>> on = new ArrayList<>();
         details.on().ifPresent(e -> event(on, e, at));
@@ -109,13 +109,13 @@ public final class FrameCsv {
         section(out, "Threads", List.of("Clock", "Turn", "Length (ms)", "Working (ms)", "Waiting (ms)",
                 "Resting (ms)", "Unaccounted (ms)", "Recording (ms)", "Wakes", "Wake to run (ms)", "Note"), threads);
 
-        List<List<String>> topics = new ArrayList<>();
-        for (Flow f : flows.flows()) {
-            topics.add(List.of(f.topic(), f.kind(), ends(f.from()), ends(f.to()), Long.toString(f.written()),
+        List<List<String>> crossed = new ArrayList<>();
+        for (TopicCounts f : topics.topics()) {
+            crossed.add(List.of(f.topic(), f.kind(), ends(f.from()), ends(f.to()), Long.toString(f.written()),
                     Long.toString(f.delivered()), String.format(Locale.ROOT, "%.1f", f.perSecond())));
         }
-        section(out, "Flows", List.of("Topic", "Kind", "From", "To", "Written", "Delivered", "Per second"),
-                topics);
+        section(out, "Topics", List.of("Topic", "Kind", "From", "To", "Written", "Delivered", "Per second"),
+                crossed);
 
         section(out, "Rows around the cursor", ROW_HEADERS, rows(around.rows(), at, first));
         section(out, frame > 0 ? "Rows of frame " + frame : "Rows of the frame: the run numbers no frame here",

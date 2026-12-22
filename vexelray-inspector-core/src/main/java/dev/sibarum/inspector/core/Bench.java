@@ -4,7 +4,7 @@ import dev.sibarum.inspector.core.Messages.Attach;
 import dev.sibarum.inspector.core.Messages.ChildExited;
 import dev.sibarum.inspector.core.Messages.Choose;
 import dev.sibarum.inspector.core.Messages.ClearRange;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Detach;
 import dev.sibarum.inspector.core.Messages.Detached;
 import dev.sibarum.inspector.core.Messages.Details;
@@ -27,7 +27,10 @@ import dev.sibarum.inspector.core.Messages.Paused;
 import dev.sibarum.inspector.core.Messages.Readouts;
 import dev.sibarum.inspector.core.Messages.Replay;
 import dev.sibarum.inspector.core.Messages.Row;
+import dev.sibarum.inspector.core.Interactions.Interaction;
+import dev.sibarum.inspector.core.Messages.InteractionsAt;
 import dev.sibarum.inspector.core.Messages.LedgerAt;
+import dev.sibarum.inspector.core.Messages.Shown;
 import dev.sibarum.inspector.core.Messages.RowsAround;
 import dev.sibarum.inspector.core.Messages.Rows;
 import dev.sibarum.inspector.core.Messages.Run;
@@ -98,8 +101,8 @@ import java.util.Optional;
         GoToTick.class, SelectRange.class, ClearRange.class, ExportFrame.class, Picked.class, Exported.class,
         PageEvents.class})
 @Publishes({FindRuns.class, Attach.class, Detach.class, Replay.class, LaunchChild.class, Timeline.class, Readouts.class,
-        Details.class, RunPanel.class, Flows.class, Traced.class, RowsAround.class, EventSlice.class, LedgerAt.class,
-        PickFile.class, WriteExport.class, Paused.class})
+        Details.class, RunPanel.class, TopicsAt.class, Traced.class, RowsAround.class, EventSlice.class, LedgerAt.class,
+        InteractionsAt.class, PickFile.class, WriteExport.class, Paused.class})
 public final class Bench {
 
     /** How often the timer asks which runs there are. */
@@ -135,7 +138,7 @@ public final class Bench {
      * @param tape     the rows, with their checkpoints
      * @param kept     every event the lanes show
      * @param endNanos its newest end: the newest row when it was frozen, or where the cursor stopped if that was later
-     * @param selection the stretch of it selected ({@link SelectRange}), which the readouts and flows count over; let go
+     * @param selection the stretch of it selected ({@link SelectRange}), which the readouts and topics count over; let go
      *                  with it
      */
     public record Island(Tape tape, Model kept, long endNanos, Optional<Selection> selection) {
@@ -194,7 +197,7 @@ public final class Bench {
 
     /**
      * A stretch selected, and what is counted over it that the tape must be read again for: the model as of each of
-     * its ends, which the readouts' lost rows and every flow are counted between, and each clock's whole turns inside
+     * its ends, which the readouts' lost rows and every topic are counted between, and each clock's whole turns inside
      * it, summed, for the threads panel. Read when it is selected rather than for each message after.
      */
     public record Selection(Range range, Model from, Model to, List<Messages.Account> accounts) {
@@ -412,19 +415,19 @@ public final class Bench {
          * from the tape's checkpoint a second or two before. Over a stretch selected, what crossed within it instead,
          * whatever the cursor. A recording declares no graph, and says so.
          */
-        Flows flows(Model at) {
+        TopicsAt topics(Model at) {
             boolean recording = run.startsWith(REPLAY);
             Optional<Selection> over = paused ? island.selection() : Optional.empty();
             Model end = over.map(Selection::to).orElse(at);
             String why = run.isEmpty() || end.declared().said() ? ""
                     : recording ? "a recording declares no bus graph: the topics its rows counted" : "";
             if (over.isPresent()) {
-                return end.flowsOver(run, why, over.get().from(), over.get().range());
+                return end.topicsOver(run, why, over.get().from(), over.get().range());
             }
             long moment = paused ? cursor : now.newestNanos();
             Tape.Second back = (paused ? island.tape() : tape).secondAt(moment - Tape.SECOND);
-            return back == null ? at.flows(run, why, Model.EMPTY, 0L, moment)
-                    : at.flows(run, why, back.start(), moment - back.fromNanos(), moment);
+            return back == null ? at.topics(run, why, Model.EMPTY, 0L, moment)
+                    : at.topics(run, why, back.start(), moment - back.fromNanos(), moment);
         }
 
         /**
@@ -532,6 +535,40 @@ public final class Bench {
                     return l;
                 }
             }
+        }
+
+        /**
+         * The interactions panel, {@code at} the model at the cursor: every run kept, as the lanes are, the page of
+         * them the cursor is in said, counted from the newest: a click on one moves none. The one open is the one the cursor's row, or the event it is on, is of.
+         */
+        InteractionsAt interactions(Model at) {
+            List<Interaction> all = kept(paused).interactions().runs();
+            String cause = !paused ? "" : row.map(Row::cause).or(() -> on.map(e -> e.mark().cause())).orElse("");
+            int found = -1;
+            int before = all.size() - 1;
+            for (int i = 0; i < all.size() && paused; i++) {
+                if (all.get(i).cause().equals(cause)) {
+                    found = i;
+                }
+            }
+            while (paused && before > 0 && all.get(before).fromNanos() > cursor) {
+                before--;
+            }
+            int page = all.isEmpty() || !paused ? 0
+                    : (all.size() - 1 - (found >= 0 ? found : before)) / InteractionsAt.SHOWN;
+            int newest = all.size() - 1 - page * InteractionsAt.SHOWN;
+            List<Shown> shown = new ArrayList<>();
+            for (int i = newest; i >= 0 && shown.size() < InteractionsAt.SHOWN; i--) {
+                Interaction run = all.get(i);
+                shown.add(new Shown(run, Model.setOffBy(run.trigger(), kept(paused).names()), i == found,
+                        paused && i != found && run.fromNanos() > cursor, run.fromNanos() - first));
+            }
+            return new InteractionsAt(this.run, shown, all.size(), paused ? row : Optional.empty(),
+                    at.interactions().elsewhere(at.names()));
+        }
+
+        private Model kept(boolean paused) {
+            return paused ? island.kept() : kept;
         }
 
         /** The island the cursor is on, or, following, the one stopping now at {@code atNanos} would freeze. */
@@ -1018,7 +1055,7 @@ public final class Bench {
             rows.sort(Tape.ORDER);
         }
         return FrameCsv.of(named(s.title(), s.run()), s.first(), frame, details, s.readouts(at), s.traced(hops),
-                s.ledger(), s.flows(at), around, rows);
+                s.ledger(), s.topics(at), around, rows);
     }
 
     /**
@@ -1117,13 +1154,13 @@ public final class Bench {
         return (s.arriving() ? "Inspecting " : "Attaching to ") + named(s.title(), s.run());
     }
 
-    /** Tell the view the timeline, readouts, details, path, flows, rows and ledger, all as of the cursor. */
+    /** Tell the view the timeline, readouts, details, path, topics, rows and ledger, all as of the cursor. */
     private static State say(State s, Out out) {
         out.send(Messages.TIMELINE_TOPIC, s.timeline());
         out.send(Messages.PAUSED_TOPIC, new Paused(s.paused()));
         Model at = s.atCursor();
         out.send(Messages.READOUTS_TOPIC, s.readouts(at));
-        out.send(Messages.FLOWS_TOPIC, s.flows(at));
+        out.send(Messages.TOPICS_AT_TOPIC, s.topics(at));
         List<Model.Hop> hops = s.hops();
         out.send(Messages.DETAILS_TOPIC, s.details(hops));
         out.send(Messages.TRACED_TOPIC, s.traced(hops));
@@ -1134,6 +1171,7 @@ public final class Bench {
             out.send(Messages.EVENT_SLICE_TOPIC, s.eventSlice(card));
         }
         out.send(Messages.LEDGER_TOPIC, s.ledger());
+        out.send(Messages.INTERACTIONS_AT_TOPIC, s.interactions(at));
         return panel(s, out);
     }
 

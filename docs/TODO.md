@@ -32,7 +32,7 @@ Keep an entry short enough that it does not need editing, and delete it when it 
 - [ ] The jobs line's rest is by rule, as drawing's: the job lane's threads wait in the executor with no row. A
       `Crew` or executor row would make it measured, and the lane's threads busy at once could be counted.
 - [ ] A source's start and stop and a destination's open and write still write no row (FN-15's rest), so their
-      ends in the flows table stay uncounted.
+      ends in the topics table stay uncounted.
 - [ ] A declared lane's (`Crew`) own rows: its work shows inside the tick, as W2's worker's does, but its thread's
       rest and wakes are not read.
 - [ ] Run again on a recording (`--replay=<csv>`) says it cannot: a probe recording holds rows, not the messages the
@@ -54,11 +54,11 @@ Keep an entry short enough that it does not need editing, and delete it when it 
 - [ ] On a row the cursor marks no path; a row with a cause could mark that cause's, as an event does.
 - [ ] A row's detail is clipped in the panel; the details' Row line has it whole, but a bus graph row is pages long.
 
-- [ ] A state topic's last value (design.md section 4): rows carry no payload, so the flows panel shows counts only. It
+- [ ] A state topic's last value (design.md section 4): rows carry no payload, so the topics panel shows counts only. It
       needs the publish row to carry the value, or a summary of it, upstream.
 - [ ] The graph panel's labels overlap where several lit arrows meet one part (W2's `Shown`); zooming in the graph
       window spreads them apart, but the fitted graph still overlaps. Nothing on either can be clicked: a part or an
-      arrow chosen should filter the flows table to its topics, and the graph window is the place to start.
+      arrow chosen should filter the topics table to its topics, and the graph window is the place to start.
 - [ ] The graph window's zoom lands in one step: easing it, as Pix's `Lens` does, can go in `GraphView`'s `@Draw`
       now that its window's tree asks it (FN-18, `@View(window)`), beside the dots in its state. Its pinch and
       double-click are not yet seen with `ottermate`; the wheel and the drag are.
@@ -88,7 +88,7 @@ Keep an entry short enough that it does not need editing, and delete it when it 
 - [ ] A click's cause is the whole automation command, so its path begins with every `pointer.move` of the travel to
       the button (W2: twenty-odd hops before the press). Fold a run of moves into one hop that counts them, as the
       GUI's changes are.
-- [ ] The details panel is a fixed 16 rem that scrolls (R3), so a long path keeps the graph and flows in view; the
+- [ ] The details panel is a fixed 16 rem that scrolls (R3), so a long path keeps the graph and topics in view; the
       split between it and the panels under it could be the person's to drag.
 - [ ] A delivery names its receiver and not its sender, so where two parts send a topic to one, the graph marks both
       arrows on a path. Upstream FN-14 (a publish naming its sender) would tell them apart.

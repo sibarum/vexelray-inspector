@@ -1,0 +1,321 @@
+seq,t_mono_ns,t_wall,thread,lane,kind,cause,detail
+14,129182200,2026-12-21T02:43:48.906038100Z,main,app,cause.source,,t00 krono.after
+1030,203814300,2026-12-21T02:43:48.980034700Z,main,app,cause.source,,r01 chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging
+1942,213608400,2026-12-21T02:43:48.990387900Z,main,app,cause.source,,t02 tooltip.delay
+3088,304974500,2026-12-21T02:43:49.081302300Z,main,app,cause.source,,t03 gui.frame
+3107,2350122200,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i04 input.key
+3108,2350157400,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i05 input.button
+3109,2350170700,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i06 input.pointer
+3110,2350181500,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i07 input.scroll
+3111,2350191200,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i08 input.text
+3112,2350199100,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i09 input.touch
+3113,2350206500,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i10 input.focus
+3114,2350214000,2026-12-21T02:43:51.126372Z,main,app,cause.source,,i11 input.gamepad
+4599,2434764400,2026-12-21T02:43:51.211388200Z,main,app,cause.source,,c12 automation.command
+4966,2524872900,2026-12-21T02:43:51.301476600Z,vexelray-automation-1,app,agent.command,4e467.c12.1,#1 find level
+5582,2579144800,2026-12-21T02:43:51.355607800Z,main,draw,draw.ran,4e467.t03.1,#1
+5688,2611297800,2026-12-21T02:43:51.387599700Z,main,draw,draw.ran,4e467.t03.3,#2 4e467.t03.1
+5749,2625979500,2026-12-21T02:43:51.402610300Z,main,draw,draw.ran,4e467.t03.5,#3
+5756,2633021500,2026-12-21T02:43:51.409615600Z,vexelray-automation-1,app,agent.command,4e467.c12.2,#1 find level
+5759,2634502200,2026-12-21T02:43:51.411129Z,vexelray-automation-1,app,agent.command,4e467.c12.3,#1 settle
+5788,2641318300,2026-12-21T02:43:51.418143300Z,vexelray-automation-1,app,agent.command,4e467.c12.4,#1 move level
+5834,2671364300,2026-12-21T02:43:51.448134600Z,main,draw,draw.ran,4e467.t03.7,#4 4e467.t03.7
+5903,2686045100,2026-12-21T02:43:51.462133800Z,main,draw,draw.ran,4e467.t03.9,#5
+5981,2704003300,2026-12-21T02:43:51.480170700Z,main,draw,draw.ran,4e467.t03.b,#6 4e467.t03.b
+6049,2721337500,2026-12-21T02:43:51.498169300Z,main,draw,draw.ran,4e467.t03.d,#7
+6115,2740201600,2026-12-21T02:43:51.517170500Z,main,draw,draw.ran,4e467.t03.f,#8
+6185,2757537200,2026-12-21T02:43:51.534177300Z,main,draw,draw.ran,4e467.t03.11,#9
+6254,2773610900,2026-12-21T02:43:51.549701400Z,main,draw,draw.ran,4e467.t03.13,#10
+6323,2791706900,2026-12-21T02:43:51.568697800Z,main,draw,draw.ran,4e467.t03.15,#11
+6366,2808418400,2026-12-21T02:43:51.584695100Z,main,draw,draw.ran,4e467.t03.16,#12
+7908,3255029800,2026-12-21T02:43:52.031803400Z,vexelray-automation-1,app,agent.command,4e467.c12.5,#1 settle
+7911,3256788600,2026-12-21T02:43:52.032803200Z,vexelray-automation-1,app,agent.command,4e467.c12.6,"#1 down 590,369"
+7924,3258077500,2026-12-21T02:43:52.034803100Z,vexelray-automation-1,app,agent.command,4e467.c12.7,#1 settle
+7949,3259619500,2026-12-21T02:43:52.035803Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.c12.6,begins 1 4e467.r01.1
+7954,3261076200,2026-12-21T02:43:52.037804200Z,main,bus,send,4e467.r01.1,atchung.waits widgets from widgets 2
+7955,3261106900,2026-12-21T02:43:52.037804200Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,10.5us
+7956,3261122400,2026-12-21T02:43:52.037804200Z,main,bus,receive,4e467.r01.1,atchung.waits widgets to widgets 2
+7957,3261672200,2026-12-21T02:43:52.037804200Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging from widgets 3
+7958,3261869300,2026-12-21T02:43:52.038803600Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging to widgets 3
+7959,3261906000,2026-12-21T02:43:52.038803600Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.r01.1,streams 2
+7960,3261917700,2026-12-21T02:43:52.038803600Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging from widgets 4
+7961,3261981600,2026-12-21T02:43:52.038803600Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,800ns
+7962,3261995600,2026-12-21T02:43:52.038803600Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging to widgets 4
+7963,3262043800,2026-12-21T02:43:52.038803600Z,main,bus,send,4e467.r01.1,atchung.waits widgets from widgets 5
+7964,3262063900,2026-12-21T02:43:52.038803600Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,8.8us
+7965,3262076600,2026-12-21T02:43:52.038803600Z,main,bus,receive,4e467.r01.1,atchung.waits widgets to widgets 5
+7966,3263294800,2026-12-21T02:43:52.039803900Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging from widgets 6
+7967,3263322800,2026-12-21T02:43:52.039803900Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging to widgets 6
+7968,3263358700,2026-12-21T02:43:52.039803900Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 7
+7969,3263375600,2026-12-21T02:43:52.039803900Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,1.0us
+7970,3263387200,2026-12-21T02:43:52.039803900Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 7
+7971,3263768600,2026-12-21T02:43:52.039803900Z,main,app,drag.told,4e467.r01.1,0.5000
+7972,3264031600,2026-12-21T02:43:52.040803400Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+7973,3264045700,2026-12-21T02:43:52.040803400Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,24.7us
+7981,3264256500,2026-12-21T02:43:52.040803400Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+7996,3267560600,2026-12-21T02:43:52.043803500Z,main,draw,draw.ran,4e467.t03.47,#13 4e467.c12.6 4e467.r01.1
+8063,3277396000,2026-12-21T02:43:52.053803800Z,main,draw,draw.ran,4e467.t03.49,#14
+8130,3294023500,2026-12-21T02:43:52.070803400Z,main,draw,draw.ran,4e467.t03.4b,#15
+8168,3311360900,2026-12-21T02:43:52.087801900Z,main,draw,draw.ran,4e467.t03.4c,#16
+8206,3328062000,2026-12-21T02:43:52.104800700Z,main,draw,draw.ran,4e467.t03.4d,#17
+8273,3344603700,2026-12-21T02:43:52.120802500Z,main,draw,draw.ran,4e467.t03.4f,#18
+8311,3361307300,2026-12-21T02:43:52.137801900Z,main,draw,draw.ran,4e467.t03.50,#19
+8349,3378260400,2026-12-21T02:43:52.154803100Z,main,draw,draw.ran,4e467.t03.51,#20
+8387,3395727900,2026-12-21T02:43:52.171802800Z,main,draw,draw.ran,4e467.t03.52,#21
+8425,3413160500,2026-12-21T02:43:52.189802Z,main,draw,draw.ran,4e467.t03.53,#22
+8463,3430538700,2026-12-21T02:43:52.206804300Z,main,draw,draw.ran,4e467.t03.54,#23
+8497,3446325200,2026-12-21T02:43:52.222801300Z,vexelray-automation-1,app,agent.command,4e467.c12.8,"#1 move 598,369"
+8534,3449520800,2026-12-21T02:43:52.225800900Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.56,heard 2 4e467.r01.1
+8537,3449576800,2026-12-21T02:43:52.225800900Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+8538,3449596100,2026-12-21T02:43:52.225800900Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,1.0us
+8539,3449611800,2026-12-21T02:43:52.225800900Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+8540,3449638900,2026-12-21T02:43:52.225800900Z,main,app,drag.told,4e467.r01.1,0.5218
+8541,3449744300,2026-12-21T02:43:52.225800900Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+8542,3449760400,2026-12-21T02:43:52.225800900Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,36.1us
+8550,3449980600,2026-12-21T02:43:52.226800900Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+8565,3452089900,2026-12-21T02:43:52.228801800Z,main,draw,draw.ran,4e467.t03.56,#24 4e467.t03.56 4e467.r01.1
+8573,3455230200,2026-12-21T02:43:52.231800700Z,vexelray-automation-1,app,agent.command,4e467.c12.9,#1 settle
+8603,3465815400,2026-12-21T02:43:52.242803800Z,main,draw,draw.ran,4e467.t03.57,#25
+8664,3483060300,2026-12-21T02:43:52.259319500Z,main,draw,draw.ran,4e467.t03.59,#26
+8726,3499563800,2026-12-21T02:43:52.276318700Z,main,draw,draw.ran,4e467.t03.5b,#27
+8789,3516888300,2026-12-21T02:43:52.293330300Z,main,draw,draw.ran,4e467.t03.5d,#28
+8850,3534048600,2026-12-21T02:43:52.310851100Z,main,draw,draw.ran,4e467.t03.5f,#29
+8911,3552346300,2026-12-21T02:43:52.328850600Z,main,draw,draw.ran,4e467.t03.61,#30
+8973,3568786200,2026-12-21T02:43:52.344849200Z,main,draw,draw.ran,4e467.t03.63,#31
+8974,3568940600,2026-12-21T02:43:52.345848600Z,vexelray-automation-1,app,agent.command,4e467.c12.a,"#1 move 606,369"
+9017,3571197600,2026-12-21T02:43:52.347849400Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.64,heard 2 4e467.r01.1
+9020,3571263400,2026-12-21T02:43:52.347849400Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+9021,3571282600,2026-12-21T02:43:52.347849400Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,1.0us
+9022,3571305600,2026-12-21T02:43:52.347849400Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+9023,3571326600,2026-12-21T02:43:52.347849400Z,main,app,drag.told,4e467.r01.1,0.5437
+9024,3571348200,2026-12-21T02:43:52.347849400Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+9025,3571360100,2026-12-21T02:43:52.347849400Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,13.4us
+9033,3571562600,2026-12-21T02:43:52.347849400Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+9048,3579518800,2026-12-21T02:43:52.355858200Z,vexelray-automation-1,app,agent.command,4e467.c12.b,#1 settle
+9104,3585830300,2026-12-21T02:43:52.361859500Z,main,draw,draw.ran,4e467.t03.66,#32 4e467.t03.64 4e467.r01.1
+9165,3602917000,2026-12-21T02:43:52.379367Z,main,draw,draw.ran,4e467.t03.68,#33
+9200,3620294700,2026-12-21T02:43:52.396369Z,main,draw,draw.ran,4e467.t03.69,#34
+9261,3637314200,2026-12-21T02:43:52.413883400Z,main,draw,draw.ran,4e467.t03.6b,#35
+9322,3654621400,2026-12-21T02:43:52.430883900Z,main,draw,draw.ran,4e467.t03.6d,#36
+9383,3672174400,2026-12-21T02:43:52.448882600Z,main,draw,draw.ran,4e467.t03.6f,#37
+9418,3689428600,2026-12-21T02:43:52.465882900Z,main,draw,draw.ran,4e467.t03.70,#38
+9450,3706190900,2026-12-21T02:43:52.482883300Z,vexelray-automation-1,app,agent.command,4e467.c12.c,"#1 move 614,369"
+9455,3706453700,2026-12-21T02:43:52.482883300Z,main,draw,draw.ran,4e467.t03.71,#39
+9496,3708272500,2026-12-21T02:43:52.484887100Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.72,heard 2 4e467.r01.1
+9499,3708325600,2026-12-21T02:43:52.484887100Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+9500,3708340100,2026-12-21T02:43:52.484887100Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,1.0us
+9501,3708357300,2026-12-21T02:43:52.484887100Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+9502,3708373400,2026-12-21T02:43:52.484887100Z,main,app,drag.told,4e467.r01.1,0.5655
+9503,3708390200,2026-12-21T02:43:52.484887100Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+9504,3708398800,2026-12-21T02:43:52.484887100Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,10.8us
+9512,3708556800,2026-12-21T02:43:52.484887100Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+9527,3716423400,2026-12-21T02:43:52.492886700Z,vexelray-automation-1,app,agent.command,4e467.c12.d,#1 settle
+9557,3723579100,2026-12-21T02:43:52.499884900Z,main,draw,draw.ran,4e467.t03.73,#40 4e467.t03.72 4e467.r01.1
+9619,3740261100,2026-12-21T02:43:52.516884400Z,main,draw,draw.ran,4e467.t03.75,#41
+9680,3757432300,2026-12-21T02:43:52.533888700Z,main,draw,draw.ran,4e467.t03.77,#42
+9715,3773821300,2026-12-21T02:43:52.550404500Z,main,draw,draw.ran,4e467.t03.78,#43
+9776,3790672900,2026-12-21T02:43:52.567405100Z,main,draw,draw.ran,4e467.t03.7a,#44
+9811,3807964300,2026-12-21T02:43:52.584405100Z,main,draw,draw.ran,4e467.t03.7b,#45
+9873,3824527200,2026-12-21T02:43:52.601408Z,main,draw,draw.ran,4e467.t03.7d,#46
+9913,3840279600,2026-12-21T02:43:52.616920400Z,vexelray-automation-1,app,agent.command,4e467.c12.e,"#1 move 622,369"
+9944,3841204100,2026-12-21T02:43:52.617916300Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.7f,heard 2 4e467.r01.1
+9947,3841248300,2026-12-21T02:43:52.617916300Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+9948,3841262200,2026-12-21T02:43:52.617916300Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,900ns
+9949,3841276400,2026-12-21T02:43:52.617916300Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+9950,3841290700,2026-12-21T02:43:52.617916300Z,main,app,drag.told,4e467.r01.1,0.5873
+9951,3841305000,2026-12-21T02:43:52.617916300Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+9952,3841312000,2026-12-21T02:43:52.617916300Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,9.0us
+9960,3841453300,2026-12-21T02:43:52.617916300Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+10001,3844834500,2026-12-21T02:43:52.620919500Z,main,draw,draw.ran,4e467.t03.80,#47 4e467.t03.7f 4e467.r01.1
+10009,3849253800,2026-12-21T02:43:52.625915100Z,vexelray-automation-1,app,agent.command,4e467.c12.f,#1 settle
+10065,3860870100,2026-12-21T02:43:52.636914700Z,main,draw,draw.ran,4e467.t03.82,#48
+10126,3877451800,2026-12-21T02:43:52.653915300Z,main,draw,draw.ran,4e467.t03.84,#49
+10187,3895254800,2026-12-21T02:43:52.671915Z,main,draw,draw.ran,4e467.t03.86,#50
+10222,3912474400,2026-12-21T02:43:52.688915Z,main,draw,draw.ran,4e467.t03.87,#51
+10284,3929094100,2026-12-21T02:43:52.705918300Z,main,draw,draw.ran,4e467.t03.89,#52
+10345,3946129400,2026-12-21T02:43:52.722425900Z,main,draw,draw.ran,4e467.t03.8b,#53
+10401,3962470500,2026-12-21T02:43:52.739426500Z,vexelray-automation-1,app,agent.command,4e467.c12.10,"#1 move 630,369"
+10412,3963282900,2026-12-21T02:43:52.739426500Z,main,draw,draw.ran,4e467.t03.8d,#54
+10448,3965049500,2026-12-21T02:43:52.741426Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.8e,heard 2 4e467.r01.1
+10451,3965094400,2026-12-21T02:43:52.741426Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+10452,3965108300,2026-12-21T02:43:52.741426Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,800ns
+10453,3965125100,2026-12-21T02:43:52.741426Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+10454,3965139800,2026-12-21T02:43:52.741426Z,main,app,drag.told,4e467.r01.1,0.6092
+10455,3965153600,2026-12-21T02:43:52.741426Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+10456,3965160800,2026-12-21T02:43:52.741426Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,8.8us
+10464,3965302000,2026-12-21T02:43:52.741426Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+10479,3971824700,2026-12-21T02:43:52.748425500Z,vexelray-automation-1,app,agent.command,4e467.c12.11,#1 settle
+10535,3980007800,2026-12-21T02:43:52.756426400Z,main,draw,draw.ran,4e467.t03.90,#55 4e467.t03.8e 4e467.r01.1
+10623,3997348100,2026-12-21T02:43:52.773430500Z,main,draw,draw.ran,4e467.t03.93,#56
+10685,4014212600,2026-12-21T02:43:52.790428600Z,main,draw,draw.ran,4e467.t03.95,#57
+10746,4032297700,2026-12-21T02:43:52.808429300Z,main,draw,draw.ran,4e467.t03.97,#58
+10781,4048762900,2026-12-21T02:43:52.825428300Z,main,draw,draw.ran,4e467.t03.98,#59
+10843,4065286800,2026-12-21T02:43:52.841430200Z,main,draw,draw.ran,4e467.t03.9a,#60
+10904,4082784700,2026-12-21T02:43:52.859430500Z,main,draw,draw.ran,4e467.t03.9c,#61
+10961,4098775200,2026-12-21T02:43:52.875428400Z,vexelray-automation-1,app,agent.command,4e467.c12.12,"#1 move 638,369"
+10966,4099042900,2026-12-21T02:43:52.875428400Z,main,draw,draw.ran,4e467.t03.9e,#62
+11007,4100233300,2026-12-21T02:43:52.876434600Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.9f,heard 2 4e467.r01.1
+11010,4100255700,2026-12-21T02:43:52.876434600Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+11011,4100265100,2026-12-21T02:43:52.876434600Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,400ns
+11012,4100271400,2026-12-21T02:43:52.876434600Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+11013,4100282500,2026-12-21T02:43:52.876434600Z,main,app,drag.told,4e467.r01.1,0.6310
+11014,4100290900,2026-12-21T02:43:52.876434600Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+11015,4100294200,2026-12-21T02:43:52.876434600Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,4.2us
+11023,4100400000,2026-12-21T02:43:52.876434600Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+11038,4107914300,2026-12-21T02:43:52.884430500Z,vexelray-automation-1,app,agent.command,4e467.c12.13,#1 settle
+11094,4116332000,2026-12-21T02:43:52.892431Z,main,draw,draw.ran,4e467.t03.a1,#63 4e467.t03.9f 4e467.r01.1
+11156,4133514500,2026-12-21T02:43:52.910434Z,main,draw,draw.ran,4e467.t03.a3,#64
+11217,4150814000,2026-12-21T02:43:52.927428200Z,main,draw,draw.ran,4e467.t03.a5,#65
+11278,4167424100,2026-12-21T02:43:52.943428700Z,main,draw,draw.ran,4e467.t03.a7,#66
+11313,4185359500,2026-12-21T02:43:52.961428800Z,main,draw,draw.ran,4e467.t03.a8,#67
+11348,4202213400,2026-12-21T02:43:52.978433300Z,main,draw,draw.ran,4e467.t03.a9,#68
+11437,4218214900,2026-12-21T02:43:52.994441300Z,main,draw,draw.ran,4e467.t03.ac,#69
+11484,4235342900,2026-12-21T02:43:53.011965500Z,vexelray-automation-1,app,agent.command,4e467.c12.14,"#1 move 646,369"
+11504,4236479100,2026-12-21T02:43:53.012964200Z,main,draw,draw.ran,4e467.t03.ae,#70
+11540,4238790500,2026-12-21T02:43:53.014960200Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.af,heard 2 4e467.r01.1
+11543,4238834000,2026-12-21T02:43:53.014960200Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+11544,4238857900,2026-12-21T02:43:53.014960200Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,800ns
+11545,4238872300,2026-12-21T02:43:53.014960200Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+11546,4238886600,2026-12-21T02:43:53.014960200Z,main,app,drag.told,4e467.r01.1,0.6528
+11547,4238901200,2026-12-21T02:43:53.014960200Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+11548,4238908000,2026-12-21T02:43:53.014960200Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,8.8us
+11556,4239085300,2026-12-21T02:43:53.015959500Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+11571,4245461900,2026-12-21T02:43:53.021978900Z,vexelray-automation-1,app,agent.command,4e467.c12.15,#1 settle
+11627,4252491800,2026-12-21T02:43:53.028992700Z,main,draw,draw.ran,4e467.t03.b1,#71 4e467.t03.af 4e467.r01.1
+11688,4269392100,2026-12-21T02:43:53.045985900Z,main,draw,draw.ran,4e467.t03.b3,#72
+11723,4286920300,2026-12-21T02:43:53.063291200Z,main,draw,draw.ran,4e467.t03.b4,#73
+11785,4303107100,2026-12-21T02:43:53.079299500Z,main,draw,draw.ran,4e467.t03.b6,#74
+11846,4319839600,2026-12-21T02:43:53.096598100Z,main,draw,draw.ran,4e467.t03.b8,#75
+11908,4336680700,2026-12-21T02:43:53.112696900Z,main,draw,draw.ran,4e467.t03.ba,#76
+11970,4353309700,2026-12-21T02:43:53.129760Z,main,draw,draw.ran,4e467.t03.bc,#77
+12005,4370799800,2026-12-21T02:43:53.147627700Z,main,draw,draw.ran,4e467.t03.bd,#78
+12006,4370938000,2026-12-21T02:43:53.147627700Z,vexelray-automation-1,app,agent.command,4e467.c12.16,"#1 move 654,369"
+12048,4372624000,2026-12-21T02:43:53.148624700Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.be,heard 2 4e467.r01.1
+12051,4372668400,2026-12-21T02:43:53.149628900Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+12052,4372682000,2026-12-21T02:43:53.149628900Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,900ns
+12053,4372696100,2026-12-21T02:43:53.149628900Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+12054,4372710900,2026-12-21T02:43:53.149628900Z,main,app,drag.told,4e467.r01.1,0.6747
+12055,4372725500,2026-12-21T02:43:53.149628900Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+12056,4372731900,2026-12-21T02:43:53.149628900Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,8.3us
+12064,4372872900,2026-12-21T02:43:53.149628900Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=20
+12079,4380248100,2026-12-21T02:43:53.156652600Z,vexelray-automation-1,app,agent.command,4e467.c12.17,#1 settle
+12135,4387558000,2026-12-21T02:43:53.163674300Z,main,draw,draw.ran,4e467.t03.c0,#79 4e467.t03.be 4e467.r01.1
+12223,4404687800,2026-12-21T02:43:53.180842900Z,main,draw,draw.ran,4e467.t03.c3,#80
+12284,4421685400,2026-12-21T02:43:53.197793400Z,main,draw,draw.ran,4e467.t03.c5,#81
+12372,4437860500,2026-12-21T02:43:53.214847100Z,main,draw,draw.ran,4e467.t03.c8,#82
+12460,4455282200,2026-12-21T02:43:53.231859600Z,main,draw,draw.ran,4e467.t03.cb,#83
+12521,4472307200,2026-12-21T02:43:53.248341200Z,main,draw,draw.ran,4e467.t03.cd,#84
+12556,4489562300,2026-12-21T02:43:53.265867100Z,main,draw,draw.ran,4e467.t03.ce,#85
+12613,4505386700,2026-12-21T02:43:53.281863400Z,vexelray-automation-1,app,agent.command,4e467.c12.18,"#1 move 662,369"
+12619,4505852300,2026-12-21T02:43:53.281863400Z,main,draw,draw.ran,4e467.t03.d0,#86
+12659,4507554400,2026-12-21T02:43:53.283894Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.d1,heard 2 4e467.r01.1
+12662,4507578500,2026-12-21T02:43:53.283894Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+12663,4507585100,2026-12-21T02:43:53.283894Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,400ns
+12664,4507591600,2026-12-21T02:43:53.283894Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+12665,4507600800,2026-12-21T02:43:53.283894Z,main,app,drag.told,4e467.r01.1,0.6965
+12666,4507608500,2026-12-21T02:43:53.283894Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+12667,4507611500,2026-12-21T02:43:53.283894Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,4.5us
+12675,4507692100,2026-12-21T02:43:53.283894Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=21
+12691,4515229400,2026-12-21T02:43:53.291872600Z,vexelray-automation-1,app,agent.command,4e467.c12.19,#1 settle
+12724,4523089900,2026-12-21T02:43:53.299400200Z,main,draw,draw.ran,4e467.t03.d2,#87 4e467.t03.d1 4e467.r01.1
+12762,4539654900,2026-12-21T02:43:53.316120900Z,main,draw,draw.ran,4e467.t03.d3,#88
+12800,4556499800,2026-12-21T02:43:53.332971700Z,main,draw,draw.ran,4e467.t03.d4,#89
+12838,4573120800,2026-12-21T02:43:53.349804Z,main,draw,draw.ran,4e467.t03.d5,#90
+12905,4589883200,2026-12-21T02:43:53.366806100Z,main,draw,draw.ran,4e467.t03.d7,#91
+12973,4607161200,2026-12-21T02:43:53.384080900Z,main,draw,draw.ran,4e467.t03.d9,#92
+13011,4624343800,2026-12-21T02:43:53.400887400Z,main,draw,draw.ran,4e467.t03.da,#93
+13078,4641518400,2026-12-21T02:43:53.417994300Z,main,draw,draw.ran,4e467.t03.dc,#94
+13145,4658217900,2026-12-21T02:43:53.435014400Z,main,draw,draw.ran,4e467.t03.de,#95
+13212,4675711400,2026-12-21T02:43:53.452157100Z,main,draw,draw.ran,4e467.t03.e0,#96
+13246,4692196500,2026-12-21T02:43:53.469011Z,vexelray-automation-1,app,agent.command,4e467.c12.1a,"#1 move 670,369"
+13283,4693058800,2026-12-21T02:43:53.470013Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.e2,heard 2 4e467.r01.1
+13286,4693082400,2026-12-21T02:43:53.470013Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+13287,4693089200,2026-12-21T02:43:53.470013Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,400ns
+13288,4693095500,2026-12-21T02:43:53.470013Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+13289,4693104600,2026-12-21T02:43:53.470013Z,main,app,drag.told,4e467.r01.1,0.7183
+13290,4693114800,2026-12-21T02:43:53.470013Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+13291,4693121900,2026-12-21T02:43:53.470013Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,8.7us
+13299,4693286200,2026-12-21T02:43:53.470013Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=21
+13314,4695387100,2026-12-21T02:43:53.472095700Z,main,draw,draw.ran,4e467.t03.e2,#97 4e467.t03.e2 4e467.r01.1
+13322,4702600600,2026-12-21T02:43:53.479109Z,vexelray-automation-1,app,agent.command,4e467.c12.1b,#1 settle
+13379,4710530300,2026-12-21T02:43:53.486627300Z,main,draw,draw.ran,4e467.t03.e4,#98
+13440,4728016400,2026-12-21T02:43:53.504906100Z,main,draw,draw.ran,4e467.t03.e6,#99
+13501,4744328600,2026-12-21T02:43:53.521124900Z,main,draw,draw.ran,4e467.t03.e8,#100
+13589,4761905000,2026-12-21T02:43:53.538161300Z,main,draw,draw.ran,4e467.t03.eb,#101
+13677,4779134900,2026-12-21T02:43:53.555338100Z,main,draw,draw.ran,4e467.t03.ee,#102
+13765,4796092400,2026-12-21T02:43:53.572886100Z,main,draw,draw.ran,4e467.t03.f1,#103
+13826,4813297600,2026-12-21T02:43:53.590236400Z,main,draw,draw.ran,4e467.t03.f3,#104
+13880,4830003600,2026-12-21T02:43:53.606453600Z,vexelray-automation-1,app,agent.command,4e467.c12.1c,"#1 move 678,369"
+13893,4830607200,2026-12-21T02:43:53.607454100Z,main,draw,draw.ran,4e467.t03.f5,#105
+13929,4832708600,2026-12-21T02:43:53.609460500Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.f6,heard 2 4e467.r01.1
+13932,4832754500,2026-12-21T02:43:53.609460500Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+13933,4832767000,2026-12-21T02:43:53.609460500Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,900ns
+13934,4832786300,2026-12-21T02:43:53.609460500Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+13935,4832813100,2026-12-21T02:43:53.609460500Z,main,app,drag.told,4e467.r01.1,0.7402
+13936,4832833900,2026-12-21T02:43:53.609460500Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+13937,4832840900,2026-12-21T02:43:53.609460500Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,9.7us
+13945,4832976300,2026-12-21T02:43:53.609460500Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=21
+13960,4839935900,2026-12-21T02:43:53.616450700Z,vexelray-automation-1,app,agent.command,4e467.c12.1d,#1 settle
+13990,4847823300,2026-12-21T02:43:53.624452700Z,main,draw,draw.ran,4e467.t03.f7,#106 4e467.t03.f6 4e467.r01.1
+14051,4864903400,2026-12-21T02:43:53.641653100Z,main,draw,draw.ran,4e467.t03.f9,#107
+14086,4882075800,2026-12-21T02:43:53.658675Z,main,draw,draw.ran,4e467.t03.fa,#108
+14147,4899077100,2026-12-21T02:43:53.675164500Z,main,draw,draw.ran,4e467.t03.fc,#109
+14209,4916876700,2026-12-21T02:43:53.693165500Z,main,draw,draw.ran,4e467.t03.fe,#110
+14270,4934784800,2026-12-21T02:43:53.711750300Z,main,draw,draw.ran,4e467.t03.100,#111
+14331,4951721100,2026-12-21T02:43:53.728199800Z,main,draw,draw.ran,4e467.t03.102,#112
+14366,4968739700,2026-12-21T02:43:53.745673700Z,main,draw,draw.ran,4e467.t03.103,#113
+14367,4968881100,2026-12-21T02:43:53.745673700Z,vexelray-automation-1,app,agent.command,4e467.c12.1e,"#1 move 686,369"
+14410,4970754800,2026-12-21T02:43:53.747677200Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.t03.104,heard 2 4e467.r01.1
+14413,4970800400,2026-12-21T02:43:53.747677200Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved from widgets 2
+14414,4970812000,2026-12-21T02:43:53.747677200Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,800ns
+14415,4970826700,2026-12-21T02:43:53.747677200Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.moved 2
+14416,4970838200,2026-12-21T02:43:53.747677200Z,main,app,drag.told,4e467.r01.1,0.7620
+14417,4970856900,2026-12-21T02:43:53.747677200Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+14418,4970863100,2026-12-21T02:43:53.747677200Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,8.4us
+14426,4970990800,2026-12-21T02:43:53.747677200Z,main,layout,mutation layout,4e467.r01.1,SetText node=38 chars=21
+14441,4979153600,2026-12-21T02:43:53.755677200Z,vexelray-automation-1,app,agent.command,4e467.c12.1f,#1 settle
+14497,4985402800,2026-12-21T02:43:53.761792800Z,main,draw,draw.ran,4e467.t03.106,#114 4e467.t03.104 4e467.r01.1
+14558,5002851100,2026-12-21T02:43:53.778792700Z,main,draw,draw.ran,4e467.t03.108,#115
+14620,5019909000,2026-12-21T02:43:53.796794300Z,main,draw,draw.ran,4e467.t03.10a,#116
+14681,5036955500,2026-12-21T02:43:53.813792600Z,main,draw,draw.ran,4e467.t03.10c,#117
+14716,5054265300,2026-12-21T02:43:53.830896900Z,main,draw,draw.ran,4e467.t03.10d,#118
+14751,5071189400,2026-12-21T02:43:53.847790600Z,main,draw,draw.ran,4e467.t03.10e,#119
+14786,5087857500,2026-12-21T02:43:53.864572300Z,main,draw,draw.ran,4e467.t03.10f,#120
+14843,5104595000,2026-12-21T02:43:53.880732600Z,vexelray-automation-1,app,agent.command,4e467.c12.20,#1 up
+14848,5104880200,2026-12-21T02:43:53.881733Z,main,draw,draw.ran,4e467.t03.111,#121
+14864,5105928100,2026-12-21T02:43:53.882733300Z,vexelray-automation-1,app,agent.command,4e467.c12.21,#1 settle
+14897,5107839600,2026-12-21T02:43:53.884732100Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.c12.20,heard 2 4e467.r01.1
+14898,5108805600,2026-12-21T02:43:53.885732700Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.c12.20,streamed 2
+14901,5108951200,2026-12-21T02:43:53.885732700Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.r01.1,tell#2 2
+14902,5108966200,2026-12-21T02:43:53.885732700Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging from widgets 2
+14903,5109008600,2026-12-21T02:43:53.885732700Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,21.3us
+14904,5109032900,2026-12-21T02:43:53.885732700Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging to widgets 2
+14905,5109056000,2026-12-21T02:43:53.885732700Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.dropped from widgets 3
+14906,5109642200,2026-12-21T02:43:53.885732700Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging steps,4e467.r01.1,ends 2
+14907,5110111700,2026-12-21T02:43:53.886732100Z,main,bus,send,4e467.r01.1,atchung.waits widgets from widgets 3
+14908,5110143300,2026-12-21T02:43:53.886732100Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,1.6us
+14909,5110172700,2026-12-21T02:43:53.886732100Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.dropped to widgets dev.vexelray.acceptance.vexelwitnessdrag.Shown#dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.dropped 3
+14910,5110249200,2026-12-21T02:43:53.886732100Z,main,bus,vexelray.gui.main.mutations depth,4e467.r01.1,3
+14911,5110263900,2026-12-21T02:43:53.886732100Z,main,bus,vexelray.gui.main.mutations,4e467.r01.1,21.9us
+14912,5110280500,2026-12-21T02:43:53.886732100Z,main,bus,receive,4e467.r01.1,atchung.waits widgets to widgets 3
+14913,5110330000,2026-12-21T02:43:53.886732100Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,finished 1
+14914,5110344400,2026-12-21T02:43:53.886732100Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging from widgets 4
+14915,5110366900,2026-12-21T02:43:53.886732100Z,main,bus,receive,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging to widgets 4
+14916,5111239200,2026-12-21T02:43:53.887732100Z,main,bus,send,4e467.r01.1,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.ended from widgets 5
+14917,5111278300,2026-12-21T02:43:53.887732100Z,main,bus,chain dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,ends 1
+14918,5111323800,2026-12-21T02:43:53.887732100Z,main,state,ledger flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging,4e467.r01.1,25.0us
+14919,5111352300,2026-12-21T02:43:53.887732100Z,main,bus,flow.dev.vexelray.acceptance.vexelwitnessdrag.Drags.dragging.ended,4e467.r01.1,1
+14927,5111608800,2026-12-21T02:43:53.887732100Z,main,layout,mutation layout,4e467.r01.1,SetText node=39 chars=23
+15001,5122797000,2026-12-21T02:43:53.899023900Z,main,draw,draw.ran,4e467.t03.114,#122 4e467.r01.1
+15039,5139035600,2026-12-21T02:43:53.915905800Z,main,draw,draw.ran,4e467.t03.115,#123
+15136,5156290400,2026-12-21T02:43:53.932924300Z,main,draw,draw.ran,4e467.t03.118,#124
+15204,5174414900,2026-12-21T02:43:53.950968400Z,main,draw,draw.ran,4e467.t03.11a,#125
+15242,5192159800,2026-12-21T02:43:53.968394800Z,main,draw,draw.ran,4e467.t03.11b,#126
+15280,5210095500,2026-12-21T02:43:53.986581300Z,main,draw,draw.ran,4e467.t03.11c,#127
+15347,5228616200,2026-12-21T02:43:54.004878800Z,main,draw,draw.ran,4e467.t03.11e,#128
+15385,5243699500,2026-12-21T02:43:54.019878800Z,main,draw,draw.ran,4e467.t03.11f,#129
+15453,5259680900,2026-12-21T02:43:54.035874700Z,main,draw,draw.ran,4e467.t03.121,#130
+15520,5277064800,2026-12-21T02:43:54.053894300Z,main,draw,draw.ran,4e467.t03.123,#131
+15554,5293629400,2026-12-21T02:43:54.069902Z,vexelray-automation-1,app,agent.command,4e467.c12.22,#1 find dropped
+15557,5294995800,2026-12-21T02:43:54.071902400Z,vexelray-automation-1,app,agent.command,4e467.c12.23,#1 find shown
+15634,5301955500,2026-12-21T02:43:54.078901700Z,main,draw,draw.ran,4e467.t03.125,#132

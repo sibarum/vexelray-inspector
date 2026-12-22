@@ -642,7 +642,7 @@ public final class Messages {
 
     /**
      * A topic the path crossed: a write on it, or a delivery of it to {@code to}, a mailbox ({@code class#method}) or an
-     * inbox's component, as the flows' receivers are named; empty for a write.
+     * inbox's component, as the topics' receivers are named; empty for a write.
      */
     public record Crossed(String topic, String to) {
     }
@@ -720,6 +720,56 @@ public final class Messages {
     }
 
     /**
+     * The interactions panel: the runs of flows, newest first, and what belongs to none (vexelray-framework's
+     * {@code docs/plans/flows-first.md} §3). A state topic, as the timeline is.
+     *
+     * <p>Like the timeline's lanes, it holds what came after the cursor too, marked so: an interaction is shown whole,
+     * wherever in it the cursor is. What was outside every flow is counted as of the cursor.
+     *
+     * @param run     the run attached, or empty when none is
+     * @param shown   the page of the interactions the cursor is in, newest first, the open one on it; following, the newest.
+     *                Pages, so that a click leaves every interaction where it is
+     * @param of      how many are kept in all
+     * @param row     the cursor's row, when it is on one: a step's, when it is that step's first
+     * @param outside what set work off outside every flow, a line a source, the most rows first
+     */
+    public static final Topic<InteractionsAt> INTERACTIONS_AT_TOPIC = Topic.state(InteractionsAt.class);
+
+    public record InteractionsAt(String run, List<Shown> shown, int of, Optional<Row> row, List<Elsewhere> outside) {
+
+        /** How many are said at a time: as many as the panel has places for. */
+        public static final int SHOWN = 8;
+
+        public static final InteractionsAt NONE = new InteractionsAt("", List.of(), 0, Optional.empty(), List.of());
+
+        public InteractionsAt {
+            shown = List.copyOf(shown);
+            outside = List.copyOf(outside);
+        }
+    }
+
+    /**
+     * One interaction shown.
+     *
+     * @param setOffBy  what began it, in words: an automation command, an input, or another run
+     * @param open      whether the cursor is on something of its: its steps are then shown
+     * @param later     whether it began after the cursor
+     * @param intoNanos how far into the inspected run it began
+     */
+    public record Shown(Interactions.Interaction run, String setOffBy, boolean open, boolean later, long intoNanos) {
+    }
+
+    /**
+     * What one source set off outside every flow.
+     *
+     * @param source the source in words, or the thread whose rows were in no cause; numbered threads are one
+     * @param firings how many of its firings began no flow; -1 for a thread, which has none
+     * @param rows   the rows written in its causes
+     */
+    public record Elsewhere(String source, long firings, long rows) {
+    }
+
+    /**
      * One clock's turn, cut by its thread's rows: a span counts once, as the innermost, so a wait inside a pass is
      * waiting and not working. A figure the rows cannot fill is -1, never 0, which would read as none.
      *
@@ -747,7 +797,7 @@ public final class Messages {
 
     /**
      * The declared graph, lit by the traffic, as of the cursor: every part the run declares, and every topic with who
-     * sends it, who hears it and how many messages crossed, for the graph and flows panels (design.md section 4). A
+     * sends it, who hears it and how many messages crossed, for the graph and topics panels (design.md section 4). A
      * state topic, as the timeline is.
      *
      * <p>Counted from the rows: a component's write is a {@code send} row, a write from outside a tick (a source's, a
@@ -758,25 +808,25 @@ public final class Messages {
      * @param why   why there is no graph, in words: a recording has none, or the run declared none; empty when there
      *              is one
      * @param parts every part the run declares, in its graph's order
-     * @param flows    every topic its graph names, by name
+     * @param topics    every topic its graph names, by name
      * @param selected the stretch selected, when every count is of what crossed within it and each rate is over its
      *                 length; empty when they are counted from the run's first row read to the cursor
      * @param atNanos  the moment the counts are as of, on the rows' clock: the cursor, the newest row while following,
      *                 or the later end of the stretch selected. How long ago an end last wrote is this less its
      *                 {@link End#lastNanos}. 0 when it is no moment
      */
-    public static final Topic<Flows> FLOWS_TOPIC = Topic.state(Flows.class);
+    public static final Topic<TopicsAt> TOPICS_AT_TOPIC = Topic.state(TopicsAt.class);
 
-    public record Flows(String run, String why, List<Part> parts, List<Flow> flows, Optional<Range> selected,
+    public record TopicsAt(String run, String why, List<Part> parts, List<TopicCounts> topics, Optional<Range> selected,
                         long atNanos) {
-        public Flows {
+        public TopicsAt {
             parts = List.copyOf(parts);
-            flows = List.copyOf(flows);
+            topics = List.copyOf(topics);
         }
 
         /** Counted from the run's first row read to the cursor, as of no moment. */
-        public Flows(String run, String why, List<Part> parts, List<Flow> flows) {
-            this(run, why, parts, flows, Optional.empty(), 0L);
+        public TopicsAt(String run, String why, List<Part> parts, List<TopicCounts> topics) {
+            this(run, why, parts, topics, Optional.empty(), 0L);
         }
     }
 
@@ -802,13 +852,13 @@ public final class Messages {
      *                  part wrote
      * @param to        who hears it: each declared receiver with what was delivered to it, and how it hears
      * @param written   messages written on it, from the run's first row read to the cursor, or within the stretch
-     *                  selected ({@link Flows#selected})
+     *                  selected ({@link TopicsAt#selected})
      * @param delivered deliveries of it, to every receiver together, over the same
      * @param perSecond written a second, over the second or two before the cursor, or over the stretch selected
      */
-    public record Flow(String topic, String kind, List<End> from, List<End> to, long written, long delivered,
+    public record TopicCounts(String topic, String kind, List<End> from, List<End> to, long written, long delivered,
                        double perSecond) {
-        public Flow {
+        public TopicCounts {
             from = List.copyOf(from);
             to = List.copyOf(to);
         }
@@ -822,7 +872,7 @@ public final class Messages {
      *              {@code start}, {@code stop}, {@code open}, {@code write}
      * @param count     messages written by it, or delivered to it; {@link #UNCOUNTED} for a job, a source or a
      *                  destination hearing, which no row counts
-     * @param perSecond what it wrote a second, over what {@link Flow#perSecond} is over; 0 for a receiver
+     * @param perSecond what it wrote a second, over what {@link TopicCounts#perSecond} is over; 0 for a receiver
      * @param lastNanos the moment of its newest write within what {@code count} counts, on the rows' clock; 0 when it
      *                  wrote none there, and for a receiver
      */

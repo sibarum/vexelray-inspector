@@ -4,8 +4,8 @@ import dev.sibarum.inspector.core.Messages.Crossed;
 import dev.sibarum.inspector.core.Messages.End;
 import dev.sibarum.inspector.core.Messages.Event;
 import dev.sibarum.inspector.core.Messages.Field;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Lane;
 import dev.sibarum.inspector.core.Messages.Mark;
 import dev.sibarum.inspector.core.Messages.Part;
@@ -112,10 +112,12 @@ import java.util.Optional;
  *                    and the widgets' ticks both run there, and only the {@code tick.ran} row after one says whose it
  *                    is (FN-16); {@link #NO_TICK} when there is none
  * @param parts       what the rows inside passes not folded yet said of them ({@link PassParts}), by pass number
+ * @param interactions the runs of flows its rows are of, and what was in none ({@link Interactions})
  */
 public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOffset, Map<String, String> names,
                     Map<Long, List<Field>> ahead, List<String> probed, String warning, Declared declared,
-                    Map<String, Counted> counts, Row mainTick, Map<Long, PassParts> parts) {
+                    Map<String, Counted> counts, Row mainTick, Map<Long, PassParts> parts,
+                    Interactions interactions) {
 
     /**
      * One hop of a cause's path: what happened there, in words, on which thread, when it began, and how many rows in a
@@ -212,7 +214,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
     /** A message's: its type's package. */
     public static final String PACKAGE = "Package";
     /**
-     * A message's: who wrote it, as the graph and flows panels name its sender ({@link #senderOf}): a part's class, the
+     * A message's: who wrote it, as the graph and topics panels name its sender ({@link #senderOf}): a part's class, the
      * framework, or {@link #OUTSIDE_A_TICK}.
      */
     public static final String FROM = "From";
@@ -337,7 +339,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
 
     /** Before any row. */
     static final Model EMPTY =new Model(0L, LANES.stream().map(n -> new Lane(n, List.of())).toList(), 0L, 0L,
-            Map.of(), Map.of(), List.of(), "", Declared.NONE, Map.of(), NO_TICK, Map.of());
+            Map.of(), Map.of(), List.of(), "", Declared.NONE, Map.of(), NO_TICK, Map.of(), Interactions.EMPTY);
 
     /** The rows that name what a cause is: on the probe's {@code app} lane. */
     static final String APP_LANE = "app";
@@ -376,7 +378,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
     /** This model warning of {@code warning} instead; empty to warn of nothing. */
     Model withWarning(String warning) {
         return new Model(newestNanos, lanes, lost, clockOffset, names, ahead, probed, warning, declared, counts,
-                mainTick, parts);
+                mainTick, parts, interactions);
     }
 
     /** The lane named {@code name}, which is one of {@link #LANES}. */
@@ -608,14 +610,15 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
                     : lanes.get(i));
         }
         Map<String, Counted> counted = tallies == null ? counts : merged(counts, tallies);
-        return new Model(newest, out, lostNow, offset, named, told, probe, warned, graph, counted, onMain, gathered);
+        return new Model(newest, out, lostNow, offset, named, told, probe, warned, graph, counted, onMain, gathered,
+                interactions.fold(rows, upToNanos));
     }
 
     /** The sender named for writes from outside a tick that more than one declared part could have made. */
     static final String OUTSIDE_A_TICK = "outside a tick";
 
     /**
-     * The declared graph and what crossed it as of this model, for the graph and flows panels: every topic the graph
+     * The declared graph and what crossed it as of this model, for the graph and topics panels: every topic the graph
      * names, or, for a run that declared none (a recording), every topic the rows counted. A write from outside a tick
      * names no sender, only its thread, so it is put to the declared sender of the topic that writes on that thread
      * ({@link #writesOn}); to the framework when none does, the widgets' writes on the main thread among them; and to
@@ -624,31 +627,31 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
      * @param since     the model a second or two before, whose counts the rate is taken from
      * @param overNanos how long before; 0 for no rate
      */
-    Flows flows(String run, String why, Model since, long overNanos) {
-        return flows(run, why, since, overNanos, newestNanos());
+    TopicsAt topics(String run, String why, Model since, long overNanos) {
+        return topics(run, why, since, overNanos, newestNanos());
     }
 
-    /** As {@link #flows(String, String, Model, long)}, said to be as of {@code atNanos}: the cursor, when paused. */
-    Flows flows(String run, String why, Model since, long overNanos, long atNanos) {
-        return flows(run, why, counts, since.counts, overNanos, Optional.empty(), atNanos);
+    /** As {@link #topics(String, String, Model, long)}, said to be as of {@code atNanos}: the cursor, when paused. */
+    TopicsAt topics(String run, String why, Model since, long overNanos, long atNanos) {
+        return topics(run, why, counts, since.counts, overNanos, Optional.empty(), atNanos);
     }
 
     /**
-     * As {@link #flows(String, String, Model, long)}, over the stretch {@code selected} only: every count less
+     * As {@link #topics(String, String, Model, long)}, over the stretch {@code selected} only: every count less
      * {@code from}'s, the model as of its earlier end, this model being as of its later; the rate over its length.
      */
-    Flows flowsOver(String run, String why, Model from, Range selected) {
+    TopicsAt topicsOver(String run, String why, Model from, Range selected) {
         Map<String, Counted> within = new HashMap<>(counts.size());
         counts.forEach((topic, c) -> within.put(topic, c.less(from.counts.get(topic))));
-        return flows(run, why, within, Map.of(), selected.nanos(), Optional.of(selected), selected.toNanos());
+        return topics(run, why, within, Map.of(), selected.nanos(), Optional.of(selected), selected.toNanos());
     }
 
     /**
-     * The flows from {@code counts}, the rate their written less {@code rateFrom}'s over {@code overNanos}, said to
+     * The topics from {@code counts}, the rate their written less {@code rateFrom}'s over {@code overNanos}, said to
      * be over {@code selected} when it is given, and as of {@code atNanos}. Each sender's rate is taken the same way,
      * from what it wrote, and its newest write is the newest of the writers it is put together from.
      */
-    private Flows flows(String run, String why, Map<String, Counted> counts, Map<String, Counted> rateFrom,
+    private TopicsAt topics(String run, String why, Map<String, Counted> counts, Map<String, Counted> rateFrom,
                         long overNanos, Optional<Range> selected, long atNanos) {
         boolean jobsWrite = !lane(JOBS).marks().isEmpty();
         java.util.TreeMap<String, String> topics = new java.util.TreeMap<>(declared.kinds());
@@ -657,7 +660,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
         }
         Map<String, Part> parts = new HashMap<>();
         declared.parts().forEach(p -> parts.put(p.name(), p));
-        List<Flow> flows = new ArrayList<>(topics.size());
+        List<TopicCounts> said = new ArrayList<>(topics.size());
         Counted none = Counted.NONE;
         for (Map.Entry<String, String> t : topics.entrySet()) {
             Counted c = counts.getOrDefault(t.getKey(), none);
@@ -714,9 +717,9 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
                 }
             });
             double perSecond = overNanos <= 0 ? 0.0 : (c.written() - then.written()) * 1e9 / overNanos;
-            flows.add(new Flow(t.getKey(), t.getValue(), from, to, c.written(), c.delivered(), perSecond));
+            said.add(new TopicCounts(t.getKey(), t.getValue(), from, to, c.written(), c.delivered(), perSecond));
         }
-        return new Flows(run, why.isEmpty() ? declared.why() : why, declared.parts(), flows, selected, atNanos);
+        return new TopicsAt(run, why.isEmpty() ? declared.why() : why, declared.parts(), said, selected, atNanos);
     }
 
     /**
@@ -733,7 +736,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
     }
 
     /**
-     * Who wrote on {@code topic}, as the graph and flows panels name its sender: {@code who} as a write's row names it,
+     * Who wrote on {@code topic}, as the graph and topics panels name its sender: {@code who} as a write's row names it,
      * a part's class, or {@link Counted#OUTSIDE} and the thread, which is put to a part as {@link #outsider} says.
      */
     static String senderOf(Declared graph, String topic, String who) {
@@ -1223,6 +1226,12 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
      * Empty for no cause; a cause that is not one is said as it is.
      */
     static String causeOf(String cause, Map<String, String> names) {
+        String said = setOffBy(cause, names);
+        return said.isEmpty() || said.equals(cause) ? said : said + "   (" + cause + ")";
+    }
+
+    /** As {@link #causeOf(String, Map)}, without the cause itself after: for a table, where it would crowd the rest. */
+    static String setOffBy(String cause, Map<String, String> names) {
         if (cause == null || cause.isEmpty()) {
             return "";
         }
@@ -1239,7 +1248,10 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
         }
         String command = names.get(firing(cause));
         if (key.charAt(0) == 'c' && command != null) {
-            return "automation command \"" + command + "\"   (" + cause + ")";
+            return "automation command \"" + command + "\"";
+        }
+        if (Interactions.isRun(cause) && names.getOrDefault(key, "").startsWith("chain ")) {
+            return Interactions.shortName(names.get(key).substring("chain ".length())) + ", run " + firing;
         }
         String kind = switch (key.charAt(0)) {
             case 'i' -> "input";
@@ -1254,7 +1266,7 @@ public record Model(long newestNanos, List<Lane> lanes, long lost, long clockOff
         if (name.startsWith("source ")) {
             name = name.substring("source ".length());
         }
-        return kind + " " + name + (firing == 0 ? ", on its own" : ", firing " + firing) + "   (" + cause + ")";
+        return kind + " " + name + (firing == 0 ? ", on its own" : ", firing " + firing);
     }
 
     /** Which of {@link #LANES} a row belongs on, by where it came from; -1 for none. */

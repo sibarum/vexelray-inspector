@@ -1,0 +1,221 @@
+seq,t_mono_ns,t_wall,thread,lane,kind,cause,detail
+4,247597900,2026-12-21T20:35:45.476866400Z,main,app,cause.source,,o00 source dev.vexelray.demo.editor.core.Runner
+5,249885200,2026-12-21T20:35:45.479857700Z,main,app,cause.source,,o01 source dev.vexelray.demo.editor.core.ScanRepos
+6,260559900,2026-12-21T20:35:45.489866400Z,main,app,cause.source,,r02 chain dev.vexelray.demo.editor.Closings.closeTabs
+7,261001100,2026-12-21T20:35:45.490861600Z,main,app,cause.source,,r03 chain dev.vexelray.demo.editor.Closings.quitting
+8,261160500,2026-12-21T20:35:45.490861600Z,main,app,cause.source,,r04 chain dev.vexelray.demo.editor.Closings.run
+9,261488800,2026-12-21T20:35:45.490861600Z,main,app,cause.source,,r05 chain dev.vexelray.demo.editor.EditorTrips.open
+10,261606800,2026-12-21T20:35:45.490861600Z,main,app,cause.source,,r06 chain dev.vexelray.demo.editor.EditorTrips.find
+11,261705300,2026-12-21T20:35:45.490861600Z,main,app,cause.source,,r07 chain dev.vexelray.demo.editor.EditorTrips.create
+12,267890600,2026-12-21T20:35:45.497857600Z,main,app,cause.source,,r08 chain dev.vexelray.demo.editor.EditorTrips.recall
+13,268248300,2026-12-21T20:35:45.497857600Z,main,app,cause.source,,r09 chain dev.vexelray.demo.editor.EditorTrips.reveal
+26,302911800,2026-12-21T20:35:45.532387800Z,main,app,cause.source,,t10 krono.after
+2558,441294300,2026-12-21T20:35:45.670799400Z,main,app,cause.source,,t11 tooltip.delay
+29925,809294400,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r12 chain dev.vexelray.demo.editor.Requests.marking
+29926,809506100,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r13 chain dev.vexelray.demo.editor.Requests.formatting
+29927,809566300,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r14 chain dev.vexelray.demo.editor.Requests.checking
+29928,809615500,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r15 chain dev.vexelray.demo.editor.Requests.navigating
+29929,809673400,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r16 chain dev.vexelray.demo.editor.Requests.listing
+29930,809722700,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r17 chain dev.vexelray.demo.editor.Requests.picturing
+29931,809770800,2026-12-21T20:35:46.038948400Z,main,app,cause.source,,r18 chain dev.vexelray.demo.editor.Requests.checkingTheProject
+29932,809845400,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r19 chain dev.vexelray.demo.editor.Requests.readingGit
+29933,809891000,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r20 chain dev.vexelray.demo.editor.Requests.indexing
+29934,809961500,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r21 chain dev.vexelray.demo.editor.Requests.findingSymbols
+29935,810007000,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r22 chain dev.vexelray.demo.editor.Requests.findingRuns
+29936,810053700,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r23 chain dev.vexelray.demo.editor.Requests.handingOff
+29937,810098800,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r24 chain dev.vexelray.demo.editor.Requests.findingScratches
+29938,810168100,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r25 chain dev.vexelray.demo.editor.Requests.makingAScratchFolder
+29939,810214400,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r26 chain dev.vexelray.demo.editor.Requests.findingTools
+29940,810286300,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r27 chain dev.vexelray.demo.editor.Requests.keepingTools
+29941,810527100,2026-12-21T20:35:46.039948200Z,main,app,cause.source,,r28 chain dev.vexelray.demo.editor.Requests.typingARun
+44756,969615800,2026-12-21T20:35:46.198982900Z,main,app,cause.source,,t29 gui.frame
+44772,4500773200,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i30 input.key
+44773,4500794900,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i31 input.button
+44774,4500803200,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i32 input.pointer
+44775,4500810300,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i33 input.scroll
+44776,4500816400,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i34 input.text
+44777,4500822600,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i35 input.touch
+44778,4500829000,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i36 input.focus
+44779,4500834100,2026-12-21T20:35:49.729975900Z,main,app,cause.source,,i37 input.gamepad
+47285,4595109000,2026-12-21T20:35:49.824756400Z,main,app,cause.source,,c38 automation.command
+47612,4676955300,2026-12-21T20:35:49.906959900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall,,begins 1 102e9.r08.1
+47619,4678841100,2026-12-21T20:35:49.907962300Z,vexel-logic,bus,send,102e9.r08.1,atchung.waits dev.vexelray.demo.editor.EditorTrips from dev.vexelray.demo.editor.EditorTrips 2
+47620,4678913500,2026-12-21T20:35:49.908952300Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,19.3us
+47621,4678946100,2026-12-21T20:35:49.908952300Z,vexel-logic,bus,receive,102e9.r08.1,atchung.waits dev.vexelray.demo.editor.EditorTrips to dev.vexelray.demo.editor.EditorTrips 2
+47622,4679623300,2026-12-21T20:35:49.908952300Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall from dev.vexelray.demo.editor.EditorTrips 3
+47623,4679867600,2026-12-21T20:35:49.909952Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall to dev.vexelray.demo.editor.EditorTrips 3
+47625,4679945000,2026-12-21T20:35:49.909952Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall steps,102e9.r08.1,decide#1 2
+47626,4679966900,2026-12-21T20:35:49.909952Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall from dev.vexelray.demo.editor.EditorTrips 4
+47627,4679995100,2026-12-21T20:35:49.909952Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,1.6us
+47629,4680032100,2026-12-21T20:35:49.909952Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall to dev.vexelray.demo.editor.EditorTrips 4
+47630,4680077600,2026-12-21T20:35:49.909952Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall steps,102e9.r08.1,ask#2 2
+47631,4680087200,2026-12-21T20:35:49.909952Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall from dev.vexelray.demo.editor.EditorTrips 5
+47632,4680150700,2026-12-21T20:35:49.909952Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,800ns
+47633,4680167600,2026-12-21T20:35:49.909952Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall to dev.vexelray.demo.editor.EditorTrips 5
+47634,4680386900,2026-12-21T20:35:49.909952Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall.readSession from dev.vexelray.demo.editor.EditorTrips 6
+47635,4680454200,2026-12-21T20:35:49.909952Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,14.0us
+47648,4682627900,2026-12-21T20:35:49.911962500Z,vexel-job-1,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall.readSession to dev.vexelray.demo.editor.core.ReadSession 0
+47663,4683622300,2026-12-21T20:35:49.912954600Z,vexel-job-1,bus,wake,102e9.r08.1,message on logic
+47665,4683655000,2026-12-21T20:35:49.912954600Z,vexel-job-1,bus,flow.dev.vexelray.demo.editor.EditorTrips.recall.answered,102e9.r08.1,74.3us
+47667,4683691500,2026-12-21T20:35:49.912954600Z,vexel-job-1,bus,job ReadSession,102e9.r08.1,993.3us
+47668,4683718800,2026-12-21T20:35:49.912954600Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall.answered to dev.vexelray.demo.editor.EditorTrips 0
+47674,4683780200,2026-12-21T20:35:49.912954600Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall steps,102e9.r08.1,dev.vexelray.demo.editor.EditorTrips.recall.recalled 2
+47675,4683800700,2026-12-21T20:35:49.912954600Z,vexel-logic,bus,send,102e9.r08.1,editor from dev.vexelray.demo.editor.EditorTrips 1
+47681,4683869400,2026-12-21T20:35:49.913952800Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,16.8us
+47683,4683916500,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,receive,102e9.r08.1,editor to dev.vexelray.demo.editor.core.Editor 1
+47685,4683966600,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,send,102e9.r08.1,dev.vexelray.framework.core.WindowCommand from dev.vexelray.demo.editor.core.Editor 2
+47686,4684044500,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,send,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Recent from dev.vexelray.demo.editor.core.Editor 2
+47687,4684065900,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,send,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Plain from dev.vexelray.demo.editor.core.Editor 2
+47689,4684510000,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,send,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Find from dev.vexelray.demo.editor.core.Editor 2
+47690,4684731600,2026-12-21T20:35:49.913952800Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall steps,102e9.r08.1,ends 2
+47691,4684931900,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,send,102e9.r08.1,atchung.waits dev.vexelray.demo.editor.EditorTrips from dev.vexelray.demo.editor.core.Editor 2
+47693,4685286500,2026-12-21T20:35:49.914951200Z,vexel-logic,state,ledger editor,102e9.r08.1,313.4us
+47694,4685327000,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,receive,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Find to dev.vexelray.demo.editor.EditorTrips 2
+47695,4685358100,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find,102e9.r08.1,begins 3 102e9.r06.1
+47696,4685375300,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.find from dev.vexelray.demo.editor.EditorTrips 3
+47697,4685442400,2026-12-21T20:35:49.914951200Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r08.1,13.7us
+47698,4685467300,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,receive,102e9.r08.1,atchung.waits dev.vexelray.demo.editor.EditorTrips to dev.vexelray.demo.editor.EditorTrips 2
+47699,4685959900,2026-12-21T20:35:49.914951200Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,finished 1
+47700,4686003000,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall from dev.vexelray.demo.editor.EditorTrips 3
+47701,4686098000,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.find to dev.vexelray.demo.editor.EditorTrips 3
+47702,4686153000,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,send,102e9.r06.1,atchung.waits dev.vexelray.demo.editor.EditorTrips from dev.vexelray.demo.editor.EditorTrips 4
+47703,4686193600,2026-12-21T20:35:49.915960500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,14.9us
+47704,4686210400,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,receive,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall to dev.vexelray.demo.editor.EditorTrips 3
+47705,4686548100,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,send,102e9.r08.1,flow.dev.vexelray.demo.editor.EditorTrips.recall.ended from dev.vexelray.demo.editor.EditorTrips 4
+47706,4686581600,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,ends 1
+47707,4686644800,2026-12-21T20:35:49.915960500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.recall,102e9.r08.1,11.4us
+47708,4686680900,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,flow.dev.vexelray.demo.editor.EditorTrips.recall.ended,102e9.r08.1,1
+47709,4686700800,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,receive,102e9.r06.1,atchung.waits dev.vexelray.demo.editor.EditorTrips to dev.vexelray.demo.editor.EditorTrips 4
+47710,4686729300,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find from dev.vexelray.demo.editor.EditorTrips 5
+47711,4686757400,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find to dev.vexelray.demo.editor.EditorTrips 5
+47712,4686780900,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find steps,102e9.r06.1,ask#1 4
+47713,4686795200,2026-12-21T20:35:49.915960500Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find from dev.vexelray.demo.editor.EditorTrips 6
+47715,4686833100,2026-12-21T20:35:49.915960500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,1.1us
+47717,4686896100,2026-12-21T20:35:49.916955100Z,vexel-logic,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find to dev.vexelray.demo.editor.EditorTrips 6
+47718,4686930500,2026-12-21T20:35:49.916955100Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find.findPath from dev.vexelray.demo.editor.EditorTrips 7
+47719,4686977300,2026-12-21T20:35:49.916955100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,12.1us
+47747,4687998300,2026-12-21T20:35:49.916955100Z,vexel-job-2,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find.findPath to dev.vexelray.demo.editor.core.FindPath 0
+47788,4689278800,2026-12-21T20:35:49.918960600Z,vexel-job-2,bus,wake,102e9.r06.1,message on logic
+47790,4689422700,2026-12-21T20:35:49.918960600Z,vexel-job-2,bus,flow.dev.vexelray.demo.editor.EditorTrips.find.answered,102e9.r06.1,285.0us
+47792,4689487700,2026-12-21T20:35:49.918960600Z,vexel-job-2,bus,job FindPath,102e9.r06.1,1.42ms
+47795,4689654800,2026-12-21T20:35:49.918960600Z,vexel-logic,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find.answered to dev.vexelray.demo.editor.EditorTrips 0
+47797,4689750100,2026-12-21T20:35:49.918960600Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find steps,102e9.r06.1,dev.vexelray.demo.editor.EditorTrips.find.found 4
+47799,4689790200,2026-12-21T20:35:49.918960600Z,vexel-logic,bus,send,102e9.r06.1,editor from dev.vexelray.demo.editor.EditorTrips 1
+47800,4689894100,2026-12-21T20:35:49.919960Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,33.3us
+47801,4689933200,2026-12-21T20:35:49.919960Z,vexel-logic,bus,receive,102e9.r06.1,editor to dev.vexelray.demo.editor.core.Editor 1
+47802,4690260700,2026-12-21T20:35:49.919960Z,vexel-logic,bus,send,102e9.r06.1,dev.vexelray.demo.editor.core.Messages.ShowFolder from dev.vexelray.demo.editor.core.Editor 2
+47803,4690883500,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find steps,102e9.r06.1,ends 4
+47804,4690917600,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,send,102e9.r06.1,atchung.waits dev.vexelray.demo.editor.EditorTrips from dev.vexelray.demo.editor.core.Editor 2
+47805,4690978700,2026-12-21T20:35:49.920952900Z,vexel-logic,state,ledger editor,102e9.r06.1,36.7us
+47806,4691005700,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,receive,102e9.r06.1,atchung.waits dev.vexelray.demo.editor.EditorTrips to dev.vexelray.demo.editor.EditorTrips 2
+47808,4691070800,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,finished 3
+47810,4691092500,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find from dev.vexelray.demo.editor.EditorTrips 3
+47814,4691114500,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find to dev.vexelray.demo.editor.EditorTrips 3
+47819,4691197300,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.EditorTrips.find.ended from dev.vexelray.demo.editor.EditorTrips 4
+47820,4691237300,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,ends 3
+47821,4691269500,2026-12-21T20:35:49.920952900Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.EditorTrips.find,102e9.r06.1,13.3us
+47823,4691312000,2026-12-21T20:35:49.920952900Z,vexel-logic,bus,flow.dev.vexelray.demo.editor.EditorTrips.find.ended,102e9.r06.1,1
+56215,4813351600,2026-12-21T20:35:50.043002700Z,main,bus,receive,102e9.r08.1,dev.vexelray.framework.core.WindowCommand to widgets 0
+56224,4813777700,2026-12-21T20:35:50.043002700Z,main,bus,receive,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Recent to widgets dev.vexelray.demo.editor.View#recent 0
+56260,4815969800,2026-12-21T20:35:50.045990600Z,main,bus,receive,102e9.r08.1,dev.vexelray.demo.editor.core.Messages.Plain to widgets dev.vexelray.demo.editor.View#plain 0
+56302,4816840100,2026-12-21T20:35:50.045990600Z,main,bus,receive,102e9.r06.1,dev.vexelray.demo.editor.core.Messages.ShowFolder to widgets dev.vexelray.demo.editor.RunView#folder 0
+56303,4816903200,2026-12-21T20:35:50.046997600Z,main,bus,receive,102e9.r06.1,dev.vexelray.demo.editor.core.Messages.ShowFolder to widgets dev.vexelray.demo.editor.View#showFolder 0
+56442,4819950500,2026-12-21T20:35:50.049998100Z,main,bus,wake,102e9.r06.1,message on logic
+56443,4819973700,2026-12-21T20:35:50.049998100Z,main,bus,dev.vexelray.demo.editor.core.Messages.RunsWanted,102e9.r06.1,47.3us
+56449,4820118700,2026-12-21T20:35:50.049998100Z,vexel-logic,bus,receive,102e9.r06.1,dev.vexelray.demo.editor.core.Messages.RunsWanted to dev.vexelray.demo.editor.Requests 0
+56450,4820178900,2026-12-21T20:35:50.049998100Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.findingRuns,102e9.r06.1,begins 7 102e9.r22.1
+56451,4820209200,2026-12-21T20:35:50.049998100Z,vexel-logic,bus,send,102e9.r06.1,flow.dev.vexelray.demo.editor.Requests.findingRuns from dev.vexelray.demo.editor.Requests 1
+56453,4820297700,2026-12-21T20:35:50.049998100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.findingRuns,102e9.r06.1,35.3us
+56454,4820331800,2026-12-21T20:35:50.049998100Z,vexel-logic,bus,receive,102e9.r06.1,flow.dev.vexelray.demo.editor.Requests.findingRuns to dev.vexelray.demo.editor.Requests 1
+56635,4853625300,2026-12-21T20:35:50.082986600Z,main,draw,draw.ran,102e9.t29.2,#2 102e9.t29.1 102e9.r08.1 102e9.r06.1
+56649,4860037300,2026-12-21T20:35:50.089994300Z,shred-1,anim,invalidate,102e9.r06.1,1
+56655,4860658200,2026-12-21T20:35:50.089994300Z,shred-2,anim,invalidate,102e9.r06.1,1
+56780,4878044700,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing,,begins 9 102e9.r16.2
+56784,4878143300,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,send,102e9.r16.2,atchung.waits dev.vexelray.demo.editor.Requests from dev.vexelray.demo.editor.Requests 2
+56785,4878156500,2026-12-21T20:35:50.108005700Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,3.8us
+56787,4878187500,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,receive,102e9.r16.2,atchung.waits dev.vexelray.demo.editor.Requests to dev.vexelray.demo.editor.Requests 2
+56789,4878214500,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing from dev.vexelray.demo.editor.Requests 3
+56791,4878230600,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing to dev.vexelray.demo.editor.Requests 3
+56795,4878276900,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing steps,102e9.r16.2,ask#1 10
+56798,4878313800,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing from dev.vexelray.demo.editor.Requests 4
+56799,4878333200,2026-12-21T20:35:50.108005700Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,1.5us
+56800,4878356800,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing to dev.vexelray.demo.editor.Requests 4
+56801,4878375100,2026-12-21T20:35:50.108005700Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.listFolder from dev.vexelray.demo.editor.Requests 5
+56802,4878405600,2026-12-21T20:35:50.108005700Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,10.5us
+56808,4879087800,2026-12-21T20:35:50.109006500Z,vexel-job-5,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.listFolder to dev.vexelray.demo.editor.core.ListFolder 0
+56828,4880709400,2026-12-21T20:35:50.109999300Z,vexel-job-5,bus,wake,102e9.r16.2,message on logic
+56829,4880736200,2026-12-21T20:35:50.109999300Z,vexel-job-5,bus,flow.dev.vexelray.demo.editor.Requests.listing.answered,102e9.r16.2,38.8us
+56830,4880745600,2026-12-21T20:35:50.109999300Z,vexel-job-5,bus,job ListFolder,102e9.r16.2,1.62ms
+56833,4880797200,2026-12-21T20:35:50.109999300Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.answered to dev.vexelray.demo.editor.Requests 0
+56835,4880817700,2026-12-21T20:35:50.109999300Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing steps,102e9.r16.2,tell#2 10
+56836,4880826100,2026-12-21T20:35:50.109999300Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing from dev.vexelray.demo.editor.Requests 1
+56837,4880865600,2026-12-21T20:35:50.109999300Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,12.3us
+56838,4880878200,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing to dev.vexelray.demo.editor.Requests 1
+56839,4880886800,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.listed from dev.vexelray.demo.editor.Requests 2
+56840,4880901800,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing steps,102e9.r16.2,ends 10
+56841,4880907100,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,send,102e9.r16.2,atchung.waits dev.vexelray.demo.editor.Requests from dev.vexelray.demo.editor.Requests 2
+56842,4880912800,2026-12-21T20:35:50.111001400Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,400ns
+56843,4880921500,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,receive,102e9.r16.2,atchung.waits dev.vexelray.demo.editor.Requests to dev.vexelray.demo.editor.Requests 2
+56844,4880939800,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,finished 9
+56845,4880944300,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing from dev.vexelray.demo.editor.Requests 3
+56846,4880951500,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing to dev.vexelray.demo.editor.Requests 3
+56847,4880982100,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.ended from dev.vexelray.demo.editor.Requests 4
+56848,4880988400,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,ends 9
+56849,4880998000,2026-12-21T20:35:50.111001400Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.listing,102e9.r16.2,4.5us
+56850,4881004100,2026-12-21T20:35:50.111001400Z,vexel-logic,bus,flow.dev.vexelray.demo.editor.Requests.listing.ended,102e9.r16.2,1
+56888,4885333800,2026-12-21T20:35:50.114520700Z,main,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.listing.listed to widgets dev.vexelray.demo.editor.View#dev.vexelray.demo.editor.Requests.listing.listed 0
+56889,4887069400,2026-12-21T20:35:50.116514Z,main,frame,wake,102e9.r16.2,widget message on Gui@1caa0244
+56890,4887099700,2026-12-21T20:35:50.116514Z,main,bus,dev.vexelray.gui.widget.TreeView.Children,102e9.r16.2,62.8us
+56891,4887160400,2026-12-21T20:35:50.116514Z,main,bus,dev.vexelray.gui.widget.TreeView.Inks,102e9.r16.2,3.7us
+56900,4887302000,2026-12-21T20:35:50.116514Z,main,bus,wake,102e9.r16.2,message on logic
+56901,4887316500,2026-12-21T20:35:50.116514Z,main,bus,dev.vexelray.demo.editor.core.Messages.GitStatusWanted,102e9.r16.2,18.1us
+56903,4887343600,2026-12-21T20:35:50.116514Z,main,bus,dev.vexelray.demo.editor.core.Messages.ProjectCheckWanted,102e9.r16.2,2.0us
+56906,4887379300,2026-12-21T20:35:50.116514Z,vexel-logic,bus,receive,102e9.r16.2,dev.vexelray.demo.editor.core.Messages.GitStatusWanted to dev.vexelray.demo.editor.Requests 0
+56908,4887419700,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit,102e9.r16.2,begins 11 102e9.r19.1
+56910,4887439100,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.readingGit from dev.vexelray.demo.editor.Requests 1
+56911,4887492500,2026-12-21T20:35:50.117512500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r16.2,26.7us
+56912,4887503400,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r16.2,dev.vexelray.demo.editor.core.Messages.ProjectCheckWanted to dev.vexelray.demo.editor.Requests 0
+56914,4887528200,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.checkingTheProject,102e9.r16.2,begins 12 102e9.r18.1
+56916,4887543200,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.checkingTheProject from dev.vexelray.demo.editor.Requests 1
+56921,4887590500,2026-12-21T20:35:50.117512500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.checkingTheProject,102e9.r16.2,4.9us
+56925,4887616500,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.readingGit to dev.vexelray.demo.editor.Requests 1
+56929,4887660900,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r19.1,atchung.waits dev.vexelray.demo.editor.Requests from dev.vexelray.demo.editor.Requests 2
+56930,4887707800,2026-12-21T20:35:50.117512500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,9.3us
+56931,4887719100,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r16.2,flow.dev.vexelray.demo.editor.Requests.checkingTheProject to dev.vexelray.demo.editor.Requests 1
+56934,4887761800,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r19.1,atchung.waits dev.vexelray.demo.editor.Requests to dev.vexelray.demo.editor.Requests 2
+56935,4887785700,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit from dev.vexelray.demo.editor.Requests 3
+56938,4887820400,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit to dev.vexelray.demo.editor.Requests 3
+56939,4887836400,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit steps,102e9.r19.1,ask#1 13
+56940,4887843800,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit from dev.vexelray.demo.editor.Requests 4
+56941,4887857100,2026-12-21T20:35:50.117512500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,500ns
+56946,4887906700,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit to dev.vexelray.demo.editor.Requests 4
+56947,4887920500,2026-12-21T20:35:50.117512500Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.readGitStatus from dev.vexelray.demo.editor.Requests 5
+56948,4887957300,2026-12-21T20:35:50.117512500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,20.6us
+56958,4888771700,2026-12-21T20:35:50.118511600Z,vexel-job-6,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.readGitStatus to dev.vexelray.demo.editor.core.ReadGitStatus 0
+57031,4893606400,2026-12-21T20:35:50.123513100Z,main,bus,receive,102e9.r16.2,dev.vexelray.gui.widget.TreeView.Children to widgets 0
+57231,4899823600,2026-12-21T20:35:50.129514Z,main,bus,receive,102e9.r16.2,dev.vexelray.gui.widget.TreeView.Inks to widgets 0
+57445,4915457000,2026-12-21T20:35:50.145427200Z,main,draw,draw.ran,102e9.t29.7,#5 102e9.r16.2
+57616,4947623600,2026-12-21T20:35:50.177072900Z,vexel-job-6,bus,wake,102e9.r19.1,message on logic
+57617,4947665200,2026-12-21T20:35:50.177072900Z,vexel-job-6,bus,flow.dev.vexelray.demo.editor.Requests.readingGit.answered,102e9.r19.1,62.5us
+57619,4947707700,2026-12-21T20:35:50.177072900Z,vexel-job-6,bus,job ReadGitStatus,102e9.r19.1,58.85ms
+57620,4947765500,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.answered to dev.vexelray.demo.editor.Requests 0
+57621,4947796200,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit steps,102e9.r19.1,tell#2 13
+57622,4947806800,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit from dev.vexelray.demo.editor.Requests 1
+57623,4947855900,2026-12-21T20:35:50.177072900Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,15.7us
+57624,4947872100,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit to dev.vexelray.demo.editor.Requests 1
+57625,4947889900,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.gitStatusRead from dev.vexelray.demo.editor.Requests 2
+57628,4947918300,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit steps,102e9.r19.1,ends 13
+57629,4947946400,2026-12-21T20:35:50.177072900Z,vexel-logic,bus,send,102e9.r19.1,atchung.waits dev.vexelray.demo.editor.Requests from dev.vexelray.demo.editor.Requests 2
+57631,4947973200,2026-12-21T20:35:50.178069100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,700ns
+57633,4948012300,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,receive,102e9.r19.1,atchung.waits dev.vexelray.demo.editor.Requests to dev.vexelray.demo.editor.Requests 2
+57634,4948038400,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,finished 11
+57635,4948068300,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit from dev.vexelray.demo.editor.Requests 3
+57636,4948081800,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit to dev.vexelray.demo.editor.Requests 3
+57637,4948132200,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,send,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.ended from dev.vexelray.demo.editor.Requests 4
+57638,4948145800,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,chain dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,ends 11
+57639,4948165500,2026-12-21T20:35:50.178069100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.editor.Requests.readingGit,102e9.r19.1,8.4us
+57640,4948176600,2026-12-21T20:35:50.178069100Z,vexel-logic,bus,flow.dev.vexelray.demo.editor.Requests.readingGit.ended,102e9.r19.1,1
+57673,4951286600,2026-12-21T20:35:50.181068600Z,main,bus,receive,102e9.r19.1,flow.dev.vexelray.demo.editor.Requests.readingGit.gitStatusRead to widgets dev.vexelray.demo.editor.View#dev.vexelray.demo.editor.Requests.readingGit.gitStatusRead 0
+57674,4951356200,2026-12-21T20:35:50.181068600Z,main,frame,wake,102e9.r19.1,widget message on Gui@1caa0244
+57675,4951367100,2026-12-21T20:35:50.181068600Z,main,bus,dev.vexelray.gui.widget.TreeView.Inks,102e9.r19.1,27.3us
+57732,4963172000,2026-12-21T20:35:50.193073300Z,main,bus,receive,102e9.r19.1,dev.vexelray.gui.widget.TreeView.Inks to widgets 0

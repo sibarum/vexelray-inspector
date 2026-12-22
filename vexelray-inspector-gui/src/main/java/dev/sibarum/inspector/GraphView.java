@@ -4,7 +4,7 @@ import dev.sibarum.inspector.Keys.PauseKey;
 import dev.sibarum.inspector.core.Messages.Paused;
 import dev.vexelray.gui.widget.Button;
 import sibarum.atchung.Sender;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Timeline;
 import dev.sibarum.inspector.core.Messages.Traced;
 import dev.vexelray.framework.api.Draw;
@@ -22,7 +22,7 @@ import java.util.List;
 import dev.vexelray.framework.api.InWindow;
 
 /**
- * The graph window's view: the same graph as the main window's graph panel, from the same {@link Flows} and the same
+ * The graph window's view: the same graph as the main window's graph panel, from the same {@link TopicsAt} and the same
  * path of the event the cursor is on, so the two never disagree; and here it can be looked around. The wheel or a
  * pinch zooms about the pointer, a drag moves it, a double-click fits it again ({@link GraphLens}).
  *
@@ -54,7 +54,7 @@ final class GraphView {
 
     private Timeline timeline = new Timeline("", "", true, 0L, List.of(), java.util.Optional.empty(), "",
             java.util.Optional.empty());
-    private Flows flows = new Flows("", "", List.of(), List.of());
+    private TopicsAt topics = new TopicsAt("", "", List.of(), List.of());
     private Traced traced = Traced.NONE;
     private GraphLens lens = GraphLens.FITTED;
     private float stageW;
@@ -112,8 +112,8 @@ final class GraphView {
     }
 
     @Subscribe
-    public void flows(Flows f) {
-        flows = f;
+    public void topics(TopicsAt f) {
+        topics = f;
         look(lens, true);
     }
 
@@ -141,8 +141,8 @@ final class GraphView {
      */
     private void look(GraphLens next, boolean relay) {
         if (relay || next.zoom() != lens.zoom()) {
-            laid = Diagram.draw(flows, traced, stageW * next.zoom(), stageH * next.zoom(), inks);
-            dotTracks = Diagram.tracks(flows, stageW * next.zoom(), stageH * next.zoom());
+            laid = Diagram.draw(topics, traced, stageW * next.zoom(), stageH * next.zoom(), inks);
+            dotTracks = Diagram.tracks(topics, stageW * next.zoom(), stageH * next.zoom());
         }
         lens = next;
         shown = laid.shifted(next.x(), next.y());
@@ -152,10 +152,10 @@ final class GraphView {
 
     /**
      * The dots laid out again, a message each, from the timeline last told ({@link Dots.Pool#dots}), at the cursor the
-     * flows were last counted to, on the arrows at the lens's zoom moved where it has them.
+     * topics were last counted to, on the arrows at the lens's zoom moved where it has them.
      */
     private void layDots() {
-        state = pool.dots(dotTracks, timeline, flows.atNanos(), lens.x(), lens.y());
+        state = pool.dots(dotTracks, timeline, topics.atNanos(), lens.x(), lens.y());
     }
 
     /**

@@ -1,0 +1,544 @@
+seq,t_mono_ns,t_wall,thread,lane,kind,cause,detail
+14,153524500,2026-12-22T09:47:38.140553200Z,main,app,cause.source,,t00 krono.after
+988,353391900,2026-12-22T09:47:38.339610800Z,main,app,cause.source,,t01 tooltip.delay
+6174,464487000,2026-12-22T09:47:38.451972200Z,main,app,cause.source,,r02 chain dev.vexelray.demo.calculator.ExplorerTools.zoomingOut
+6175,464903000,2026-12-22T09:47:38.451972200Z,main,app,cause.source,,r03 chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn
+6176,465204900,2026-12-22T09:47:38.451972200Z,main,app,cause.source,,r04 chain dev.vexelray.demo.calculator.ExplorerTools.fitting
+6177,467972800,2026-12-22T09:47:38.455219400Z,main,app,cause.source,,r05 chain dev.vexelray.demo.calculator.ExplorerTools.resetting
+6178,468189000,2026-12-22T09:47:38.455219400Z,main,app,cause.source,,r06 chain dev.vexelray.demo.calculator.ExplorerTools.helping
+12536,666813400,2026-12-22T09:47:38.654348900Z,main,app,cause.source,,t07 gui.frame
+12567,2636964900,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i08 input.key
+12568,2637006400,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i09 input.button
+12569,2637023100,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i10 input.pointer
+12570,2637038600,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i11 input.scroll
+12571,2637052200,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i12 input.text
+12572,2637066000,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i13 input.touch
+12573,2637078800,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i14 input.focus
+12574,2637090700,2026-12-22T09:47:40.624553300Z,main,app,cause.source,,i15 input.gamepad
+14808,2730178500,2026-12-22T09:47:40.716866Z,main,app,cause.source,,c16 automation.command
+14816,2793162500,2026-12-22T09:47:40.779946300Z,vexelray-automation-1,app,agent.command,987d9.c16.1,#1 settle
+15945,2906844300,2026-12-22T09:47:40.893566500Z,main,draw,draw.ran,987d9.t07.1,#1 987d9.t07.1
+16009,2938293900,2026-12-22T09:47:40.925565700Z,vexelray-automation-1,app,agent.command,987d9.c16.2,#1 click entry
+16055,2969736100,2026-12-22T09:47:40.957067600Z,main,draw,draw.ran,987d9.t07.3,#2 987d9.t07.3
+16132,2988428000,2026-12-22T09:47:40.976067300Z,main,draw,draw.ran,987d9.t07.5,#3 987d9.t07.4
+16202,3005603200,2026-12-22T09:47:40.993066200Z,main,draw,draw.ran,987d9.t07.7,#4
+16276,3022036200,2026-12-22T09:47:41.009066700Z,main,draw,draw.ran,987d9.t07.9,#5
+16346,3039528300,2026-12-22T09:47:41.027068Z,main,draw,draw.ran,987d9.t07.b,#6
+16389,3056975800,2026-12-22T09:47:41.044065600Z,main,draw,draw.ran,987d9.t07.c,#7
+16481,3072445900,2026-12-22T09:47:41.060079600Z,main,draw,draw.ran,987d9.t07.f,#8
+16550,3089216400,2026-12-22T09:47:41.076599900Z,main,draw,draw.ran,987d9.t07.11,#9
+18104,3539696900,2026-12-22T09:47:41.526923200Z,main,draw,draw.ran,987d9.t07.41,#10
+18180,3560110700,2026-12-22T09:47:41.546920400Z,main,draw,draw.ran,987d9.t07.43,#11
+18191,3565705700,2026-12-22T09:47:41.553270800Z,vexelray-automation-1,app,agent.command,987d9.c16.3,#1 type sin(x)
+18212,3567061300,2026-12-22T09:47:41.554272Z,vexelray-automation-1,app,agent.command,987d9.c16.4,#1 key ENTER
+18220,3568606900,2026-12-22T09:47:41.555302500Z,vexelray-automation-1,app,agent.command,987d9.c16.5,#1 settle
+18401,3582392100,2026-12-22T09:47:41.569308900Z,main,draw,draw.ran,987d9.t07.45,#12 987d9.c16.3
+18794,3864238000,2026-12-22T09:47:41.851603800Z,main,draw,draw.ran,987d9.t07.47,#13 987d9.c16.4
+18860,3879061000,2026-12-22T09:47:41.865871100Z,main,draw,draw.ran,987d9.t07.48,#14 987d9.t07.47
+18906,3886009500,2026-12-22T09:47:41.873093800Z,main,draw,draw.ran,987d9.t07.49,#15
+18991,3903264700,2026-12-22T09:47:41.890093800Z,main,draw,draw.ran,987d9.t07.4b,#16
+19076,3921176600,2026-12-22T09:47:41.908127900Z,main,draw,draw.ran,987d9.t07.4d,#17
+19123,3939096500,2026-12-22T09:47:41.926120800Z,main,draw,draw.ran,987d9.t07.4e,#18
+19209,3955105300,2026-12-22T09:47:41.942129400Z,main,draw,draw.ran,987d9.t07.50,#19
+19295,3974374700,2026-12-22T09:47:41.961949400Z,main,draw,draw.ran,987d9.t07.52,#20
+19381,3993209100,2026-12-22T09:47:41.979964500Z,main,draw,draw.ran,987d9.t07.54,#21
+19464,4008672800,2026-12-22T09:47:41.995966600Z,main,draw,draw.ran,987d9.t07.56,#22
+19547,4026113600,2026-12-22T09:47:42.012967400Z,main,draw,draw.ran,987d9.t07.58,#23
+19593,4044120200,2026-12-22T09:47:42.031022600Z,main,draw,draw.ran,987d9.t07.59,#24
+19633,4058578600,2026-12-22T09:47:42.046028500Z,vexelray-automation-1,app,agent.command,987d9.c16.6,#1 click plot.1.explore
+19669,4071842700,2026-12-22T09:47:42.058253300Z,main,draw,draw.ran,987d9.t07.5b,#25
+21535,4601525100,2026-12-22T09:47:42.588845Z,main,draw,draw.ran,987d9.t07.95,#26
+21780,4665531700,2026-12-22T09:47:42.652848100Z,main,draw,draw.ran,987d9.t07.9c,#27 987d9.t07.9c
+21895,4680797000,2026-12-22T09:47:42.668001700Z,main,draw,draw.ran,987d9.t07.9e,#28 987d9.c16.6
+21896,4680978000,2026-12-22T09:47:42.668001700Z,vexelray-automation-1,app,agent.command,987d9.c16.7,#1 settle
+21988,4701331700,2026-12-22T09:47:42.688514300Z,main,draw,draw.ran,987d9.t07.9f,#29 987d9.c16.6
+22079,4758883600,2026-12-22T09:47:42.745997300Z,main,draw,draw.ran,987d9.t07.a1,#30
+22994,4768870600,2026-12-22T09:47:42.755788500Z,main,draw,draw.ran,987d9.t07.a1,#31 987d9.c16.6
+23030,4780260100,2026-12-22T09:47:42.766986700Z,main,draw,draw.ran,987d9.t07.a2,#32
+23190,4797493800,2026-12-22T09:47:42.784785600Z,main,draw,draw.ran,987d9.t07.a4,#33
+23213,4801149800,2026-12-22T09:47:42.788120100Z,main,draw,draw.ran,987d9.t07.a4,#34 987d9.t07.a1
+23247,4814389800,2026-12-22T09:47:42.801125800Z,main,draw,draw.ran,987d9.t07.a5,#35
+23270,4817444000,2026-12-22T09:47:42.805125800Z,main,draw,draw.ran,987d9.t07.a5,#36
+23317,4829044400,2026-12-22T09:47:42.816209400Z,vexelray-automation-1,app,agent.command,987d9.c16.8,#1 settle
+23321,4829607500,2026-12-22T09:47:42.817210200Z,vexelray-automation-1,app,agent.command,987d9.c16.9,#1 window plot
+23362,4831054500,2026-12-22T09:47:42.818210300Z,vexelray-automation-1,app,agent.command,987d9.c16.a,#1 settle
+23367,4831758800,2026-12-22T09:47:42.819209700Z,main,draw,draw.ran,987d9.t07.a7,#37
+23454,4848898600,2026-12-22T09:47:42.836209Z,main,draw,draw.ran,987d9.t07.a9,#38
+23541,4865335500,2026-12-22T09:47:42.852649500Z,main,draw,draw.ran,987d9.t07.ab,#39
+23628,4882758700,2026-12-22T09:47:42.870149Z,main,draw,draw.ran,987d9.t07.ad,#40
+23740,4901079000,2026-12-22T09:47:42.887764500Z,main,draw,draw.ran,987d9.t07.af,#41
+23788,4918502800,2026-12-22T09:47:42.906Z,main,draw,draw.ran,987d9.t07.b0,#42
+23875,4934836000,2026-12-22T09:47:42.922018Z,main,draw,draw.ran,987d9.t07.b2,#43
+23923,4951755500,2026-12-22T09:47:42.939019100Z,main,draw,draw.ran,987d9.t07.b3,#44
+23971,4969280600,2026-12-22T09:47:42.956018300Z,main,draw,draw.ran,987d9.t07.b4,#45
+24059,4985643100,2026-12-22T09:47:42.973027300Z,main,draw,draw.ran,987d9.t07.b6,#46
+24146,5002619600,2026-12-22T09:47:42.990017900Z,main,draw,draw.ran,987d9.t07.b8,#47
+24233,5019935300,2026-12-22T09:47:43.007021300Z,main,draw,draw.ran,987d9.t07.ba,#48
+24281,5036873700,2026-12-22T09:47:43.024019Z,main,draw,draw.ran,987d9.t07.bb,#49
+24329,5053848200,2026-12-22T09:47:43.041018300Z,main,draw,draw.ran,987d9.t07.bc,#50
+24416,5070437600,2026-12-22T09:47:43.057214900Z,main,draw,draw.ran,987d9.t07.be,#51
+24459,5087696300,2026-12-22T09:47:43.074591300Z,vexelray-automation-1,app,agent.command,987d9.c16.b,#1 click explorer.zoom_in
+24640,5138282200,2026-12-22T09:47:43.125674500Z,main,draw,draw.ran,987d9.t07.c3,#52 987d9.t07.c3
+24728,5155301100,2026-12-22T09:47:43.142183400Z,main,draw,draw.ran,987d9.t07.c5,#53
+24778,5172023100,2026-12-22T09:47:43.159195600Z,main,draw,draw.ran,987d9.t07.c6,#54
+24867,5189384800,2026-12-22T09:47:43.176701600Z,main,draw,draw.ran,987d9.t07.c8,#55
+24957,5206758800,2026-12-22T09:47:43.193906900Z,main,draw,draw.ran,987d9.t07.ca,#56
+25054,5223767700,2026-12-22T09:47:43.211040800Z,main,draw,draw.ran,987d9.t07.cc,#57 987d9.t07.cb
+25144,5240876900,2026-12-22T09:47:43.228040600Z,main,draw,draw.ran,987d9.t07.ce,#58
+25234,5258258200,2026-12-22T09:47:43.245041300Z,main,draw,draw.ran,987d9.t07.d0,#59
+25324,5275267700,2026-12-22T09:47:43.262318Z,main,draw,draw.ran,987d9.t07.d2,#60
+25376,5292566300,2026-12-22T09:47:43.279318900Z,main,draw,draw.ran,987d9.t07.d3,#61
+25429,5308980000,2026-12-22T09:47:43.296405Z,main,draw,draw.ran,987d9.t07.d4,#62
+25515,5326164500,2026-12-22T09:47:43.312920900Z,main,draw,draw.ran,987d9.t07.d6,#63
+25604,5343077400,2026-12-22T09:47:43.330431500Z,main,draw,draw.ran,987d9.t07.d8,#64
+27052,5651668300,2026-12-22T09:47:43.639095600Z,main,draw,draw.ran,987d9.t07.fa,#65 987d9.t07.fa
+27138,5667375300,2026-12-22T09:47:43.654099300Z,main,draw,draw.ran,987d9.t07.fc,#66
+27214,5685482600,2026-12-22T09:47:43.673050600Z,main,draw,draw.ran,987d9.t07.fd,#67 987d9.t07.fd
+27284,5702460100,2026-12-22T09:47:43.690048500Z,main,draw,draw.ran,987d9.t07.fe,#68 987d9.c16.b
+27294,5707864700,2026-12-22T09:47:43.695048300Z,vexelray-automation-1,app,agent.command,987d9.c16.c,#1 settle
+27383,5718621700,2026-12-22T09:47:43.706048600Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.c16.b,begins 1 987d9.r03.1
+27391,5720782700,2026-12-22T09:47:43.708049Z,main,bus,send,987d9.r03.1,atchung.waits widgets from widgets 2
+27392,5720814400,2026-12-22T09:47:43.708049Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,10.2us
+27393,5720830100,2026-12-22T09:47:43.708049Z,main,bus,receive,987d9.r03.1,atchung.waits widgets to widgets 2
+27394,5721368800,2026-12-22T09:47:43.709048400Z,main,bus,send,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 3
+27395,5721539300,2026-12-22T09:47:43.709048400Z,main,bus,receive,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 3
+27396,5721580400,2026-12-22T09:47:43.709048400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn steps,987d9.r03.1,tell#1 2
+27397,5721593300,2026-12-22T09:47:43.709048400Z,main,bus,send,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 4
+27398,5721601700,2026-12-22T09:47:43.709048400Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,800ns
+27399,5721611000,2026-12-22T09:47:43.709048400Z,main,bus,receive,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 4
+27400,5721635500,2026-12-22T09:47:43.709048400Z,main,bus,send,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn from widgets 5
+27401,5721786300,2026-12-22T09:47:43.709048400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn steps,987d9.r03.1,ends 2
+27402,5721935700,2026-12-22T09:47:43.709048400Z,main,bus,send,987d9.r03.1,atchung.waits widgets from widgets 5
+27403,5721947900,2026-12-22T09:47:43.709048400Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,900ns
+27404,5721959900,2026-12-22T09:47:43.709048400Z,main,bus,receive,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn to widgets dev.vexelray.demo.calculator.Screen#dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn 5
+27405,5723621100,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.1,1
+27406,5723637100,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.1,20.0us
+27407,5723656800,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.1,2
+27408,5723660100,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.1,10.0us
+27409,5723663700,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.1,3
+27410,5723666300,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.1,2.6us
+27411,5723697400,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.1,4
+27412,5723700500,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.1,3.6us
+27413,5723711400,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.1,5
+27414,5723714300,2026-12-22T09:47:43.711049400Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.1,3.0us
+27415,5723734800,2026-12-22T09:47:43.711049400Z,main,bus,receive,987d9.r03.1,atchung.waits widgets to widgets 5
+27416,5723986800,2026-12-22T09:47:43.711049400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,finished 1
+27417,5723996700,2026-12-22T09:47:43.711049400Z,main,bus,send,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 6
+27418,5724008600,2026-12-22T09:47:43.711049400Z,main,bus,receive,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 6
+27419,5724369000,2026-12-22T09:47:43.712049Z,main,bus,send,987d9.r03.1,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.ended from widgets 7
+27420,5724382100,2026-12-22T09:47:43.712049Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,ends 1
+27421,5724398200,2026-12-22T09:47:43.712049Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.1,10.2us
+27422,5724409200,2026-12-22T09:47:43.712049Z,main,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.ended,987d9.r03.1,1
+27440,5724675200,2026-12-22T09:47:43.712049Z,main,layout,mutation draw,987d9.r03.1,SetProp node=74 PICTURE
+27441,5724686700,2026-12-22T09:47:43.712049Z,main,layout,mutation unchanged,987d9.r03.1,SetText node=80 chars=0
+27442,5724690500,2026-12-22T09:47:43.712049Z,main,layout,mutation unchanged,987d9.r03.1,SetProp node=74 OVERLAY=null
+27443,5724716900,2026-12-22T09:47:43.712049Z,main,layout,mutation layout,987d9.r03.1,SetText node=82 chars=27
+27444,5724721700,2026-12-22T09:47:43.712049Z,main,layout,mutation unchanged,987d9.r03.1,SetText node=81 chars=22
+27459,5725757700,2026-12-22T09:47:43.713049100Z,main,draw,draw.ran,987d9.t07.100,#69 987d9.c16.b 987d9.r03.1
+27546,5736677100,2026-12-22T09:47:43.724049300Z,main,draw,draw.ran,987d9.t07.102,#70
+27633,5753698100,2026-12-22T09:47:43.741053300Z,main,draw,draw.ran,987d9.t07.104,#71
+27720,5771412200,2026-12-22T09:47:43.758559Z,main,draw,draw.ran,987d9.t07.106,#72
+27807,5787994200,2026-12-22T09:47:43.775562900Z,main,draw,draw.ran,987d9.t07.108,#73
+27894,5806293700,2026-12-22T09:47:43.793668200Z,main,draw,draw.ran,987d9.t07.10a,#74
+27942,5822790100,2026-12-22T09:47:43.809667900Z,main,draw,draw.ran,987d9.t07.10b,#75
+27984,5839805700,2026-12-22T09:47:43.826667500Z,vexelray-automation-1,app,agent.command,987d9.c16.d,#1 click explorer.zoom_in
+27989,5839923300,2026-12-22T09:47:43.826667500Z,main,draw,draw.ran,987d9.t07.10c,#76
+28052,5864037600,2026-12-22T09:47:43.851668Z,main,draw,draw.ran,987d9.t07.10d,#77 987d9.c16.d
+28062,5870893300,2026-12-22T09:47:43.857667800Z,vexelray-automation-1,app,agent.command,987d9.c16.e,#1 settle
+28128,5880270300,2026-12-22T09:47:43.867668100Z,main,draw,draw.ran,987d9.t07.10e,#78 987d9.c16.d
+28156,5881635500,2026-12-22T09:47:43.868668400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.c16.d,begins 3 987d9.r03.2
+28164,5881710400,2026-12-22T09:47:43.868668400Z,main,bus,send,987d9.r03.2,atchung.waits widgets from widgets 2
+28165,5881716500,2026-12-22T09:47:43.868668400Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,1.9us
+28166,5881722300,2026-12-22T09:47:43.868668400Z,main,bus,receive,987d9.r03.2,atchung.waits widgets to widgets 2
+28167,5881735300,2026-12-22T09:47:43.868668400Z,main,bus,send,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 3
+28168,5881744500,2026-12-22T09:47:43.868668400Z,main,bus,receive,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 3
+28169,5881752400,2026-12-22T09:47:43.868668400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn steps,987d9.r03.2,tell#1 4
+28170,5881755700,2026-12-22T09:47:43.868668400Z,main,bus,send,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 4
+28171,5881759600,2026-12-22T09:47:43.868668400Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,300ns
+28172,5881764400,2026-12-22T09:47:43.868668400Z,main,bus,receive,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 4
+28173,5881769800,2026-12-22T09:47:43.868668400Z,main,bus,send,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn from widgets 5
+28174,5881774900,2026-12-22T09:47:43.868668400Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn steps,987d9.r03.2,ends 4
+28175,5881778600,2026-12-22T09:47:43.868668400Z,main,bus,send,987d9.r03.2,atchung.waits widgets from widgets 5
+28176,5881782200,2026-12-22T09:47:43.868668400Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,300ns
+28177,5881787800,2026-12-22T09:47:43.868668400Z,main,bus,receive,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn to widgets dev.vexelray.demo.calculator.Screen#dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.zoomIn 5
+28178,5882131200,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.2,1
+28179,5882136400,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.2,6.2us
+28180,5882145600,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.2,2
+28181,5882148100,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.2,3.6us
+28182,5882229800,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.2,3
+28183,5882233900,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.2,4.0us
+28184,5882250900,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.2,4
+28185,5882253700,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.2,3.0us
+28186,5882261300,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations depth,987d9.r03.2,5
+28187,5882264300,2026-12-22T09:47:43.869668100Z,main,bus,vexelray.gui.plot.mutations,987d9.r03.2,3.0us
+28188,5882298000,2026-12-22T09:47:43.869668100Z,main,bus,receive,987d9.r03.2,atchung.waits widgets to widgets 5
+28189,5882314600,2026-12-22T09:47:43.869668100Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,finished 3
+28190,5882319100,2026-12-22T09:47:43.869668100Z,main,bus,send,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn from widgets 6
+28191,5882327000,2026-12-22T09:47:43.869668100Z,main,bus,receive,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn to widgets 6
+28192,5882353400,2026-12-22T09:47:43.869668100Z,main,bus,send,987d9.r03.2,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.ended from widgets 7
+28193,5882358600,2026-12-22T09:47:43.869668100Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,ends 3
+28194,5882368300,2026-12-22T09:47:43.869668100Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn,987d9.r03.2,5.2us
+28195,5882372900,2026-12-22T09:47:43.869668100Z,main,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.zoomingIn.ended,987d9.r03.2,1
+28212,5883554600,2026-12-22T09:47:43.870667800Z,main,layout,mutation draw,987d9.r03.2,SetProp node=74 PICTURE
+28213,5883585800,2026-12-22T09:47:43.870667800Z,main,layout,mutation unchanged,987d9.r03.2,SetText node=80 chars=0
+28214,5883600000,2026-12-22T09:47:43.870667800Z,main,layout,mutation unchanged,987d9.r03.2,SetProp node=74 OVERLAY=null
+28215,5883646500,2026-12-22T09:47:43.870667800Z,main,layout,mutation layout,987d9.r03.2,SetText node=82 chars=33
+28216,5883660600,2026-12-22T09:47:43.870667800Z,main,layout,mutation unchanged,987d9.r03.2,SetText node=81 chars=22
+28311,5896594300,2026-12-22T09:47:43.883668Z,main,draw,draw.ran,987d9.t07.111,#79 987d9.r03.2
+28398,5915002800,2026-12-22T09:47:43.902667700Z,main,draw,draw.ran,987d9.t07.113,#80
+28446,5932267000,2026-12-22T09:47:43.919668Z,main,draw,draw.ran,987d9.t07.114,#81
+28494,5949481700,2026-12-22T09:47:43.936667700Z,main,draw,draw.ran,987d9.t07.115,#82
+28542,5966447300,2026-12-22T09:47:43.953667700Z,main,draw,draw.ran,987d9.t07.116,#83
+28629,5983475900,2026-12-22T09:47:43.970670700Z,main,draw,draw.ran,987d9.t07.118,#84
+28716,6000613000,2026-12-22T09:47:43.988145100Z,main,draw,draw.ran,987d9.t07.11a,#85
+28764,6018192100,2026-12-22T09:47:44.005641700Z,main,draw,draw.ran,987d9.t07.11b,#86
+28851,6034785800,2026-12-22T09:47:44.021646900Z,main,draw,draw.ran,987d9.t07.11d,#87
+28939,6052304000,2026-12-22T09:47:44.039648300Z,main,draw,draw.ran,987d9.t07.11f,#88
+28982,6068739500,2026-12-22T09:47:44.055648600Z,vexelray-automation-1,app,agent.command,987d9.c16.f,#1 click explorer.reset
+29083,6099261300,2026-12-22T09:47:44.086178200Z,main,draw,draw.ran,987d9.t07.122,#89 987d9.t07.122
+29185,6116872800,2026-12-22T09:47:44.103707600Z,main,draw,draw.ran,987d9.t07.124,#90 987d9.t07.123
+29297,6134113900,2026-12-22T09:47:44.121235300Z,main,draw,draw.ran,987d9.t07.126,#91 987d9.t07.125
+29366,6151672600,2026-12-22T09:47:44.138419800Z,main,draw,draw.ran,987d9.t07.127,#92 987d9.c16.f
+29376,6160090400,2026-12-22T09:47:44.147728500Z,vexelray-automation-1,app,agent.command,987d9.c16.10,#1 settle
+29422,6167136200,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,chain dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.c16.f,begins 5 987d9.r05.1
+29427,6167343100,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,send,987d9.r05.1,atchung.waits dev.vexelray.demo.calculator.ExplorerTools from dev.vexelray.demo.calculator.ExplorerTools 2
+29430,6167419100,2026-12-22T09:47:44.154616500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,4.5us
+29432,6167471000,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,receive,987d9.r05.1,atchung.waits dev.vexelray.demo.calculator.ExplorerTools to dev.vexelray.demo.calculator.ExplorerTools 2
+29433,6167506100,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,send,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting from dev.vexelray.demo.calculator.ExplorerTools 3
+29434,6167526000,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,receive,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting to dev.vexelray.demo.calculator.ExplorerTools 3
+29435,6167547600,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,chain dev.vexelray.demo.calculator.ExplorerTools.resetting steps,987d9.r05.1,ask#1 6
+29436,6167558000,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,send,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting from dev.vexelray.demo.calculator.ExplorerTools 4
+29437,6167571800,2026-12-22T09:47:44.154616500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,1.2us
+29438,6167589100,2026-12-22T09:47:44.154616500Z,vexel-logic,bus,receive,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting to dev.vexelray.demo.calculator.ExplorerTools 4
+29463,6168266900,2026-12-22T09:47:44.155620Z,vexel-logic,bus,send,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.reset from dev.vexelray.demo.calculator.ExplorerTools 5
+29505,6170128200,2026-12-22T09:47:44.156620100Z,main,draw,draw.ran,987d9.t07.129,#93 987d9.c16.f
+29506,6170551400,2026-12-22T09:47:44.158129500Z,vexel-logic,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,19.3us
+29509,6170627000,2026-12-22T09:47:44.158129500Z,vexel-logic,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.reset depth,987d9.r05.1,1
+29532,6173652400,2026-12-22T09:47:44.161140900Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+29642,6187184600,2026-12-22T09:47:44.173882500Z,main,draw,draw.ran,987d9.t07.12c,#94
+29655,6201636300,2026-12-22T09:47:44.189040Z,shred-2,time,gate.woke,987d9.r05.1,
+29656,6202074000,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+29657,6202093300,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,22.5us
+29658,6202104700,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+29659,6202108000,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.2us
+29660,6202111800,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+29661,6202114700,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.7us
+29662,6202159900,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+29663,6202162600,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.2us
+29664,6202175900,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29665,6202179700,2026-12-22T09:47:44.189040Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.0us
+29666,6202200500,2026-12-22T09:47:44.189040Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+29695,6202511000,2026-12-22T09:47:44.190045Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+29696,6202522600,2026-12-22T09:47:44.190045Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+29697,6202526700,2026-12-22T09:47:44.190045Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+29698,6202549000,2026-12-22T09:47:44.190045Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+29699,6202554400,2026-12-22T09:47:44.190045Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+29753,6204558900,2026-12-22T09:47:44.192053300Z,main,draw,draw.ran,987d9.t07.12e,#95 987d9.r05.1
+29766,6219974500,2026-12-22T09:47:44.207228600Z,shred-2,time,gate.woke,987d9.r05.1,
+29767,6220618600,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+29768,6220646300,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,34.2us
+29769,6220662800,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+29770,6220668800,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,7.4us
+29771,6220674300,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+29772,6220678500,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.3us
+29773,6220722700,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+29774,6220727400,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.1us
+29775,6220744300,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29776,6220749700,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.5us
+29777,6220814300,2026-12-22T09:47:44.207743300Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+29781,6220861400,2026-12-22T09:47:44.207743300Z,shred-2,time,gate.woke,987d9.r05.1,
+29782,6221286200,2026-12-22T09:47:44.207743300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29783,6221313100,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,35.0us
+29784,6221323700,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29785,6221328300,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.4us
+29786,6221333400,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29787,6221338600,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.5us
+29788,6221370500,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29789,6221375300,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.6us
+29790,6221384800,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29791,6221389000,2026-12-22T09:47:44.208997500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.7us
+29792,6221430400,2026-12-22T09:47:44.208997500Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+29821,6221884100,2026-12-22T09:47:44.208997500Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+29822,6221897500,2026-12-22T09:47:44.208997500Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+29823,6221902400,2026-12-22T09:47:44.208997500Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+29824,6221920600,2026-12-22T09:47:44.208997500Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+29825,6221927800,2026-12-22T09:47:44.208997500Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+29879,6223592900,2026-12-22T09:47:44.211002200Z,main,draw,draw.ran,987d9.t07.130,#96 987d9.r05.1
+29892,6238693400,2026-12-22T09:47:44.226009300Z,shred-2,time,gate.woke,987d9.r05.1,
+29893,6239301300,2026-12-22T09:47:44.226009300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+29894,6239312100,2026-12-22T09:47:44.226009300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,16.3us
+29895,6239327900,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+29896,6239335500,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.0us
+29897,6239342500,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+29898,6239348000,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.6us
+29899,6239372700,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+29900,6239377400,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.9us
+29901,6239392900,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+29902,6239397100,2026-12-22T09:47:44.227001500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.3us
+29903,6239428100,2026-12-22T09:47:44.227001500Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+29932,6239961800,2026-12-22T09:47:44.227001500Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+29933,6239977600,2026-12-22T09:47:44.227001500Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+29934,6239983500,2026-12-22T09:47:44.227001500Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+29935,6240012800,2026-12-22T09:47:44.227001500Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=33
+29936,6240019400,2026-12-22T09:47:44.227001500Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+29990,6241926900,2026-12-22T09:47:44.229001300Z,main,draw,draw.ran,987d9.t07.132,#97 987d9.r05.1
+30003,6257839000,2026-12-22T09:47:44.245001100Z,shred-2,time,gate.woke,987d9.r05.1,
+30004,6258462000,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30005,6258471300,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,15.8us
+30006,6258486600,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30007,6258491100,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.8us
+30008,6258498900,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30009,6258503100,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.3us
+30010,6258531000,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30011,6258537900,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.0us
+30012,6258559700,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30013,6258565200,2026-12-22T09:47:44.246001400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.6us
+30014,6258623000,2026-12-22T09:47:44.246001400Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30043,6259053500,2026-12-22T09:47:44.246001400Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30044,6259066600,2026-12-22T09:47:44.246001400Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30045,6259070100,2026-12-22T09:47:44.246001400Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30046,6259091800,2026-12-22T09:47:44.246001400Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30047,6259096900,2026-12-22T09:47:44.246001400Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30101,6260834900,2026-12-22T09:47:44.248002700Z,main,draw,draw.ran,987d9.t07.134,#98 987d9.r05.1
+30114,6275839000,2026-12-22T09:47:44.263007700Z,shred-2,time,gate.woke,987d9.r05.1,
+30115,6276508300,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30116,6276537000,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,34.9us
+30117,6276554100,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30118,6276560400,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,7.5us
+30119,6276566000,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30120,6276571200,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.4us
+30121,6276603300,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30122,6276608800,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.9us
+30123,6276628000,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30124,6276632400,2026-12-22T09:47:44.264009100Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.5us
+30125,6276668300,2026-12-22T09:47:44.264009100Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30154,6277185800,2026-12-22T09:47:44.264009100Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30155,6277199300,2026-12-22T09:47:44.264009100Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30156,6277203400,2026-12-22T09:47:44.264009100Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30157,6277229500,2026-12-22T09:47:44.264009100Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30158,6277234000,2026-12-22T09:47:44.264009100Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30212,6278801200,2026-12-22T09:47:44.266008100Z,main,draw,draw.ran,987d9.t07.136,#99 987d9.r05.1
+30225,6293923700,2026-12-22T09:47:44.281092300Z,shred-2,time,gate.woke,987d9.r05.1,
+30226,6294345400,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30227,6294356200,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,13.0us
+30228,6294370200,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30229,6294373400,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.4us
+30230,6294377400,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30231,6294380900,2026-12-22T09:47:44.281092300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.8us
+30232,6294415200,2026-12-22T09:47:44.282086900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30233,6294418400,2026-12-22T09:47:44.282086900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.7us
+30234,6294432700,2026-12-22T09:47:44.282086900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30235,6294435300,2026-12-22T09:47:44.282086900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.7us
+30236,6294465000,2026-12-22T09:47:44.282086900Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30264,6294816700,2026-12-22T09:47:44.282086900Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30265,6294828200,2026-12-22T09:47:44.282086900Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30266,6294831600,2026-12-22T09:47:44.282086900Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30267,6294861800,2026-12-22T09:47:44.282086900Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30268,6294866900,2026-12-22T09:47:44.282086900Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30323,6296542200,2026-12-22T09:47:44.284092400Z,main,draw,draw.ran,987d9.t07.138,#100 987d9.r05.1
+30336,6312503400,2026-12-22T09:47:44.299865700Z,shred-2,time,gate.woke,987d9.r05.1,
+30337,6313602900,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30338,6313619500,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,24.6us
+30339,6313637300,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30340,6313641900,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.1us
+30341,6313647300,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30342,6313651400,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.3us
+30343,6313684600,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30344,6313689400,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.1us
+30345,6313705000,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30346,6313709200,2026-12-22T09:47:44.300866500Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.3us
+30347,6313746900,2026-12-22T09:47:44.300866500Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30375,6314570100,2026-12-22T09:47:44.301865900Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30376,6314593000,2026-12-22T09:47:44.301865900Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30377,6314603400,2026-12-22T09:47:44.301865900Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30378,6314637800,2026-12-22T09:47:44.301865900Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30379,6314648900,2026-12-22T09:47:44.301865900Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30395,6315953800,2026-12-22T09:47:44.302865700Z,main,draw,draw.ran,987d9.t07.139,#101 987d9.r05.1
+30408,6328737200,2026-12-22T09:47:44.315947700Z,shred-2,time,gate.woke,987d9.r05.1,
+30409,6329429500,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30410,6329442300,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,19.4us
+30411,6329459300,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30412,6329464000,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.1us
+30413,6329469700,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30414,6329474100,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.5us
+30415,6329510600,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30416,6329516100,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.9us
+30417,6329534400,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30418,6329538800,2026-12-22T09:47:44.316945Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.6us
+30419,6329575700,2026-12-22T09:47:44.316945Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30447,6330211000,2026-12-22T09:47:44.316945Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30448,6330228200,2026-12-22T09:47:44.316945Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30449,6330235700,2026-12-22T09:47:44.316945Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30450,6330264500,2026-12-22T09:47:44.317946700Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30451,6330270900,2026-12-22T09:47:44.317946700Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30506,6332332000,2026-12-22T09:47:44.319949Z,main,draw,draw.ran,987d9.t07.13b,#102 987d9.r05.1
+30519,6348114300,2026-12-22T09:47:44.335457400Z,shred-2,time,gate.woke,987d9.r05.1,
+30520,6348634000,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30521,6348652600,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,25.8us
+30522,6348667000,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30523,6348671000,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.4us
+30524,6348675800,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30525,6348678400,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.7us
+30526,6348696900,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30527,6348699600,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.8us
+30528,6348712100,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30529,6348714900,2026-12-22T09:47:44.335457400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.7us
+30530,6348748600,2026-12-22T09:47:44.335457400Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30534,6348794200,2026-12-22T09:47:44.336457200Z,shred-2,time,gate.woke,987d9.r05.1,
+30535,6348986100,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30536,6348990400,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,8.9us
+30537,6348995800,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30538,6348999000,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.7us
+30539,6349002300,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30540,6349005000,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.8us
+30541,6349015600,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30542,6349018300,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.8us
+30543,6349023900,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30544,6349026700,2026-12-22T09:47:44.336457200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.2us
+30545,6349036800,2026-12-22T09:47:44.336457200Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30573,6349499200,2026-12-22T09:47:44.336457200Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30574,6349520100,2026-12-22T09:47:44.336457200Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30575,6349527800,2026-12-22T09:47:44.336457200Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30576,6349561100,2026-12-22T09:47:44.336457200Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30577,6349569600,2026-12-22T09:47:44.336457200Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30593,6350871800,2026-12-22T09:47:44.338458100Z,main,draw,draw.ran,987d9.t07.13c,#103 987d9.r05.1
+30606,6364626300,2026-12-22T09:47:44.351965300Z,shred-2,time,gate.woke,987d9.r05.1,
+30607,6365136300,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30608,6365145800,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,13.8us
+30609,6365159500,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30610,6365164100,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.6us
+30611,6365169200,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30612,6365173400,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.2us
+30613,6365196600,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30614,6365201600,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.2us
+30615,6365215000,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30616,6365219300,2026-12-22T09:47:44.351965300Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.4us
+30617,6365243700,2026-12-22T09:47:44.351965300Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30645,6365745000,2026-12-22T09:47:44.352967800Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30646,6365762100,2026-12-22T09:47:44.352967800Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30647,6365768200,2026-12-22T09:47:44.352967800Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30648,6365795000,2026-12-22T09:47:44.352967800Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30649,6365800900,2026-12-22T09:47:44.352967800Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30704,6367513600,2026-12-22T09:47:44.354967Z,main,draw,draw.ran,987d9.t07.13e,#104 987d9.r05.1
+30717,6382798900,2026-12-22T09:47:44.369967400Z,shred-2,time,gate.woke,987d9.r05.1,
+30718,6383481900,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30719,6383499300,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,24.4us
+30720,6383520000,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30721,6383523600,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.4us
+30722,6383527800,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30723,6383530600,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,2.9us
+30724,6383563700,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30725,6383566500,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.2us
+30726,6383587600,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30727,6383590300,2026-12-22T09:47:44.370966400Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,3.2us
+30728,6383627800,2026-12-22T09:47:44.370966400Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30756,6384172000,2026-12-22T09:47:44.370966400Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30757,6384184200,2026-12-22T09:47:44.370966400Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30758,6384187800,2026-12-22T09:47:44.370966400Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30759,6384210700,2026-12-22T09:47:44.370966400Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=35
+30760,6384214700,2026-12-22T09:47:44.370966400Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30815,6385871700,2026-12-22T09:47:44.372967800Z,main,draw,draw.ran,987d9.t07.140,#105 987d9.r05.1
+30828,6400660500,2026-12-22T09:47:44.387967600Z,shred-2,time,gate.woke,987d9.r05.1,
+30829,6401403100,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30830,6401423700,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,27.5us
+30831,6401451200,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30832,6401457900,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,8.3us
+30833,6401467400,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30834,6401473800,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.4us
+30835,6401552700,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30836,6401562400,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,11.6us
+30837,6401583200,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30838,6401590600,2026-12-22T09:47:44.388966200Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,7.5us
+30839,6401642200,2026-12-22T09:47:44.388966200Z,shred-2,time,gate.open,987d9.r05.1,-> kron-kernel
+30867,6402126800,2026-12-22T09:47:44.388966200Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+30868,6402142200,2026-12-22T09:47:44.388966200Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+30869,6402146000,2026-12-22T09:47:44.388966200Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+30870,6402167900,2026-12-22T09:47:44.388966200Z,main,layout,mutation layout,987d9.r05.1,SetText node=82 chars=27
+30871,6402172100,2026-12-22T09:47:44.388966200Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+30926,6403794500,2026-12-22T09:47:44.390966700Z,main,draw,draw.ran,987d9.t07.142,#106 987d9.r05.1
+30939,6419556300,2026-12-22T09:47:44.406964700Z,shred-2,time,gate.woke,987d9.r05.1,
+30940,6420107400,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,1
+30941,6420119600,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,16.2us
+30942,6420133400,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,2
+30943,6420138100,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,5.6us
+30944,6420143100,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,3
+30945,6420147300,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.1us
+30946,6420166900,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,4
+30947,6420173000,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.2us
+30948,6420186300,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30949,6420190500,2026-12-22T09:47:44.406964700Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.3us
+30950,6420549600,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30951,6420559700,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,16.7us
+30952,6420568500,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30953,6420572600,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.7us
+30954,6420577600,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30955,6420581600,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,4.2us
+30956,6420645300,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30957,6420653000,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,9.4us
+30958,6420664100,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations depth,987d9.r05.1,5
+30959,6420668700,2026-12-22T09:47:44.407965900Z,shred-2,bus,vexelray.gui.plot.mutations,987d9.r05.1,6.4us
+30960,6420783400,2026-12-22T09:47:44.407965900Z,shred-2,bus,wake,987d9.r05.1,message on logic
+30961,6420799800,2026-12-22T09:47:44.407965900Z,shred-2,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.answered,987d9.r05.1,36.0us
+30967,6420931700,2026-12-22T09:47:44.407965900Z,vexel-logic,bus,receive,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.answered to dev.vexelray.demo.calculator.ExplorerTools 0
+30974,6421134100,2026-12-22T09:47:44.407965900Z,vexel-logic,bus,chain dev.vexelray.demo.calculator.ExplorerTools.resetting steps,987d9.r05.1,ends 6
+30975,6421164700,2026-12-22T09:47:44.407965900Z,vexel-logic,bus,send,987d9.r05.1,atchung.waits dev.vexelray.demo.calculator.ExplorerTools from dev.vexelray.demo.calculator.ExplorerTools 1
+30987,6421452300,2026-12-22T09:47:44.408966100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,53.4us
+30990,6421494900,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,receive,987d9.r05.1,atchung.waits dev.vexelray.demo.calculator.ExplorerTools to dev.vexelray.demo.calculator.ExplorerTools 1
+30992,6421528800,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,chain dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,finished 5
+30993,6421540700,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,send,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting from dev.vexelray.demo.calculator.ExplorerTools 2
+30995,6421553100,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,receive,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting to dev.vexelray.demo.calculator.ExplorerTools 2
+30999,6421600100,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,send,987d9.r05.1,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.ended from dev.vexelray.demo.calculator.ExplorerTools 3
+31000,6421615700,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,chain dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,ends 5
+31001,6421629200,2026-12-22T09:47:44.408966100Z,vexel-logic,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.resetting,987d9.r05.1,6.0us
+31002,6421633800,2026-12-22T09:47:44.408966100Z,main,layout,mutation draw,987d9.r05.1,SetProp node=74 PICTURE
+31003,6421641300,2026-12-22T09:47:44.408966100Z,vexel-logic,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.resetting.ended,987d9.r05.1,1
+31005,6421653000,2026-12-22T09:47:44.408966100Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=80 chars=0
+31006,6421668700,2026-12-22T09:47:44.408966100Z,main,layout,mutation unchanged,987d9.r05.1,SetProp node=74 OVERLAY=null
+31009,6421696400,2026-12-22T09:47:44.408966100Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=82 chars=27
+31011,6421707700,2026-12-22T09:47:44.408966100Z,main,layout,mutation unchanged,987d9.r05.1,SetText node=81 chars=22
+31025,6422597700,2026-12-22T09:47:44.409967200Z,main,draw,draw.ran,987d9.t07.143,#107 987d9.r05.1
+31151,6437199700,2026-12-22T09:47:44.423966300Z,main,draw,draw.ran,987d9.t07.146,#108
+31238,6454304700,2026-12-22T09:47:44.441966800Z,main,draw,draw.ran,987d9.t07.148,#109
+31286,6472789600,2026-12-22T09:47:44.459970900Z,main,draw,draw.ran,987d9.t07.149,#110
+31373,6488750900,2026-12-22T09:47:44.475477200Z,main,draw,draw.ran,987d9.t07.14b,#111
+31461,6506872300,2026-12-22T09:47:44.493645300Z,main,draw,draw.ran,987d9.t07.14d,#112
+31548,6523978400,2026-12-22T09:47:44.510665Z,main,draw,draw.ran,987d9.t07.14f,#113
+31636,6578852200,2026-12-22T09:47:44.566216400Z,main,draw,draw.ran,987d9.t07.151,#114
+31679,6595956000,2026-12-22T09:47:44.583407800Z,vexelray-automation-1,app,agent.command,987d9.c16.11,#1 click explorer.help
+31780,6629933200,2026-12-22T09:47:44.616751600Z,main,draw,draw.ran,987d9.t07.154,#115 987d9.t07.154
+31880,6646635700,2026-12-22T09:47:44.633772Z,main,draw,draw.ran,987d9.t07.156,#116 987d9.t07.155
+31989,6664247500,2026-12-22T09:47:44.651179300Z,main,draw,draw.ran,987d9.t07.158,#117 987d9.c16.11
+31990,6664549100,2026-12-22T09:47:44.652180100Z,vexelray-automation-1,app,agent.command,987d9.c16.12,#1 settle
+32088,6681390700,2026-12-22T09:47:44.668551300Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.c16.11,begins 7 987d9.r06.1
+32092,6681456200,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,atchung.waits widgets from widgets 2
+32093,6681465000,2026-12-22T09:47:44.668551300Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,1.3us
+32094,6681471200,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,atchung.waits widgets to widgets 2
+32095,6681484000,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping from widgets 3
+32096,6681490700,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping to widgets 3
+32097,6681499300,2026-12-22T09:47:44.668551300Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.helping steps,987d9.r06.1,tell#1 8
+32098,6681508100,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping from widgets 4
+32099,6681511800,2026-12-22T09:47:44.668551300Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,100ns
+32100,6681517000,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping to widgets 4
+32101,6681522900,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping.help from widgets 5
+32102,6681528900,2026-12-22T09:47:44.668551300Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.helping steps,987d9.r06.1,ends 8
+32103,6681532700,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,atchung.waits widgets from widgets 5
+32104,6681536100,2026-12-22T09:47:44.668551300Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,100ns
+32105,6681542300,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping.help to widgets dev.vexelray.demo.calculator.Screen#dev.vexelray.demo.calculator.ExplorerTools.helping.help 5
+32106,6681566100,2026-12-22T09:47:44.668551300Z,main,bus,vexelray.gui.plot.focus,987d9.r06.1,1
+32107,6681569000,2026-12-22T09:47:44.668551300Z,main,bus,vexelray.gui.plot.focus,987d9.r06.1,1
+32108,6681574200,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,atchung.waits widgets to widgets 5
+32109,6681588800,2026-12-22T09:47:44.668551300Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,finished 7
+32110,6681592400,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping from widgets 6
+32111,6681597700,2026-12-22T09:47:44.668551300Z,main,bus,receive,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping to widgets 6
+32112,6681617000,2026-12-22T09:47:44.668551300Z,main,bus,send,987d9.r06.1,flow.dev.vexelray.demo.calculator.ExplorerTools.helping.ended from widgets 7
+32113,6681621600,2026-12-22T09:47:44.668551300Z,main,bus,chain dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,ends 7
+32114,6681628600,2026-12-22T09:47:44.668551300Z,main,state,ledger flow.dev.vexelray.demo.calculator.ExplorerTools.helping,987d9.r06.1,2.0us
+32115,6681634400,2026-12-22T09:47:44.668551300Z,main,bus,flow.dev.vexelray.demo.calculator.ExplorerTools.helping.ended,987d9.r06.1,1
+32143,6682532500,2026-12-22T09:47:44.669552300Z,main,draw,draw.ran,987d9.t07.15a,#118 987d9.c16.11
+32230,6700051400,2026-12-22T09:47:44.687551200Z,main,draw,draw.ran,987d9.t07.15c,#119
+32278,6717445500,2026-12-22T09:47:44.704552800Z,main,draw,draw.ran,987d9.t07.15d,#120
+32326,6734216500,2026-12-22T09:47:44.721547Z,main,draw,draw.ran,987d9.t07.15e,#121
+32413,6751356500,2026-12-22T09:47:44.738552600Z,main,draw,draw.ran,987d9.t07.160,#122
+32461,6768414800,2026-12-22T09:47:44.755471100Z,main,draw,draw.ran,987d9.t07.161,#123
+32548,6785098200,2026-12-22T09:47:44.772495800Z,main,draw,draw.ran,987d9.t07.163,#124
+32632,6802150400,2026-12-22T09:47:44.788888700Z,main,draw,draw.ran,987d9.t07.165,#125

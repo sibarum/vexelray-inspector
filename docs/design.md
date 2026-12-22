@@ -69,7 +69,8 @@ The first panels:
 | **Timeline** | One lane per clock, the cursor on it, the live edge at the right. **Input**: each event taken, injected input (automation) told apart. **Main thread**: each pass, its waits, and what woke it. **Logic**: each tick, its rounds and deliveries, and any tick over its deadline (still the 8 ms placeholder, ROADMAP phase 4). **Declared lanes**: their work within each tick. **Drawing**: each draw, and each draw **held for the ceiling** or **held for the GPU**. **GPU**: what the presenter waited on. **Jobs**: each request to its reply |
 | **Readouts** | Draws a second against the ceiling and the display's refresh; ticks a second, tick time p50 and p95; draws held, by reason; rows lost |
 | **Graph** | The declared parts and topics (section 4) |
-| **Flows** | Every topic between two parts: written, delivered, rate, total |
+| **Interactions** | One line per run of a flow, newest first: what set it off, its steps, how long it took, what it ended with, the draws that showed it. The one the cursor is on has its steps under the list. Beside it, everything outside a flow, one line a source, or a thread when its rows are in no cause (vexelray-framework's `docs/plans/flows-first.md` section 3) |
+| **Topics** | Every topic between two parts: written, delivered, rate, total. It was called Flows until 2026-12-22, when a flow came to mean an interaction |
 | **Threads** | The ledger per clock (section 5): each clock's turn the cursor is in, cut into working, waiting, resting and unaccounted, with recording on its own (R5) |
 | **Rows** | The raw rows around the cursor, the cursor's row selected (R4) |
 | **Run** | What is inspected and from where (attached, launched, replayed), the logic mode, the GPU, the build |
@@ -97,7 +98,7 @@ everything, so the graph is **drawn from the declaration and lit by the traffic*
 - **An arrow exists because it is declared**, before any message crosses it, dim until one does. An arrow that never
   lights in a run is worth knowing too.
 - **A state topic says its last value and two counts, written and delivered**; an edge topic, where every message is
-  delivered, one count. A view that writes a state topic 200 times in a tick and is heard once shows it. The flows
+  delivered, one count. A view that writes a state topic 200 times in a tick and is heard once shows it. The topics
   panel has the same two columns.
 - **Senders and receivers are exact.** No thread table and no stand-in: the payload's type names the topic, and the
   declaration names both ends.
@@ -561,7 +562,7 @@ Each step ends with something to watch or something an agent can ask, and lands 
   input too (held by `BenchTest`), and the next run showed the clicks. Also found: the Drawing lane is every window's
   draws together, so W1's windows cannot be told apart.
   **R1 done 2026-11-02.** Its retrospective is `docs/retrospective.md`'s first section.
-- **R2, the declared graph.** Bus graph version 2 upstream; the graph and flows panels from the declaration, written
+- **R2, the declared graph.** Bus graph version 2 upstream; the graph and topics panels from the declaration, written
   and delivered.
   **Built 2026-11-02, in four slices.** *Upstream:* the processor writes bus graph version 2 ([bus-graph.md](bus-graph.md)):
   a part line per component, view, job, source, destination and sender with its real lane and whether it takes the
@@ -594,9 +595,9 @@ Each step ends with something to watch or something an agent can ask, and lands 
   takes a draw's. Ticks on `main` are not read, since the logic's and the widgets' both number themselves there
   (FN-16). *Marked:* the bench says `Traced`, a state topic, from the same hops as the Path, read once a say: the
   cause, the passes, ticks and draws it went through, the topics it crossed; the lanes draw those events over theirs,
-  the graph its arrows, named though faint, the flows table its topics' names, all in the theme's success colour,
+  the graph its arrows, named though faint, the topics table its topics' names, all in the theme's success colour,
   apart from the accent everything else is drawn in. The details panel keeps a height of its own and scrolls, so a
-  path of thirty hops leaves the graph and flows in view.
+  path of thirty hops leaves the graph and topics in view.
   **Inspected 2026-11-02**, W2 regenerated from vexelray-framework's HEAD into this repository's `target/` (another
   session had cleaned the framework's own) and launched by `--launch`, driven by its buttons: the last of three
   counts said, after the pointer's travel, *published Button.Pressed on main → reached Button.Pressed at
@@ -689,7 +690,7 @@ Each step ends with something to watch or something an agent can ask, and lands 
   `timer` row naming its topic as it fires (vexelray-framework `0cbb1f4`; `-core`'s `Timer` imports `sibarum.probe`,
   which `atchung-core` brings). Here (`448ead2`): a **Jobs** lane under GPU, a job's run a mark named for it; the jobs
   line, the job the cursor is in, working for its zone and resting until the next, by rule as drawing's is; a timer a
-  moment on the Input lane; and what reaches a job counted in the flows table, in a run whose jobs write rows. FN-15
+  moment on the Input lane; and what reaches a job counted in the topics table, in a run whose jobs write rows. FN-15
   is fixed for jobs. *Seen:* W2 in both modes, the logic line resting 292.00 of a 292.43 ms tick, its one wake run in
   0.07 ms, and under `--logic=main` its ticks numbered on the Logic lane; an Inspector watched by another, `ListRuns`
   on the Jobs lane every 2 s with its timer on Input, the jobs line 3.06 ms working and 1,997.99 ms resting, FindRuns

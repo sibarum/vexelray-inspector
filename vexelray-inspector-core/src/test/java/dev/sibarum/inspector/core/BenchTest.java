@@ -11,8 +11,8 @@ import dev.sibarum.inspector.core.Messages.Detached;
 import dev.sibarum.inspector.core.Messages.Details;
 import dev.sibarum.inspector.core.Messages.Event;
 import dev.sibarum.inspector.core.Messages.Field;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Follow;
 import dev.sibarum.inspector.core.Messages.GoTo;
 import dev.sibarum.inspector.core.Messages.Lane;
@@ -21,6 +21,8 @@ import dev.sibarum.inspector.core.Messages.Leave;
 import dev.sibarum.inspector.core.Messages.Pause;
 import dev.sibarum.inspector.core.Messages.Paused;
 import dev.sibarum.inspector.core.Messages.Row;
+import dev.sibarum.inspector.core.Messages.GoToRow;
+import dev.sibarum.inspector.core.Messages.InteractionsAt;
 import dev.sibarum.inspector.core.Messages.LedgerAt;
 import dev.sibarum.inspector.core.Messages.RowsAround;
 import dev.sibarum.inspector.core.Messages.Rows;
@@ -97,8 +99,8 @@ class BenchTest {
         Inbox heard = tick.inbox("heard");
         for (Topic<?> t : List.of(Messages.FIND_RUNS_TOPIC, Messages.ATTACH_TOPIC, Messages.DETACH_TOPIC,
                 Messages.TIMELINE_TOPIC, Messages.READOUTS_TOPIC, Messages.DETAILS_TOPIC, Messages.RUN_PANEL_TOPIC,
-                Messages.REPLAY_TOPIC, Messages.LAUNCH_CHILD_TOPIC, Messages.FLOWS_TOPIC, Messages.ROWS_AROUND_TOPIC,
-                Messages.LEDGER_TOPIC, Messages.PAUSED_TOPIC, Messages.EVENT_SLICE_TOPIC)) {
+                Messages.REPLAY_TOPIC, Messages.LAUNCH_CHILD_TOPIC, Messages.TOPICS_AT_TOPIC, Messages.ROWS_AROUND_TOPIC,
+                Messages.LEDGER_TOPIC, Messages.INTERACTIONS_AT_TOPIC, Messages.PAUSED_TOPIC, Messages.EVENT_SLICE_TOPIC)) {
             listen(heard, t);
         }
     }
@@ -272,7 +274,62 @@ class BenchTest {
     }
 
     @Test
-    void theFlowsAreSaidWithTheTimelineAsOfTheCursor() {
+    void theInteractionsAreShownWholeAsTheLanesAreAndTheOneTheCursorIsOnIsOpen() {
+        tell(Messages.RUNS_TOPIC, new Runs(List.of(ONE), ""));
+        long at = 2_000 * MS;
+        List<Row> rows = new ArrayList<>();
+        for (int i = 1; i <= 3; i++) {
+            long from = at + i * 100 * MS;
+            String run = "a.r01." + i;
+            rows.add(new Row(i * 3, from, 0L, 3L, "main", "bus", "chain app.F.go", "begins " + i + " " + run, "a.i08." + i));
+            rows.add(new Row(i * 3 + 1, from + MS, 0L, 3L, "main", "bus", "chain app.F.go steps", "tell#1 " + i, run));
+            rows.add(new Row(i * 3 + 2, from + 2 * MS, 0L, 3L, "main", "bus", "chain app.F.go", "ends " + i, run));
+        }
+        tell(Messages.ROWS_TOPIC, new Rows(ONE.name(), 0, 0, rows));
+        InteractionsAt following = took(InteractionsAt.class).getLast();
+        assertEquals(List.of("a.r01.3", "a.r01.2", "a.r01.1"), causes(following), "newest first");
+        assertTrue(following.shown().stream().noneMatch(s -> s.open() || s.later()));
+
+        // A click on the first, which goes to its first row: it opens, and those after it stay, marked later.
+        tell(Messages.GO_TO_ROW_TOPIC, new GoToRow(following.shown().getLast().run().first()));
+        InteractionsAt paused = took(InteractionsAt.class).getLast();
+        assertEquals(causes(following), causes(paused));
+        assertEquals(List.of(false, false, true), paused.shown().stream().map(Messages.Shown::open).toList());
+        assertEquals(List.of(true, true, false), paused.shown().stream().map(Messages.Shown::later).toList());
+        assertEquals(2 * MS, paused.shown().getLast().run().endedNanos() - (at + 100 * MS), "whole, though it ends after");
+    }
+
+    @Test
+    void aClickOnAnyInteractionOfAPageLeavesThePageAsItIs() {
+        tell(Messages.RUNS_TOPIC, new Runs(List.of(ONE), ""));
+        long at = 2_000 * MS;
+        List<Row> rows = new ArrayList<>();
+        for (int i = 1; i <= 2 * InteractionsAt.SHOWN + 3; i++) {
+            rows.add(new Row(2 * i, at + i * 10 * MS, 0L, 3L, "main", "bus", "chain app.F.go",
+                    "begins " + i + " a.r01." + Integer.toHexString(i), ""));
+            rows.add(new Row(2 * i + 1, at + i * 10 * MS + MS, 0L, 3L, "main", "bus", "chain app.F.go steps", "tell#1 " + i,
+                    "a.r01." + Integer.toHexString(i)));
+        }
+        tell(Messages.ROWS_TOPIC, new Rows(ONE.name(), 0, 0, rows));
+        InteractionsAt newest = took(InteractionsAt.class).getLast();
+        for (Messages.Shown s : newest.shown()) {
+            tell(Messages.GO_TO_ROW_TOPIC, new GoToRow(s.run().first()));
+            InteractionsAt clicked = took(InteractionsAt.class).getLast();
+            assertEquals(causes(newest), causes(clicked));
+            assertEquals(List.of(s.run().cause()), clicked.shown().stream().filter(Messages.Shown::open)
+                    .map(o -> o.run().cause()).toList());
+        }
+        // Further back than the page: the page it is on, whole.
+        tell(Messages.GO_TO_ROW_TOPIC, new GoToRow(rows.get(1)));
+        assertEquals(List.of("a.r01.3", "a.r01.2", "a.r01.1"), causes(took(InteractionsAt.class).getLast()));
+    }
+
+    private static List<String> causes(InteractionsAt at) {
+        return at.shown().stream().map(s -> s.run().cause()).toList();
+    }
+
+    @Test
+    void theTopicsAreSaidWithTheTimelineAsOfTheCursor() {
         tell(Messages.RUNS_TOPIC, new Runs(List.of(ONE), ""));
         long at = 2_000 * MS;
         String m = "dev.sibarum.inspector.core.Messages.";
@@ -283,18 +340,18 @@ class BenchTest {
                 new Row(1, at, 0L, 3L, "vexel-logic", "bus", "send", m + "Timeline from dev.example.Bench 1", ""),
                 new Row(2, at + 400 * MS, 0L, 3L, "vexel-logic", "bus", "send", m + "Timeline from dev.example.Bench 1",
                         ""))));
-        Flows f = took(Flows.class).getLast();
+        TopicsAt f = took(TopicsAt.class).getLast();
         assertEquals(ONE.name(), f.run());
         assertEquals("", f.why());
         assertEquals(List.of(new Part("component", "dev.example.Bench", "logic", false)), f.parts());
-        assertEquals(2, f.flows().getFirst().written());
+        assertEquals(2, f.topics().getFirst().written());
 
         tell(Messages.PAUSE_TOPIC, new Pause(at + 200 * MS));
-        assertEquals(1, took(Flows.class).getLast().flows().getFirst().written(), "stopped before the second, as of the cursor");
+        assertEquals(1, took(TopicsAt.class).getLast().topics().getFirst().written(), "stopped before the second, as of the cursor");
     }
 
     @Test
-    void overAStretchSelectedTheFlowsAreWhatCrossedWithinItWhereverTheCursorGoes() {
+    void overAStretchSelectedTheTopicsAreWhatCrossedWithinItWhereverTheCursorGoes() {
         tell(Messages.RUNS_TOPIC, new Runs(List.of(ONE), ""));
         long at = 2_000 * MS;
         String m = "dev.sibarum.inspector.core.Messages.";
@@ -309,19 +366,19 @@ class BenchTest {
         sent.clear();
 
         tell(Messages.SELECT_RANGE_TOPIC, new SelectRange(at + 1_050 * MS, at + 2_050 * MS));
-        Flows f = took(Flows.class).getLast();
+        TopicsAt f = took(TopicsAt.class).getLast();
         assertEquals(Optional.of(new Range(at + 1_050 * MS, at + 2_050 * MS)), f.selected());
-        assertEquals(10, f.flows().getFirst().written(), "the ten sends from 1.1 s to 2.0 s, and none before");
-        assertEquals(10.0, f.flows().getFirst().perSecond(), 1e-9, "ten over its second");
+        assertEquals(10, f.topics().getFirst().written(), "the ten sends from 1.1 s to 2.0 s, and none before");
+        assertEquals(10.0, f.topics().getFirst().perSecond(), 1e-9, "ten over its second");
 
         tell(Messages.STEP_TOPIC, new Step(-500 * MS, 0L));
-        assertEquals(10, took(Flows.class).getLast().flows().getFirst().written(),
+        assertEquals(10, took(TopicsAt.class).getLast().topics().getFirst().written(),
                 "the cursor moved inside it: still what crossed within the stretch");
 
         tell(Messages.CLEAR_RANGE_TOPIC, new ClearRange());
-        Flows cleared = took(Flows.class).getLast();
+        TopicsAt cleared = took(TopicsAt.class).getLast();
         assertEquals(Optional.empty(), cleared.selected());
-        assertEquals(16, cleared.flows().getFirst().written(), "Escape: from the first row to the cursor, at 1.55 s");
+        assertEquals(16, cleared.topics().getFirst().written(), "Escape: from the first row to the cursor, at 1.55 s");
     }
 
     @Test
@@ -330,9 +387,9 @@ class BenchTest {
         tell(WindowOpened.TOPIC, new WindowOpened("main"));
         tell(Messages.ROWS_TOPIC, new Rows("replay:run.csv", 0, 0, List.of(new Row(1, 100 * MS, 0L, 3L,
                 "vexel-logic", "bus", "send", "dev.example.Shown from dev.example.Bench 1", ""))));
-        Flows f = took(Flows.class).getLast();
+        TopicsAt f = took(TopicsAt.class).getLast();
         assertEquals("a recording declares no bus graph: the topics its rows counted", f.why());
-        assertEquals(List.of("dev.example.Shown"), f.flows().stream().map(Flow::topic).toList());
+        assertEquals(List.of("dev.example.Shown"), f.topics().stream().map(TopicCounts::topic).toList());
     }
 
     @Test
@@ -1253,7 +1310,7 @@ class BenchTest {
         assertEquals(List.of(new Messages.Crossed(pressed, ""),
                 new Messages.Crossed(pressed, "dev.example.Counter"),
                 new Messages.Crossed("dev.example.Counted", "")), traced.crossed(),
-                "each write and each delivery, a receiver as the flows name it");
+                "each write and each delivery, a receiver as the topics name it");
         assertTrue(traced.has(Model.LOGIC, tick), "the tick by its number, though it runs in no cause of the click's");
         assertTrue(traced.has(Model.DRAWING, draw), "and the draw");
         assertTrue(traced.has(Model.MESSAGES, clicked));
@@ -1354,6 +1411,7 @@ class BenchTest {
     void aCauseIsSaidByWhatTheRunCalledIt() {
         Map<String, String> names = Map.of("c11", "automation.command", "c11.2", "key SPACE", "i04", "input.key");
         assertEquals("automation command \"key SPACE\"   (76673.c11.2)", Model.causeOf("76673.c11.2", names));
+        assertEquals("Tools.zoom, run 10   (76673.r02.a)", Model.causeOf("76673.r02.a", Map.of("r02", "chain app.Tools.zoom")));
         assertEquals("input input.key, firing 5   (76673.i04.5)", Model.causeOf("76673.i04.5", names));
         assertEquals("timer not named by the run, firing 1   (76673.t09.1)", Model.causeOf("76673.t09.1", names));
         assertEquals("", Model.causeOf("", names));
@@ -1643,7 +1701,7 @@ class BenchTest {
                         "2,-4.000,0.004000,,7,vexel-logic,bus,tick,0.2ms,",
                         "4,0.000,0.008000,,7,main,frame,frame,9ms,"),
                 List.of(rowsOfFrame.split("\r\n")), "the frame's rows alone, in order of time");
-        for (String section : List.of("Frame", "Details", "Readouts", "Path", "Threads", "Flows",
+        for (String section : List.of("Frame", "Details", "Readouts", "Path", "Threads", "Topics",
                 "Rows around the cursor")) {
             assertTrue(w.text().contains("\r\n" + section + "\r\n") || w.text().startsWith(section + "\r\n"),
                     "a section for " + section);

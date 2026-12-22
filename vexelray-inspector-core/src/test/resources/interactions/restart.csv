@@ -1,0 +1,72 @@
+seq,t_mono_ns,t_wall,thread,lane,kind,cause,detail
+2,14972600,2026-12-22T09:48:54.292361500Z,main,app,cause.source,,i00 flow test clicks
+3,97347000,2026-12-22T09:48:54.374579200Z,main,app,cause.source,,r01 chain save
+7,103532800,2026-12-22T09:48:54.381033Z,main,bus,chain save,,begins 1 10d57.r01.1
+8,104318900,2026-12-22T09:48:54.382032200Z,main,bus,send,,flow.save from flow 1
+9,110604800,2026-12-22T09:48:54.388031700Z,main,state,ledger flow.save,,5.65ms
+10,111511700,2026-12-22T09:48:54.389032400Z,main,bus,receive,,flow.save to flow 1
+12,113018600,2026-12-22T09:48:54.390031800Z,main,state,ledger flow.save,10d57.r01.1,32.9us
+14,114006600,2026-12-22T09:48:54.391032200Z,main,bus,send,10d57.r01.1,flow.save from flow 3
+15,114366800,2026-12-22T09:48:54.392033500Z,main,bus,receive,10d57.r01.1,flow.save to flow 3
+16,114550400,2026-12-22T09:48:54.392033500Z,main,bus,chain save steps,10d57.r01.1,decide#1 2
+17,114703800,2026-12-22T09:48:54.392033500Z,main,bus,send,10d57.r01.1,flow.save from flow 4
+18,114915900,2026-12-22T09:48:54.392033500Z,main,state,ledger flow.save,10d57.r01.1,1.7us
+19,115087000,2026-12-22T09:48:54.392033500Z,main,bus,receive,10d57.r01.1,flow.save to flow 4
+20,115217300,2026-12-22T09:48:54.393032200Z,main,bus,chain save steps,10d57.r01.1,begin 2
+21,115300600,2026-12-22T09:48:54.393032200Z,main,bus,send,10d57.r01.1,test.doc from flow 5
+22,115790200,2026-12-22T09:48:54.393032200Z,main,state,ledger flow.save,10d57.r01.1,900ns
+23,115879200,2026-12-22T09:48:54.393032200Z,main,bus,receive,10d57.r01.1,test.doc to doc 5
+24,116082700,2026-12-22T09:48:54.394031700Z,main,bus,chain save steps,10d57.r01.1,work#3 2
+25,116260500,2026-12-22T09:48:54.394031700Z,main,bus,send,10d57.r01.1,flow.save from doc 6
+26,116750900,2026-12-22T09:48:54.394031700Z,main,state,ledger test.doc,10d57.r01.1,345.8us
+27,116923100,2026-12-22T09:48:54.394031700Z,main,bus,receive,10d57.r01.1,flow.save to flow 6
+28,117494700,2026-12-22T09:48:54.395033Z,main,bus,send,10d57.r01.1,flow.save.work#3 from flow 7
+29,118364200,2026-12-22T09:48:54.396031400Z,main,state,ledger flow.save,10d57.r01.1,25.5us
+37,126441600,2026-12-22T09:48:54.404031500Z,main,bus,send,,flow.save.cancel from flow 1
+38,126653600,2026-12-22T09:48:54.404031500Z,main,bus,chain save,,begins 3 10d57.r01.2
+39,126701700,2026-12-22T09:48:54.404031500Z,main,bus,send,,flow.save from flow 1
+40,126918000,2026-12-22T09:48:54.404031500Z,main,state,ledger flow.save,,64.7us
+41,126973800,2026-12-22T09:48:54.404031500Z,main,bus,receive,,flow.save.cancel to flow 1
+42,127184800,2026-12-22T09:48:54.405032400Z,main,bus,chain save,,heard 1 10d57.r01.1
+43,127641800,2026-12-22T09:48:54.405032400Z,main,bus,chain save,,finished 1
+44,127690900,2026-12-22T09:48:54.405032400Z,main,bus,send,,flow.save from flow 2
+45,127725700,2026-12-22T09:48:54.405032400Z,main,bus,receive,,flow.save to flow 1
+47,128226700,2026-12-22T09:48:54.405032400Z,main,state,ledger flow.save,10d57.r01.2,15.3us
+48,128367500,2026-12-22T09:48:54.406031300Z,main,bus,receive,,flow.save to flow 2
+49,129447400,2026-12-22T09:48:54.407032200Z,main,bus,send,10d57.r01.1,flow.save.ended from flow 3
+50,129840200,2026-12-22T09:48:54.407032200Z,main,bus,chain save,10d57.r01.1,ends 1
+51,130020000,2026-12-22T09:48:54.407032200Z,main,state,ledger flow.save,10d57.r01.1,18.5us
+53,130239900,2026-12-22T09:48:54.408031200Z,main,bus,send,10d57.r01.2,flow.save from flow 3
+54,130310200,2026-12-22T09:48:54.408031200Z,main,bus,receive,10d57.r01.2,flow.save to flow 3
+55,130390500,2026-12-22T09:48:54.408031200Z,main,bus,chain save steps,10d57.r01.2,decide#1 4
+56,130508400,2026-12-22T09:48:54.408031200Z,main,bus,send,10d57.r01.2,flow.save from flow 4
+57,131058300,2026-12-22T09:48:54.409031800Z,main,state,ledger flow.save,10d57.r01.2,384.7us
+58,131152400,2026-12-22T09:48:54.409031800Z,main,bus,receive,10d57.r01.2,flow.save to flow 4
+59,131223200,2026-12-22T09:48:54.409031800Z,main,bus,chain save steps,10d57.r01.2,begin 4
+60,131280100,2026-12-22T09:48:54.409031800Z,main,bus,send,10d57.r01.2,test.doc from flow 5
+61,131342100,2026-12-22T09:48:54.409031800Z,main,state,ledger flow.save,10d57.r01.2,900ns
+62,131402000,2026-12-22T09:48:54.409031800Z,main,bus,receive,10d57.r01.2,test.doc to doc 5
+63,131469500,2026-12-22T09:48:54.409031800Z,main,bus,chain save steps,10d57.r01.2,work#3 4
+64,131639000,2026-12-22T09:48:54.409031800Z,main,bus,send,10d57.r01.2,flow.save from doc 6
+65,131810800,2026-12-22T09:48:54.409031800Z,main,state,ledger test.doc,10d57.r01.2,20.9us
+66,131886300,2026-12-22T09:48:54.409031800Z,main,bus,receive,10d57.r01.2,flow.save to flow 6
+67,131951100,2026-12-22T09:48:54.409031800Z,main,bus,send,10d57.r01.2,flow.save.work#3 from flow 7
+68,132095000,2026-12-22T09:48:54.410031900Z,main,state,ledger flow.save,10d57.r01.2,12.4us
+73,134575500,2026-12-22T09:48:54.412031900Z,main,bus,flow.save.answered,10d57.r01.1,4.9us
+74,134756900,2026-12-22T09:48:54.412031900Z,main,bus,flow.save.answered,10d57.r01.2,1.9us
+75,134903500,2026-12-22T09:48:54.412031900Z,main,bus,receive,10d57.r01.1,flow.save.answered to flow 0
+76,135012100,2026-12-22T09:48:54.412031900Z,main,bus,chain save steps,10d57.r01.1,cut 2
+77,136180600,2026-12-22T09:48:54.414031900Z,main,state,ledger flow.save,10d57.r01.1,17.4us
+78,136285800,2026-12-22T09:48:54.414031900Z,main,bus,receive,10d57.r01.2,flow.save.answered to flow 0
+79,136446900,2026-12-22T09:48:54.414031900Z,main,bus,chain save steps,10d57.r01.2,markSaved 4
+80,136535600,2026-12-22T09:48:54.414031900Z,main,bus,send,10d57.r01.2,test.doc from flow 1
+81,136682300,2026-12-22T09:48:54.414031900Z,main,state,ledger flow.save,10d57.r01.2,14.7us
+82,136748900,2026-12-22T09:48:54.414031900Z,main,bus,receive,10d57.r01.2,test.doc to doc 1
+83,136911600,2026-12-22T09:48:54.414031900Z,main,bus,chain save steps,10d57.r01.2,ends 4
+85,137526800,2026-12-22T09:48:54.415033600Z,main,state,ledger test.doc,10d57.r01.2,15.5us
+87,137691100,2026-12-22T09:48:54.415033600Z,main,bus,chain save,10d57.r01.2,finished 3
+88,137741700,2026-12-22T09:48:54.415033600Z,main,bus,send,10d57.r01.2,flow.save from flow 3
+89,137793000,2026-12-22T09:48:54.415033600Z,main,bus,receive,10d57.r01.2,flow.save to flow 3
+90,138078100,2026-12-22T09:48:54.416033900Z,main,bus,send,10d57.r01.2,flow.save.ended from flow 4
+91,138162400,2026-12-22T09:48:54.416033900Z,main,bus,chain save,10d57.r01.2,ends 3
+92,138267800,2026-12-22T09:48:54.416033900Z,main,state,ledger flow.save,10d57.r01.2,16.1us

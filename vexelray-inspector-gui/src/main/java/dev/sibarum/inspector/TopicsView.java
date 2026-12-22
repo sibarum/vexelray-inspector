@@ -4,8 +4,8 @@ import dev.sibarum.inspector.Keys.PauseKey;
 import dev.sibarum.inspector.core.Messages.Paused;
 import dev.vexelray.gui.widget.Button;
 import sibarum.atchung.Sender;
-import dev.sibarum.inspector.core.Messages.Flow;
-import dev.sibarum.inspector.core.Messages.Flows;
+import dev.sibarum.inspector.core.Messages.TopicCounts;
+import dev.sibarum.inspector.core.Messages.TopicsAt;
 import dev.sibarum.inspector.core.Messages.Traced;
 import dev.vexelray.runtime.api.Subscribe;
 import dev.vexelray.runtime.api.View;
@@ -19,7 +19,7 @@ import java.util.Map;
 import dev.vexelray.framework.api.InWindow;
 
 /**
- * The topics window's view: every topic, from the same {@link Flows} as the Topics card, and the path's topics marked
+ * The topics window's view: every topic, from the same {@link TopicsAt} as the Topics card, and the path's topics marked
  * from the same {@link Traced}, so the two never disagree. Copy on a row's menu copies this window's chosen rows.
  * Decides nothing.
  */
@@ -35,14 +35,14 @@ final class TopicsView {
     }
 
     @Subscribe
-    public void flows(Flows f) {
-        List<String> topics = new ArrayList<>(f.flows().size());
+    public void topics(TopicsAt f) {
+        List<String> topics = new ArrayList<>(f.topics().size());
         Map<String, List<String>> cells = new HashMap<>();
-        for (Flow flow : f.flows()) {
-            topics.add(flow.topic());
-            cells.put(flow.topic(), dev.sibarum.inspector.View.flowCells(flow));
+        for (TopicCounts crossed : f.topics()) {
+            topics.add(crossed.topic());
+            cells.put(crossed.topic(), dev.sibarum.inspector.View.topicCells(crossed));
         }
-        window.why(dev.sibarum.inspector.View.flowsNote(f));
+        window.why(dev.sibarum.inspector.View.topicsNote(f));
         window.topics().set(topics, cells);
     }
 

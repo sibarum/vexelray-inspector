@@ -192,7 +192,7 @@ the rest of the line (`@Setting(value = "launch", rest = true)`), parsed before 
 
 ## FN-14 · A write from outside a tick names no sender, only its thread 🔬
 
-The flows panel counts what each part wrote on each topic. A component's write inside a tick is a `send` row that
+The topics panel counts what each part wrote on each topic. A component's write inside a tick is a `send` row that
 names it (`<topic> from <inbox> <hops>`, FN-10), but a write from outside one, a source's `Sender.outside`, a job's
 reply, a timer's beat, a widget's message, is only the publish row, whose kind is the topic and whose thread is the
 one that published it. So a topic two sources declare (the Inspector's own `Rows`: `LinkRows` and `RecordingRows`)
@@ -204,7 +204,7 @@ the sender knows (`Sender.outside` is built for one part, `Sources.sender(shell,
 
 ## FN-15 · What reaches a job, a source or a destination writes no row 🔬 (fixed upstream for jobs)
 
-A tick's delivery to a mailbox or an inbox is a `receive` row, so the flows panel can say how many of a topic's
+A tick's delivery to a mailbox or an inbox is a `receive` row, so the topics panel can say how many of a topic's
 messages each receiver was handed. A job's request, a source's start and stop, and a destination's open and write are
 handed over by the framework (`Jobs`, `Sources`, `Destinations`), which writes no row, so those ends have no count.
 Worked around by saying none (`End.UNCOUNTED`, shown as the part's name alone, and no delivered count for a topic

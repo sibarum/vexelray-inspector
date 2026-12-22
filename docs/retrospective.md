@@ -31,6 +31,25 @@ reasons and the full method.
 
 ## Milestones
 
+## Interactions, one line a run of a flow · 2026-12-22
+
+The count: no framework gap that needed a workaround, and two rows added upstream in vexelray-runtime (a decision's name,
+and what a run ended with). The design is vexelray-framework's `docs/plans/flows-first.md` P4.
+
+### My own mistakes
+
+- **I put the open run's steps between the lines of the list.** Every line under it moved, a full list cut the last run's
+  steps off, and centring the page on the cursor moved the list under the pointer that had clicked it. The tests passed;
+  the screenshot of four runs showed it. *Rule:* what opens has a place of its own from the start, and a list the person
+  clicks turns by whole pages.
+- **I said the outside of every flow would be a line per source.** Most of it has no source: 56,347 of one recording's
+  72,190 rows are the main thread's, in no cause. *Rule:* count a real recording before naming the lines of a summary.
+
+### What to keep exactly as it is
+
+- **Folding recordings before drawing anything.** The fold was written and tested on four real runs first, so the window
+  was a matter of columns, and the two facts no row said were found before there was a column for them.
+
 ## R8, replay finished · 2026-11-03
 
 The count: no new FN. One defect of R6 found and fixed upstream: a replay's own rows were counted as the run's.

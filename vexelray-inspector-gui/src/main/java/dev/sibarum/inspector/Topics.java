@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * The flows table: a row a topic, its kind, its ends and its counts, the names of the topics the path of the event the
+ * The topics table: a row a topic, its kind, its ends and its counts, the names of the topics the path of the event the
  * cursor is on crossed in the path's colour. On the dashboard it shows the first {@code limit} topics, as many as fit
  * without a scrollbar; in the topics window, all of them.
  *
@@ -28,10 +28,10 @@ import java.util.Set;
  */
 final class Topics {
 
-    /** A row of the flows table, in rem. */
+    /** A row of the topics table, in rem. */
     static final float ROW_REM = 1.5f;
 
-    /** The column widths, in {@link View#FLOW_COLUMNS}' order: the names share what is left. */
+    /** The column widths, in {@link View#TOPIC_COLUMNS}' order: the names share what is left. */
     private static final List<Length> WIDTHS = List.of(Length.grow(2f), Length.rem(5.5f), Length.grow(2f),
             Length.grow(3f), Length.rem(6.5f), Length.rem(6.5f), Length.rem(7f));
 
@@ -54,16 +54,16 @@ final class Topics {
         this.gui = gui;
         this.limit = limit;
         List<Table.Column<String>> columns = new ArrayList<>();
-        for (int i = 0; i < View.FLOW_COLUMNS.size(); i++) {
+        for (int i = 0; i < View.TOPIC_COLUMNS.size(); i++) {
             int at = i;
             Face<String> face = (made, topic) -> {
-                Node text = made.text(cells.getOrDefault(topic, View.NO_FLOW).get(at))
+                Node text = made.text(cells.getOrDefault(topic, View.NO_TOPIC).get(at))
                         .textSize(Type.SMALL).textColor(at > 0 ? Role.DIM
                                 : crossed.contains(topic) ? Ui.PATH : Role.INK);
-                nodes.computeIfAbsent(topic, t -> new Node[View.FLOW_COLUMNS.size()])[at] = text;
+                nodes.computeIfAbsent(topic, t -> new Node[View.TOPIC_COLUMNS.size()])[at] = text;
                 return text;
             };
-            columns.add(Table.Column.of(View.FLOW_COLUMNS.get(i), WIDTHS.get(i), face, by(at, cells)));
+            columns.add(Table.Column.of(View.TOPIC_COLUMNS.get(i), WIDTHS.get(i), face, by(at, cells)));
         }
         table = new Table<>(gui, ROW_REM, columns).name(name);
         table.rows().name(body).action(Ui.COPY);
@@ -157,7 +157,7 @@ final class Topics {
         return List.copyOf(all.subList(0, Math.min(limit, all.size())));
     }
 
-    /** The first of {@link View#FLOW_COLUMNS} that is a count, and every one after it: sorted as numbers. */
+    /** The first of {@link View#TOPIC_COLUMNS} that is a count, and every one after it: sorted as numbers. */
     static final int COUNTS_FROM = 4;
 
     /**
@@ -166,9 +166,9 @@ final class Topics {
      */
     static Comparator<String> by(int column, Map<String, List<String>> cells) {
         if (column >= COUNTS_FROM) {
-            return Comparator.comparingDouble((String topic) -> count(cells.getOrDefault(topic, View.NO_FLOW).get(column)));
+            return Comparator.comparingDouble((String topic) -> count(cells.getOrDefault(topic, View.NO_TOPIC).get(column)));
         }
-        return Comparator.comparing((String topic) -> cells.getOrDefault(topic, View.NO_FLOW).get(column),
+        return Comparator.comparing((String topic) -> cells.getOrDefault(topic, View.NO_TOPIC).get(column),
                 String.CASE_INSENSITIVE_ORDER);
     }
 
@@ -214,7 +214,7 @@ final class Topics {
             }
         }
         return chosen.isEmpty() ? Optional.empty()
-                : Optional.of(dev.sibarum.inspector.core.Csv.of(View.FLOW_COLUMNS, chosen));
+                : Optional.of(dev.sibarum.inspector.core.Csv.of(View.TOPIC_COLUMNS, chosen));
     }
 
     /** Whether {@code item} alone is selected: what a plain click leaves (FN-19). */
